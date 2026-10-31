@@ -12,14 +12,14 @@ export const privacyPolicy = {
 			{
 				title: "Device Permissions We Use",
 				bullets: [
-					'Camera: enabled only when you tap "Take photo"; the resulting image is used for sticker generation or local receipt text recognition.',
-					'Photos: we read only the images you pick when you tap "Upload image"; Peelday does not access anything else in your library.',
+					'Camera: enabled only when you tap "Camera"; the resulting photo is used to create a sticker or recognize ticket text on your device.',
+					'Photos: we read only the images you pick when you tap "Upload photo"; Peelday never accesses anything else in your library.',
 					'Notifications: sent only after you opt in under "Settings → Notifications", and only for restrained reminders like the year-ago recap.',
 				],
 			},
 			{
 				title: "Data Storage",
-				body: "Your journal pages, text stickers, and local images are stored on your device. Devices with iCloud enabled sync this content through your private iCloud database. You can wipe local and synced data anytime via Settings → Clear All Data.",
+				body: "Your diary pages, text stickers, and sticker images are stored on your device. If you unlock Peelday Pro and turn on iCloud Sync in Settings, this content syncs through your private iCloud database. You can wipe local and synced data anytime via Settings → Clear all data.",
 			},
 			{
 				title: "Purchases",
@@ -65,7 +65,7 @@ export const privacyPolicy = {
 			},
 			{
 				title: "数据存储",
-				body: "你的日记页面、文字贴纸和本地图像存储在设备上。开启 iCloud 的设备会通过你的私有 iCloud 数据库同步这些内容。你可随时在「设置 → 清除所有数据」中删除本地及同步数据。",
+				body: "你的手帐页面、文字贴纸和贴纸图片存储在设备上。升级 Peelday Pro 并在设置中开启「iCloud 同步」后，这些内容会通过你的私有 iCloud 数据库同步。你可随时在「设置 → 清除所有数据」中删除本地及同步数据。",
 			},
 			{
 				title: "购买",

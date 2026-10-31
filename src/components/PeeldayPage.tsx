@@ -27,7 +27,7 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 
 	const visuals = [
 		<div className={p.peek} key="pick">
-			<ShotSlot index="01" title={zh ? "空白日记页与添加贴纸按钮" : "An empty diary page with the add sticker button"} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.empty} />
+			<ShotSlot index="01" title={zh ? "空白手帐页与添加贴纸按钮" : "An empty diary page with the add sticker button"} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.empty} />
 		</div>,
 		<div className={p.peek} key="style">
 			<ShotSlot index="02" title={hero.shots.maker} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.maker} />

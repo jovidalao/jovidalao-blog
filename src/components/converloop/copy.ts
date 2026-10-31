@@ -315,7 +315,7 @@ const content = {
 				},
 				{
 					q: "Does anything leave my device?",
-					a: "It depends on what you choose. Apple Intelligence's on-device model keeps requests on your device; Private Cloud Compute is processed by Apple. With your own key, text goes straight to that provider; with Converloop AI, it goes to our service after you agree. Converloop AI voices send the text to be spoken to Xiaomi MiMo. Your conversations and learning records stay on your device; your learner profile and some preferences can sync through your own private iCloud.",
+					a: "It depends on what you choose. Apple Intelligence's on-device model keeps requests on your device; Private Cloud Compute is processed by Apple. With your own key, text goes straight to that provider; with Converloop AI, it goes to our service after you agree. Converloop AI voices send the text to be spoken to Xiaomi MiMo. Your conversations and learning records are stored on your device, and when iCloud Sync is on, they sync across your devices through your own private iCloud — never through our servers.",
 				},
 				{
 					q: "Which devices are supported?",
@@ -606,7 +606,7 @@ const content = {
 				},
 				{
 					q: "我的内容会离开设备吗？",
-					a: "取决于你的选择。Apple 智能的本机模型不离开设备；私有云计算由 Apple 处理。自带密钥时，文字直接发给那家服务商；用 Converloop AI 时，在你同意后发给我们的服务。Converloop AI 朗读会把要读的文字发给小米 MiMo。对话与学习记录保存在你的设备上；学习者档案和部分偏好可以经由你自己的 iCloud 同步。",
+					a: "取决于你的选择。Apple 智能的本机模型不离开设备；私有云计算由 Apple 处理。自带密钥时，文字直接发给那家服务商；用 Converloop AI 时，在你同意后发给我们的服务。Converloop AI 朗读会把要读的文字发给小米 MiMo。对话与学习记录保存在你的设备上；开启 iCloud 同步时，它们只通过你自己的私有 iCloud 在设备间同步，不经过我们的服务器。",
 				},
 				{
 					q: "支持哪些设备？",

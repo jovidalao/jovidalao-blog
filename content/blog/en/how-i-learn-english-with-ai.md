@@ -1,34 +1,38 @@
 ---
 title: 'How I Learn English with AI'
-description: 'Sharing my three stages of learning English with AI: from Memo Prompts to Agent Skills, and finally using Hermes Agent for all-around practice in listening, speaking, reading, and writing.'
+description: 'My three stages of learning English with AI: from prompts saved in Notes, to Agent Skills, to an always-on Hermes Agent for listening, speaking, reading, and writing.'
 pubDate: '2026-05-04'
 heroImage: '../../../assets/claude-hero.jpg'
 ---
 
-> **Note:** This article was translated from **Chinese** to **English** using **Gemini 2.0 Pro**.
+## Stage One: Saving Prompts in Notes
 
-## Stage One: Saving Prompts in Memos
+In the beginning, I simply chatted with AI whenever I needed help — correcting grammar, asking for example sentences, or role-playing a situation. Whenever a conversation worked particularly well, I asked the model to distil our setup into a reusable prompt and saved it in Apple Notes so I could paste it into a fresh chat next time.
 
-During this stage, I would interact with AI based on my needs, whether it was correcting my grammar, providing example sentences, or doing scene simulations. If I felt the result was good, I would directly ask it to output a Prompt so I could enter that state directly next time. Later, the three mainstream AI apps—ChatGPT, Claude, and Gemini—launched conversation collection features. This made it very convenient to collect previous practice conversations and quickly find the corresponding practice at the top of the list. Clicking in allowed me to start practicing immediately, which was slightly more convenient than saving Prompts in memos. Up to this point, this method could already achieve reading and writing practice, but there was no way to do more complex things.
+Later, ChatGPT, Claude, and Gemini all added ways to pin or bookmark conversations. Keeping my go-to practice threads pinned at the top of the sidebar was much smoother than copying prompts out of Notes. Even so, practice at this stage was still limited to reading and writing, with no way to tie everything together into a lasting workflow.
 
-## Stage Two: Using Skills
+![cleanshot-1.png](../../../assets/cleanshot-1.png)
 
-On October 16, 2025, Anthropic released Agent Skills. I could use the Agent Skills framework to turn my main needs into Skills and then use Claude Code to start practicing conveniently without needing to find the corresponding Prompt or go back to the corresponding conversation. I could start any practice I wanted anytime, anywhere. With one instruction, Claude Code understood which Skill I wanted to use.
+## Stage Two: Agent Skills
 
-At the same time, because Claude Code can read and write local files, using Skills allowed me to write my practice records into local files. I usually use Obsidian as my note-taking software, so my approach was to let Claude Code directly read and write my Obsidian local directory to record practices, including errors and newly learned example sentences and phrases.
+On October 16, 2025, Anthropic introduced Agent Skills. By packaging my core practice routines into Skills and running them in Claude Code, I no longer had to hunt for a prompt or scroll back to an old thread. A single short command was enough for Claude Code to know which practice mode to start.
 
-Later, the Claude App Mac client and iOS client also launched the feature to call Skills. At this point, I could directly use the Claude App to call pre-written Skills. However, there was a problem: the iOS client cannot read and write local files, so if I wanted to record my learning content, I could only do it through the Mac client.
+Even better, Claude Code can read and write local files. Since I keep my notes in Obsidian, I set up my Skills to write straight into my local Obsidian vault — logging mistakes from each session alongside new phrases and example sentences worth keeping.
 
-## Stage Three: Using OpenClaw / Hermes Agent
+Before long, the Claude Mac and iOS apps also gained support for Skills. The catch was on mobile: the iOS app couldn't read or write local files in my vault, which meant any practice I wanted recorded still had to happen on my Mac.
 
-Using OpenClaw, I can talk directly to my AI Agent through Telegram on any platform (including mobile and computer).
+![IMG_3892.jpg](../../../assets/IMG_3892.jpg)
 
-My home NAS is a Linux host, and I installed OpenClaw directly on it. Of course, it has now been replaced by Hermes Agent. Since OpenClaw was developed using Vibe Coding, as the scale grew, its instability also increased, and its GitHub home page already has over 3,000 PRs. I think this has exceeded the limit of human programmer management, so I chose Hermes Agent, which is a more reliable server-side AI Agent similar to OpenClaw. I configured it directly with the Skills I had written before. This way, I can find it to practice anytime, anywhere, and it can save practice records in the server-side Obsidian directory.
+## Stage Three: OpenClaw and Hermes Agent
 
-How are the server-side Obsidian and my own Obsidian synchronized? I use Syncthing to synchronize the Obsidian directories on my Mac, Windows, and Android tablet with the server-side Obsidian directory, and then synchronize the Mac Obsidian directory with my iPhone Obsidian directory via iCloud.
+To practise from any device — phone or computer — while keeping a single learning log, I moved my agent to a Linux home NAS and talked to it through Telegram.
 
-Fine-tuning the Skills can also be easily achieved on Hermes Agent directly through conversation.
+I started with OpenClaw and later switched to Hermes Agent. OpenClaw grew rapidly through vibe coding, and as the codebase ballooned — with more than 3,000 open pull requests on GitHub — its stability suffered beyond what human maintainers could reasonably wrangle. Hermes Agent offered a similar server-side architecture with far better reliability. I brought my existing Skills over, so I could practise from anywhere while the agent wrote every session's notes straight into the Obsidian vault on my server.
 
-Additionally, I configured it with Soniox's STT (Speech-to-Text), as well as Gemini 2.5 Flash TTS and Mimo 2.5 TTS for Text-to-Speech, and set a Prompt to have it use an Australian accent. Since both TTS are based on large models, I can attach Prompts to have them use an Australian accent. This allows me to practice listening and speaking at the same time, not just reading and writing in text.
+To keep that vault in sync across devices, I use Syncthing between the server, my Mac, my Windows PC, and my Android tablet, and iCloud to sync between my Mac and iPhone. Whenever a Skill needs tweaking, I can adjust it in plain language right inside the chat with Hermes Agent.
 
-Furthermore, in Hermes Agent, I can not only use Skills to define how to learn but also set more general rules directly. For example, I set a rule that whenever I speak English to it, it first corrects my grammar, then provides an idiomatic Australian expression, then answers my question, and finally reads the reply using an Australian-accented voice. In this way, I can comprehensively improve my English listening, speaking, reading, and writing skills during the communication process.
+To move beyond text, I wired up Soniox for speech-to-text and Gemini 2.5 Flash TTS alongside MiMo 2.5 TTS for speech synthesis. Because both TTS models are LLM-based, they take style prompts — so I instructed mine to speak with an Australian accent, turning every chat into listening and speaking practice as well.
+
+Beyond dedicated Skills, Hermes Agent also lets me set standing rules across all conversations. Mine is simple: whenever I message it in English, it first corrects my grammar, then suggests a natural Australian phrasing, answers my question, and finally reads its reply aloud in an Australian accent — weaving listening, speaking, reading, and writing into every exchange.
+
+![cleanshot-2.png](../../../assets/cleanshot-2.png)

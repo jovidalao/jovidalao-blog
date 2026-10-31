@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HomePage } from "@/components/HomePage";
 import { SiteShell } from "@/components/SiteShell";
 
-const description = "jovidalao 的个人主页与独立应用。";
+const description = "jovidalao 的个人主页——住在塔斯马尼亚霍巴特的独立开发者，做贴贴手帐（Peelday）与 Converloop。";
 
 export const metadata: Metadata = {
   title: "首页",
