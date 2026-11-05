@@ -7,8 +7,8 @@ const description = "jovidalao 的个人主页——住在塔斯马尼亚霍巴�
 export const metadata: Metadata = {
   title: "首页",
   description,
-  openGraph: { type: "website", siteName: "jovidalao", locale: "zh_CN", title: "jovidalao", description, images: [{ url: "/og-zh.png?v=20261104", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title: "jovidalao", description, images: ["/og-zh.png?v=20261104"] },
+  openGraph: { type: "website", siteName: "jovidalao", locale: "zh_CN", title: "jovidalao", description, images: [{ url: "/og-zh.png?v=20261031", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: "jovidalao", description, images: ["/og-zh.png?v=20261031"] },
   alternates: { canonical: "/zh", languages: { en: "/", zh: "/zh", "x-default": "/" } },
 };
 
