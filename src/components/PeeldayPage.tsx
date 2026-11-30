@@ -6,8 +6,8 @@ import { Arrow, pad, revealWords, vars } from "./Showcase";
 import s from "./Showcase.module.css";
 import { Icon } from "./Icon";
 import p from "./PeeldayPage.module.css";
-import { ShotSlot } from "./Shot";
-import site from "./site.module.css";
+import { ShotSlot } from "./converloop/Shot";
+import site from "./converloop/site.module.css";
 
 export function PeeldayPage({ locale }: { locale: Locale }) {
 	const c = getPeelday(locale);
@@ -16,6 +16,7 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 	const zh = locale === "zh";
 	const mail = `mailto:${PEELDAY.contactEmail}`;
 	const { hero } = c;
+	const shots = peeldayShots[locale];
 	const suffix = zh ? "，" : "";
 
 	const appStoreButton = (
@@ -27,16 +28,16 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 
 	const visuals = [
 		<div className={p.peek} key="pick">
-			<ShotSlot index="01" title={zh ? "空白手帐页与添加贴纸按钮" : "An empty diary page with the add sticker button"} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.empty} />
+			<ShotSlot index="01" title={zh ? "手绘空白手帐页与添加贴纸按钮" : "An illustrated blank diary page with the add sticker button"} frame="phone" src={shots.empty} assetBase="/converloop" />
 		</div>,
 		<div className={p.peek} key="style">
-			<ShotSlot index="02" title={hero.shots.maker} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.maker} />
+			<ShotSlot index="02" title={hero.shots.maker} frame="phone" src={shots.maker} assetBase="/converloop" />
 		</div>,
-		<div className={p.peek} key="read">
-			<ShotSlot index="03" title={hero.shots.ticket} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.ticket} />
+		<div className={p.peek} key="paper">
+			<ShotSlot index="03" title={hero.shots.paper} frame="phone" src={shots.paper} assetBase="/converloop" />
 		</div>,
 		<div className={p.peek} key="place">
-			<ShotSlot index="04" title={hero.shots.page} frame="phone" ratio="9 / 12" crop island={false} src={peeldayShots.page} />
+			<ShotSlot index="04" title={hero.shots.page} frame="phone" src={shots.page} assetBase="/converloop" />
 		</div>,
 	];
 
@@ -99,15 +100,14 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 
 				<div className={s.stage}>
 					<div className={`${s.stagePhone} ${s.stageSide} ${s.stageLeft}`}>
-						<ShotSlot index="02" title={hero.shots.maker} frame="phone" crop island={false} src={peeldayShots.maker} />
+						<ShotSlot index="02" title={hero.shots.maker} frame="phone" src={shots.maker} assetBase="/converloop" />
 					</div>
 					<div className={`${s.stagePhone} ${s.stageCenter}`}>
-						<ShotSlot index="01" title={hero.shots.page} frame="phone" crop island={false} priority src={peeldayShots.page} />
+						<ShotSlot index="01" title={hero.shots.page} frame="phone" priority src={shots.page} assetBase="/converloop" />
 					</div>
 					<div className={`${s.stagePhone} ${s.stageSide} ${s.stageRight}`}>
-						<ShotSlot index="03" title={hero.shots.ticket} frame="phone" crop island={false} src={peeldayShots.ticket} />
+						<ShotSlot index="03" title={hero.shots.memoryWall} frame="phone" src={shots.memoryWall} assetBase="/converloop" />
 					</div>
-
 				</div>
 			</section>
 
@@ -173,7 +173,7 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 				</div>
 			</section>
 
-			{/* ---------- calendar & search ---------- */}
+			{/* ---------- calendar & memory wall ---------- */}
 			<section className={s.scenes}>
 				<div className={`${site.shell} ${p.split}`}>
 					<div className={s.rise}>
@@ -194,10 +194,10 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 					</div>
 					<div className={`${p.pair} ${s.rise}`}>
 						<div>
-							<ShotSlot index="04" title={c.find.shots.calendar} frame="phone" crop island={false} src={peeldayShots.calendar} />
+							<ShotSlot index="05" title={c.find.shots.calendar} frame="phone" src={shots.calendar} assetBase="/converloop" />
 						</div>
 						<div>
-							<ShotSlot index="05" title={c.find.shots.search} frame="phone" crop island={false} src={peeldayShots.search} />
+							<ShotSlot index="06" title={c.find.shots.memoryWall} frame="phone" src={shots.memoryWall} assetBase="/converloop" />
 						</div>
 					</div>
 				</div>
@@ -215,7 +215,7 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 						</ul>
 					</div>
 					<div className={`${p.solo} ${s.rise}`}>
-						<ShotSlot index="06" title={c.widget.shot} frame="phone" ratio="9 / 15" crop island={false} src={peeldayShots.widget} />
+						<ShotSlot index="07" title={c.widget.shot} frame="phone" ratio="9 / 14" crop src={shots.widget} assetBase="/converloop" />
 					</div>
 				</div>
 			</section>
@@ -309,7 +309,6 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 							<a className={`${site.btn} ${site.btnGhost}`} href={mail}>{c.faq.email}</a>
 						</div>
 					</div>
-					<p className={s.wordmark} aria-hidden="true">{name}</p>
 					<nav className={s.legal} aria-label={name}>
 						<Link href={`${base}/privacy`}>{legal.privacy}</Link>
 						<Link href={`${base}/terms`}>{legal.terms}</Link>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getUi, localeBase, type Locale } from "@/i18n";
-import { PEELDAY, SITE_TITLE, SITE_URL, type Site } from "@/consts";
+import { CONVERLOOP, PEELDAY, SITE_TITLE, SITE_URL, type Site } from "@/consts";
 import styles from "./converloop/Header.module.css";
 
 type Theme = "light" | "dark" | "system";
@@ -59,13 +59,13 @@ export function Header({ locale, site }: { locale: Locale; site: Site }) {
     setTheme(value);
   }
 
-  // Converloop has a local showcase on the personal site.
   const home = site === "home" ? base || "/" : `${SITE_URL}${base}`;
-  const converloop = `${site === "home" ? "" : SITE_URL}${base}/converloop`;
+  const peelday = site === "peelday" ? base || "/" : `${PEELDAY.url}${base}`;
+  const converloop = site === "converloop" ? base || "/" : `${CONVERLOOP.subdomainUrl}${base}`;
   const links = [
     { href: home, label: t.nav.home, active: site === "home" && pathname === home },
-    { href: site === "peelday" ? base || "/" : `${PEELDAY.url}${base}`, label: t.nav.peelday, active: site === "peelday" },
-    { href: converloop, label: t.nav.converloop, active: site === "home" && pathname === `${base}/converloop` },
+    { href: peelday, label: t.nav.peelday, active: site === "peelday" },
+    { href: converloop, label: t.nav.converloop, active: site === "converloop" },
   ];
 
   return (
@@ -103,7 +103,7 @@ export function Header({ locale, site }: { locale: Locale; site: Site }) {
             </div>
           </details>
 
-          <Link className={styles.cta} href={`${home}#apps`}>{t.nav.apps}</Link>
+          <Link className={styles.cta} href={site === "home" ? "#apps" : `${home}#apps`}>{t.nav.apps}</Link>
 
           <button className={styles.menuButton} type="button" aria-expanded={menuOpen} aria-controls="nav-menu" aria-label={t.nav.menu} onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen

@@ -4,13 +4,20 @@
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import s from "./ConverloopPage.module.css";
 
-type Item = { kind: string; tab: string; title: string; body: string; preview: ReactNode };
+type Item = {
+	kind: string;
+	tab: string;
+	kicker: string;
+	title: string;
+	body: string;
+	points: readonly string[];
+	preview: ReactNode;
+};
 
 /**
- * Hero demo: one stage, one tab per feature (Lumno's command-bar stage).
- * The active tab's progress bar advances the stage when its animation ends, so CSS
- * pauses it on hover and focus and removes it for reduced motion; picking a tab stops
- * the rotation. All panels stay rendered in one grid cell, so the stage never resizes.
+ * Interactive feature showcase stage backed by real app screenshots.
+ * Auto-advances on a gentle CSS timer that pauses on hover/focus and disables
+ * under prefers-reduced-motion; picking any tab hands full control to the visitor.
  */
 export function HeroStage({ label, items }: { label: string; items: Item[] }) {
 	const [active, setActive] = useState(0);
@@ -44,7 +51,13 @@ export function HeroStage({ label, items }: { label: string; items: Item[] }) {
 						onClick={() => pick(i)}
 					>
 						{item.tab}
-						{auto && i === active ? <span className={s.stageProgress} aria-hidden="true" onAnimationEnd={() => setActive((active + 1) % items.length)} /> : null}
+						{auto && i === active ? (
+							<span
+								className={s.stageProgress}
+								aria-hidden="true"
+								onAnimationEnd={() => setActive((active + 1) % items.length)}
+							/>
+						) : null}
 					</button>
 				))}
 			</div>
@@ -61,8 +74,14 @@ export function HeroStage({ label, items }: { label: string; items: Item[] }) {
 						data-play={i === active || undefined}
 					>
 						<div className={s.stageCopy}>
+							<span className={s.stageKicker}>{item.kicker}</span>
 							<h2>{item.title}</h2>
 							<p>{item.body}</p>
+							<ul className={s.stagePoints}>
+								{item.points.map((point) => (
+									<li key={point}>{point}</li>
+								))}
+							</ul>
 						</div>
 						<div className={s.stageArt}>{item.preview}</div>
 					</div>

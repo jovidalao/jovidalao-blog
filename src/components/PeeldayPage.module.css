@@ -72,11 +72,10 @@
 	--hue-b: #d4a05c;
 }
 
-/* A phone rising out of the bottom of the visual. */
+/* Complete framed iPhone centered cleanly inside each step visual. */
 .peek {
-	align-self: end;
-	width: min(100%, 272px);
-	margin-bottom: -34px;
+	align-self: center;
+	width: min(100%, 248px);
 }
 
 .peek > div {

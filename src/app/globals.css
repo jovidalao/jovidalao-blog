@@ -1,98 +1,107 @@
 /*
-  Shared visual foundations for jovidalao and Converloop: calm surfaces, blue accents,
-  readable headings, and consistent spacing. The Peelday build re-points them below.
+  Shared visual foundations for jovidalao.com and converloop.jovidalao.com:
+  warm paper canvas, soft stone cards on crisp 0.5px ink rings, airy editorial
+  display typography, and calm light/dark themes. The Peelday build re-points
+  these semantic tokens to its warm cream-and-postal-red palette below.
 */
 
 :root {
 	color-scheme: light;
 
-	/* Surfaces */
-	--bg: #ffffff;
-	--paper: #f4f6f9;
+	/* Surfaces: warm paper & soft stone */
+	--bg: #fdfcfc;
+	--paper: #f6f5f0;
 	--card: #ffffff;
-	--card-soft: #fafbfc;
+	--card-soft: #faf9f6;
+	--stage-surface: #eef2fa;
 
-	/* Ink: the store artwork's navy, not pure black */
-	--ink: #141a2e;
-	--ink-2: #596273;
-	--ink-3: #8a92a0;
+	/* Ink: deep warm charcoal-navy & stone neutrals */
+	--ink: #14171f;
+	--ink-2: #66625b;
+	--ink-3: #969088;
 
-	/* Lines */
-	--line: #e6e9ef;
-	--line-strong: #d5dae3;
+	/* Hairlines & crisp rings */
+	--line: rgba(20, 23, 31, 0.08);
+	--line-strong: rgba(20, 23, 31, 0.14);
+	--ring-soft: 0 0 0 0.5px rgba(20, 23, 31, 0.12), 0 1px 2px rgba(20, 23, 31, 0.04), 0 4px 12px rgba(20, 23, 31, 0.03);
+	--ring-hover: 0 0 0 0.5px rgba(20, 23, 31, 0.18), 0 2px 4px rgba(20, 23, 31, 0.05), 0 10px 24px rgba(20, 23, 31, 0.07);
 
-	/* Accent: the app icon */
-	--blue: #345be8;
-	--blue-deep: #2646c4;
+	/* Accent */
+	--blue: #2f54eb;
+	--blue-deep: #2240c4;
 	--blue-tint: #edf1fe;
 	--ivory: #faf8f4;
 	--tint-peelday: #f6f0e6;
 	--tint-desktop: #eef3f9;
 	--tint-ios: #f0eef8;
-	--tint-neutral: #f5f5f7;
-	--green: #237a4b;
+	--tint-neutral: #f5f4ef;
+	--green: #1d7a46;
 
-	--shadow-card: 0 1px 2px rgba(20, 30, 60, 0.04), 0 14px 36px -20px rgba(20, 30, 60, 0.16);
-	--shadow-pop: 0 2px 6px rgba(20, 30, 60, 0.05), 0 28px 64px -28px rgba(20, 30, 60, 0.25);
-	--shadow-device: 0 2px 8px rgba(20, 30, 60, 0.06), 0 40px 80px -32px rgba(20, 30, 60, 0.32);
+	--shadow-card: 0 0 0 0.5px rgba(20, 23, 31, 0.1), 0 2px 6px rgba(20, 23, 31, 0.04), 0 16px 36px -22px rgba(20, 23, 31, 0.14);
+	--shadow-pop: 0 0 0 0.5px rgba(20, 23, 31, 0.12), 0 4px 12px rgba(20, 23, 31, 0.06), 0 24px 48px -24px rgba(20, 23, 31, 0.2);
+	--shadow-device: 0 0 0 0.5px rgba(20, 23, 31, 0.12), 0 18px 40px -18px rgba(20, 23, 31, 0.24), 0 4px 12px rgba(20, 23, 31, 0.06);
 
-	/* Type */
-	--fs-h1: clamp(38px, 5.4vw, 64px);
-	--fs-h2: clamp(30px, 3.8vw, 48px);
-	--fs-h3: 17px;
-	--fs-lead: 17px;
+	/* Type: airy editorial weights */
+	--fs-h1: clamp(38px, 5vw, 60px);
+	--fs-h2: clamp(28px, 3.4vw, 44px);
+	--fs-h3: 18px;
+	--fs-lead: 16.5px;
 	--fs-body: 15px;
-	--fs-small: 14.5px;
-	--fs-label: 11px;
+	--fs-small: 14px;
+	--fs-label: 11.5px;
 
-	--wt-display: 700;
-	--wt-heading: 680;
-	--wt-strong: 650;
-	--wt-medium: 600;
+	--wt-display: 500;
+	--wt-heading: 550;
+	--wt-strong: 600;
+	--wt-medium: 500;
 
 	/* Rhythm */
-	--wrap: 1200px;
+	--wrap: 1140px;
 	--wrap-narrow: 760px;
-	--gap-section: 120px;
-	--rad: 18px;
-	--rad-lg: 28px;
+	--gap-section: 108px;
+	--rad: 16px;
+	--rad-lg: 24px;
 	--rad-sm: 12px;
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
 
-	--bg: #0b0d13;
-	--paper: #141720;
-	--card: #1a1e29;
-	--card-soft: #12151d;
+	--bg: #0e1015;
+	--paper: #161921;
+	--card: #1c202a;
+	--card-soft: #13161d;
+	--stage-surface: #151b2b;
 
-	--ink: #f2f4f9;
-	--ink-2: #a5acba;
-	--ink-3: #79818f;
+	--ink: #f3f2ee;
+	--ink-2: #a5a29b;
+	--ink-3: #76736c;
 
-	--line: #252a36;
-	--line-strong: #323847;
+	--line: rgba(255, 255, 255, 0.08);
+	--line-strong: rgba(255, 255, 255, 0.14);
+	--ring-soft: 0 0 0 0.5px rgba(255, 255, 255, 0.11), 0 2px 8px rgba(0, 0, 0, 0.35);
+	--ring-hover: 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 10px 28px rgba(0, 0, 0, 0.5);
 
-	--blue: #6d8cff;
-	--blue-deep: #98aeff;
-	--blue-tint: rgba(109, 140, 255, 0.14);
+	--blue: #6b8cff;
+	--blue-deep: #96aeff;
+	--blue-tint: rgba(107, 140, 255, 0.15);
 	--ivory: #faf8f4;
 	--tint-peelday: #1e1a13;
 	--tint-desktop: #111820;
 	--tint-ios: #16141d;
-	--tint-neutral: #141419;
+	--tint-neutral: #15171e;
 	--green: #4ec98a;
 
-	--shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -20px rgba(0, 0, 0, 0.7);
-	--shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.5), 0 28px 64px -28px rgba(0, 0, 0, 0.85);
-	--shadow-device: 0 2px 8px rgba(0, 0, 0, 0.5), 0 40px 80px -32px rgba(0, 0, 0, 0.9);
+	--shadow-card: 0 0 0 0.5px rgba(255, 255, 255, 0.09), 0 14px 36px -20px rgba(0, 0, 0, 0.72);
+	--shadow-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 24px 56px -24px rgba(0, 0, 0, 0.85);
+	--shadow-device: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 26px 60px -24px rgba(0, 0, 0, 0.88);
 }
 
 /*
   peelday.jovidalao.com (layout sets data-site): the same tokens warmed to the app's
   paper-and-postal-red palette, taken from its AppColor, so header, page and footer
-  match. The dark block must define every token the light one does.
+  match. The dark block defines every token the light one does.
 */
 :root[data-site="peelday"] {
 	--peel-red: #c84b45;
@@ -106,18 +115,20 @@
 	--ink: #2a2620;
 	--ink-2: #5c544a;
 	--ink-3: #8c8478;
-	--line: #ece4d6;
-	--line-strong: #ddd3c2;
+	--line: rgba(42, 38, 32, 0.09);
+	--line-strong: rgba(42, 38, 32, 0.16);
+	--ring-soft: 0 0 0 0.5px rgba(42, 38, 32, 0.14), 0 1px 2px rgba(42, 38, 32, 0.04), 0 4px 12px rgba(42, 38, 32, 0.03);
+	--ring-hover: 0 0 0 0.5px rgba(42, 38, 32, 0.2), 0 6px 20px rgba(42, 38, 32, 0.07);
 	--blue: #c84b45;
 	--blue-deep: #a3352f;
 	--blue-tint: #f8e5e1;
 
 	/* Shared landing tokens. */
 	--brand-grad: linear-gradient(135deg, #ec9a7c 0%, #c84b45 52%, #9e3a33 100%);
-	--glow-a: rgba(200, 75, 69, 0.13);
-	--glow-b: rgba(212, 160, 92, 0.18);
-	--glow-c: rgba(92, 122, 106, 0.14);
-	--dots: rgba(42, 38, 32, 0.13);
+	--glow-a: rgba(200, 75, 69, 0.11);
+	--glow-b: rgba(212, 160, 92, 0.15);
+	--glow-c: rgba(92, 122, 106, 0.11);
+	--dots: rgba(42, 38, 32, 0.12);
 
 	--tone-0: #c84b45;
 	--tone-1: #4f7a62;
@@ -125,13 +136,13 @@
 	--tone-3: #7b6f8e;
 	--tone-4: #3f78a8;
 
-	/* In-page mock-ups, drawn the way the app draws its sheets. */
+	/* In-page surfaces matching the app's warm cream sheets. */
 	--app-bg: #fffaf1;
 	--app-fill: rgba(42, 38, 32, 0.06);
 	--app-ink: #2a2620;
 	--app-ink-2: #8c8478;
 	--app-sep: rgba(42, 38, 32, 0.1);
-	--app-shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 22px 44px -22px rgba(60, 40, 20, 0.32);
+	--app-shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 22px 44px -22px rgba(60, 40, 20, 0.28);
 }
 
 :root[data-site="peelday"][data-theme="dark"] {
@@ -146,15 +157,17 @@
 	--ink: #f4eedf;
 	--ink-2: #d0c6b3;
 	--ink-3: #9d937f;
-	--line: #2d2620;
-	--line-strong: #3b322a;
+	--line: rgba(244, 238, 223, 0.09);
+	--line-strong: rgba(244, 238, 223, 0.16);
+	--ring-soft: 0 0 0 0.5px rgba(244, 238, 223, 0.12), 0 2px 8px rgba(0, 0, 0, 0.4);
+	--ring-hover: 0 0 0 0.5px rgba(244, 238, 223, 0.2), 0 10px 28px rgba(0, 0, 0, 0.55);
 	--blue: #e0675f;
 	--blue-deep: #f19089;
 	--blue-tint: rgba(224, 103, 95, 0.16);
 
-	--glow-a: rgba(224, 103, 95, 0.2);
-	--glow-b: rgba(226, 179, 115, 0.12);
-	--glow-c: rgba(143, 179, 159, 0.12);
+	--glow-a: rgba(224, 103, 95, 0.18);
+	--glow-b: rgba(226, 179, 115, 0.11);
+	--glow-c: rgba(143, 179, 159, 0.11);
 	--dots: rgba(244, 238, 223, 0.1);
 
 	--tone-0: #ef7d74;
@@ -179,6 +192,7 @@
 
 html {
 	-webkit-text-size-adjust: 100%;
+	scroll-behavior: smooth;
 }
 
 body {
@@ -187,10 +201,11 @@ body {
 	color: var(--ink);
 	font-family: var(--font-sans);
 	font-size: var(--fs-body);
-	line-height: 1.6;
+	line-height: 1.65;
 	font-synthesis-weight: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 	overflow-wrap: break-word;
 }
 
@@ -202,14 +217,15 @@ h5,
 h6 {
 	margin: 0;
 	color: var(--ink);
-	letter-spacing: -0.035em;
-	line-height: 1.1;
+	letter-spacing: -0.028em;
+	line-height: 1.12;
 	font-weight: var(--wt-heading);
 }
 
 h1 {
 	font-size: var(--fs-h1);
 	font-weight: var(--wt-display);
+	letter-spacing: -0.032em;
 }
 
 h2 {
@@ -247,6 +263,7 @@ button {
 	border: 0;
 	padding: 0;
 	cursor: pointer;
+	touch-action: manipulation;
 }
 
 code,
@@ -254,7 +271,7 @@ kbd,
 samp,
 pre {
 	font-family: var(--font-mono);
-	font-size: 0.92em;
+	font-size: 0.9em;
 }
 
 ::selection {
@@ -270,7 +287,7 @@ pre {
 
 @media (max-width: 720px) {
 	:root {
-		--gap-section: 80px;
+		--gap-section: 76px;
 	}
 }
 
@@ -286,6 +303,9 @@ pre {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 	*,
 	*::before,
 	*::after {

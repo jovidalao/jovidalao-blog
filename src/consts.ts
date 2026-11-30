@@ -6,16 +6,18 @@ export const BLOG_PUBLISHED = false;
 
 export const SITE_TITLE = "jovidalao";
 export const SITE_DESCRIPTION =
-	"Personal homepage of jovidalao — a Hobart-based indie developer building Peelday and Converloop.";
+	"Personal homepage of jovidalao, an indie developer in Hobart building Peelday and Converloop.";
 
 export const SITE_URL = "https://jovidalao.com";
 
 /**
- * This repo builds two sites: jovidalao.com by default, and peelday.jovidalao.com
- * with SITE=peelday (see next.config.ts). Converloop has its own site and repo.
+ * This repo builds three static sites:
+ * - jovidalao.com (default)
+ * - peelday.jovidalao.com (SITE=peelday)
+ * - converloop.jovidalao.com (SITE=converloop)
  * Links between sites are absolute; links within one stay relative.
  */
-export type Site = "home" | "peelday";
+export type Site = "home" | "peelday" | "converloop";
 
 export const PEELDAY = {
 	name: "Peelday",
@@ -29,6 +31,7 @@ export const PEELDAY = {
 
 export const CONVERLOOP = {
 	name: "Converloop",
+	subdomainUrl: "https://converloop.jovidalao.com",
 	url: "https://converloopai.com",
 	repoUrl: "https://github.com/jovidalao/Converloop",
 	releaseUrl: "https://github.com/jovidalao/Converloop/releases/latest",

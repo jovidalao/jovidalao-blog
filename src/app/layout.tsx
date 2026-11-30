@@ -27,11 +27,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_TITLE, template: `%s · ${SITE_TITLE}` },
   description: SITE_DESCRIPTION,
-  icons: { icon: [{ url: "/brand-mark.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }] },
+  icons: {
+    icon: [
+      { url: "/favicon.svg?v=20261129", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=20261129", sizes: "any" },
+    ],
+    apple: "/apple-icon.png?v=20261129",
+  },
   alternates: { types: { "application/rss+xml": "/rss.xml" } },
   // scripts/og-image.html renders the share images; bump ?v= when they change.
-  openGraph: { type: "website", siteName: SITE_TITLE, title: SITE_TITLE, description: SITE_DESCRIPTION, images: [{ url: "/og-en.png?v=20261031", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/og-en.png?v=20261031"] },
+  openGraph: { type: "website", siteName: SITE_TITLE, title: SITE_TITLE, description: SITE_DESCRIPTION, images: [{ url: "/og-en.png?v=20261129", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/og-en.png?v=20261129"] },
 };
 
 const themeScript = `

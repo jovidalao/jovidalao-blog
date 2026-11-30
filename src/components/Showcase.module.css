@@ -67,17 +67,17 @@
 /* ---------- shared type ---------- */
 
 .h2 {
-	font-size: clamp(32px, 4.6vw, 56px);
-	font-weight: 800;
-	letter-spacing: -0.04em;
-	line-height: 1.05;
+	font-size: clamp(30px, 4vw, 48px);
+	font-weight: var(--wt-heading);
+	letter-spacing: -0.032em;
+	line-height: 1.1;
 	text-wrap: balance;
 }
 
 .zh .h2 {
-	font-weight: 700;
-	letter-spacing: -0.01em;
-	line-height: 1.2;
+	font-weight: 600;
+	letter-spacing: -0.012em;
+	line-height: 1.22;
 }
 
 /* Chinese has no spaces, so without this a heading can wrap mid-word (密｜钥).
@@ -268,18 +268,18 @@
 
 .heroTitle {
 	margin-top: 28px;
-	font-size: clamp(44px, 7.6vw, 96px);
-	font-weight: 800;
-	letter-spacing: -0.05em;
-	line-height: 1.02;
+	font-size: clamp(42px, 6.8vw, 84px);
+	font-weight: var(--wt-display);
+	letter-spacing: -0.04em;
+	line-height: 1.05;
 	text-wrap: balance;
 }
 
 .zh .heroTitle {
-	font-size: clamp(40px, 7.4vw, 88px);
-	font-weight: 700;
-	letter-spacing: -0.02em;
-	line-height: 1.14;
+	font-size: clamp(38px, 6.6vw, 78px);
+	font-weight: 600;
+	letter-spacing: -0.018em;
+	line-height: 1.16;
 }
 
 /* Every word sits in the same grid cell, so the slot is as wide as the longest one
@@ -577,10 +577,10 @@
 
 .whyText {
 	max-width: 980px;
-	font-size: clamp(26px, 3.4vw, 44px);
-	font-weight: 700;
-	letter-spacing: -0.03em;
-	line-height: 1.32;
+	font-size: clamp(25px, 3.2vw, 40px);
+	font-weight: var(--wt-heading);
+	letter-spacing: -0.026em;
+	line-height: 1.36;
 	color: var(--ink);
 	text-wrap: pretty;
 	view-timeline-name: --why;
@@ -751,10 +751,10 @@
 
 .loopCopy h3 {
 	margin-top: 16px;
-	font-size: clamp(22px, 2.3vw, 29px);
-	font-weight: 750;
-	letter-spacing: -0.028em;
-	line-height: 1.15;
+	font-size: clamp(21px, 2.2vw, 27px);
+	font-weight: var(--wt-heading);
+	letter-spacing: -0.022em;
+	line-height: 1.2;
 }
 
 .loopCopy p {

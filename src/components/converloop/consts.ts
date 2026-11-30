@@ -12,11 +12,11 @@ export const CONVERLOOP = {
 	// Let the App Store select the visitor's country or region.
 	appStoreUrl: "https://apps.apple.com/app/converloop/id6788364286",
 	contactEmail: "jovidalao@gmail.com",
-	lastUpdated: "October 19, 2026",
+	lastUpdated: "November 16, 2026",
 	// A date is copy too: "最后更新：August 1, 2026" reads as a half-translated page.
-	lastUpdatedZh: "2026 年 10 月 19 日",
+	lastUpdatedZh: "2026 年 11 月 16 日",
 	// The terms are dated on their own, so a change to one document does not
 	// re-date the other.
-	termsLastUpdated: "October 14, 2026",
-	termsLastUpdatedZh: "2026 年 10 月 14 日",
+	termsLastUpdated: "November 16, 2026",
+	termsLastUpdatedZh: "2026 年 11 月 16 日",
 } as const;

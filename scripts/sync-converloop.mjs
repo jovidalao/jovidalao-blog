@@ -45,7 +45,7 @@ await mkdir(destination, { recursive: true });
 for (const [name, text] of prepared) await writeFile(path.join(destination, name), text);
 const publicDestination = path.join(root, "public/converloop");
 await mkdir(publicDestination, { recursive: true });
-for (const name of ["shots", "devices", "icon.webp", "icon.png", "plan-ai.webp", "plan-lifetime.webp"]) {
+for (const name of ["shots", "devices", "icon.webp", "icon.png", "plan-ai.webp", "plan-lifetime.webp", "og-en.png", "og-zh.png"]) {
   await cp(path.join(source, "public", name), path.join(publicDestination, name), { recursive: true });
 }
 await cp(path.join(source, "docs/DEVICE_ARTWORK.md"), path.join(root, "docs/CONVERLOOP_DEVICE_ARTWORK.md"));

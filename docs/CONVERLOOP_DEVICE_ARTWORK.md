@@ -2,9 +2,9 @@
 
 ## Current use
 
-The product page uses readable HTML/CSS feature illustrations in `src/components/ProductPreviews.tsx`, with localized labels in `src/i18n/converloop.ts`. These are static illustrations: their drawn controls are not interactive app controls. Preserve their accessible image labels and hidden decorative contents.
+The product page (`src/components/ConverloopPage.tsx` and `src/components/HeroStage.tsx`) presents real localized app screenshots under `public/shots/{en,zh}/`, framed inside Apple's official product bezels by `Shot.tsx` (which reads intrinsic screenshot dimensions from `src/productMedia.json`). `src/components/ProductPreviews.tsx` remains compiled for reference, while the rendered product page relies strictly on real app captures.
 
-Full screenshots remain under `public/shots/{en,zh}/`. `Shot.tsx` supplies their device framing and reads intrinsic screenshot sizes from `src/productMedia.json`; some screenshots are also used directly in `ConverloopPage.tsx`. The six montage clips and posters in `public/media/` are retained from the earlier presentation. The current product page does not call `AutoVideo` or reference these clips. Updating the current feature illustrations does not require regenerating them.
+On 2026-11-29, screenshots were refreshed against Converloop v1.2.0 (`ConverloopIOS/Converloop` commit `6ba67c7f`, iPhone 17 Pro / iOS 26.5 simulator captures with clean `9:41` status bars, plus Mac Catalyst shell captures from `artifacts/2026-11-29/mac-desktop-shell/before-after.jpg` and inner-screen Duo capture `duo-explanation.webp` rotated to `2274 × 1600`). The six historical montage clips and posters in `public/media/` are retained on disk and are not referenced by the current product page.
 
 ## Artwork sources
 

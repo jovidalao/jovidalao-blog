@@ -1,13 +1,13 @@
 # jovidalao.com
 
-Personal site of jovidalao, plus the Peelday site at [peelday.jovidalao.com](https://peelday.jovidalao.com), rebuilt with Next.js while preserving the original Astro site's pages, content, and interactions. Converloop also has an independent site and repository, [converloopai.com](https://converloopai.com); the same showcase is available inside the personal site at `/converloop` and `/zh/converloop`.
+Personal site of jovidalao, plus the Peelday site at [peelday.jovidalao.com](https://peelday.jovidalao.com) and the Converloop showcase subdomain at [converloop.jovidalao.com](https://converloop.jovidalao.com), built with Next.js static export. Converloop also has its independent official product site and repository at [converloopai.com](https://converloopai.com).
 
 ## Stack
 
 - React + Next.js App Router + TypeScript
 - CSS Modules
 - Local Markdown content rendered at build time
-- Static export deployed to Cloudflare Pages
+- Static export; the personal site runs on OCI through Cloudflare Tunnel, while Peelday remains on Cloudflare Pages
 
 The site intentionally has no account system, authentication, database, or runtime content API because the original product is a public, read-only personal site.
 
@@ -26,9 +26,9 @@ pnpm dev
 
 Blog posts live in `content/blog/en` and `content/blog/zh`. Images referenced by posts live in `public/blog`. Adding or changing content requires a new build and deployment.
 
-Run the Peelday site with `SITE=peelday pnpm dev` (it uses `.next-dev-peelday`, so both dev servers can run at once).
+Run the Peelday site with `SITE=peelday pnpm dev` (uses `.next-dev-peelday`) or the Converloop subdomain with `SITE=converloop pnpm dev` (uses `.next-dev-converloop`), so dev servers do not overwrite each other.
 
-Development uses `.next-dev`; production builds use `.next` and export to `out`. Keeping these separate lets `pnpm build` run while `pnpm dev` is open without overwriting its Webpack modules. Restart dev once after changing this configuration, then reload any tabs that still hold the old modules.
+Development uses `.next-dev` (or the site-specific dev directory); production builds use `.next` and export to `out`. Keeping these separate lets `pnpm build` run while `pnpm dev` is open without overwriting its Webpack modules. Restart dev once after changing this configuration, then reload any tabs that still hold the old modules.
 
 ## Build and preview
 
@@ -41,60 +41,81 @@ pnpm check:static
 pnpm preview
 ```
 
-Prefix each command with `SITE=peelday` to build, check and preview peelday.jovidalao.com instead. Both sites write to `out`, so build the one you want to preview last.
+Prefix each command with `SITE=peelday` to build, check and preview `peelday.jovidalao.com`, or `SITE=converloop` for `converloop.jovidalao.com`. All variants write to `out`, so build the one you want to preview last.
 
 The static checker derives page routes from the App Router and article paths from Markdown files. It checks nonempty HTML, 404, RSS, sitemap, robots, local resources referenced by HTML, and the absence of the server-only `/_next/image` endpoint. It does not test browser interactions or every resource inside CSS.
 
 Preview uses the pinned Cloudflare Wrangler development tool to serve `out` at `http://127.0.0.1:8788`. It verifies the export before starting. `pnpm start` is an alias for the same static preview. Neither command rebuilds the site: run `pnpm build` after editing content or code. `next start` is not used with static export.
 
-Use `pnpm dev` for hot-reload development; verify the exported files and a Pages branch preview before publishing. Test deep links, refreshes, 404 status codes, English/Chinese navigation, themes, images and mobile layout.
+Use `pnpm dev` for hot-reload development; verify the exported files locally before publishing. Test deep links, refreshes, 404 status codes, English/Chinese navigation, themes, images and mobile layout.
 
-## Two sites, one codebase
+## Three sites, one codebase
 
-`SITE=peelday` switches `pageExtensions` in `next.config.ts` to `peelday.tsx`/`peelday.ts`, so that build sees only the `*.peelday.tsx` route files (and `route.peelday.ts` for robots and sitemap); the default build never sees them. Both sites share the components, styles and Header/Footer, which take a `site` prop and link across sites by absolute URL.
+`SITE=peelday` switches `pageExtensions` in `next.config.ts` to `peelday.tsx`/`peelday.ts`, and `SITE=converloop` switches them to `converloop.tsx`/`converloop.ts`, so each subdomain build sees only its own route files; the default build is `jovidalao.com` and never sees either subdomain's routes. All three sites share components, styles and Header/Footer, which take a `site` prop and link across sites by absolute URL.
 
 jovidalao.com:
 
 - `/` and `/zh`
-- `/converloop` and `/zh/converloop` — the product showcase inside the personal-site navigation
 - `/blog` and `/zh/blog` (unpublished while `BLOG_PUBLISHED` is false)
 - `/rss.xml`, `/sitemap.xml`, and `/robots.txt`
 
-peelday.jovidalao.com:
+peelday.jovidalao.com (`SITE=peelday`):
 
 - `/` and `/zh`
-- `/privacy`, `/terms` and their `/zh` versions — the Peelday app and App Store listing link here
+- `/privacy`, `/terms` and their `/zh` versions (the Peelday app and App Store listing link here)
 - `/sitemap.xml` and `/robots.txt`
 
-`public/_redirects` keeps the Converloop showcase local, redirects its legacy desktop paths to that showcase, and sends Converloop legal/support links and Peelday links to their product domains. The rules list pages one by one rather than splats, because the home page still loads images from `/converloop/` and `/peelday/`.
+converloop.jovidalao.com (`SITE=converloop`):
+
+- `/` and `/zh` (the Converloop product showcase inside the personal-site navigation, with an explicit link to `converloopai.com`)
+- `/sitemap.xml` and `/robots.txt`
+
+`public/_redirects` redirects `/converloop`, `/zh/converloop`, and legacy desktop paths to `https://converloop.jovidalao.com/`, sends Converloop legal/support paths to `https://converloopai.com/`, and sends Peelday paths to `https://peelday.jovidalao.com/`. The rules list pages one by one rather than splats, because the home page still loads images from `/converloop/` and `/peelday/`.
 
 ## Deployment
 
-Both sites are Cloudflare Pages projects connected to this repository. Use the same build mode and tool versions for production and branch previews:
+The personal site `jovidalao.com` is served by Nginx on OCI through the
+`oci-websites-20261114` Cloudflare Tunnel. Nginx listens only on
+`127.0.0.1:8080`; Cloudflare supplies the public HTTPS endpoint and the tunnel encrypts
+origin traffic. This migration does not move `peelday.jovidalao.com`.
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Build command | `pnpm build` |
-| Build output directory | `out` |
-| Root directory | Repository root |
-| Node version | `22.22.2` via `.node-version`; any `NODE_VERSION` override must match |
-| pnpm version | `PNPM_VERSION=10.11.1`, matching `packageManager` |
-| Branch previews | Enabled for non-production branches |
-| Custom domain | jovidalao.com project: `jovidalao.com`. Peelday project: `peelday.jovidalao.com` |
-| Site variable | Peelday project only: `SITE=peelday` |
+With Node **22.22.2** and pnpm **10.11.1** active, deploy the personal site using:
 
-Cloudflare automatically installs dependencies using pnpm and the committed lockfile. Check the actual installation versions in deployment logs. A framework preset is optional with these explicit settings; **Next.js (Static HTML Export)** is also suitable. Deploy `out`, not `.next` or the former Astro `dist` directory.
+```sh
+bash scripts/deploy-oci.sh
+```
 
-`next.config.ts` always enables `output: "export"` and `images.unoptimized`. App Router pages and Server Components render at build time; client-side navigation, themes and locale switching remain interactive. RSS, robots and sitemap are generated as static files. `CF_PAGES` no longer selects a different build mode.
+The script builds the working tree, runs typecheck/static verification, uploads `out`
+using `~/.ssh/oci_rsa`, retains old immutable bundles for cached clients, and atomically
+switches `/var/www/jovidalao-blog/current`. It keeps the previous release and restores
+it if the origin health check fails. Review uncommitted changes first. `SITE=peelday`
+and `SITE=converloop` are rejected to prevent publishing the wrong site. Changes to `public/_redirects` also
+require updating `/etc/nginx/sites-available/jovidalao-blog.nginx` on the server.
 
-Images are served directly. This does not compress images or generate responsive variants; resize and compress new assets before publishing. Request-time features such as Server Actions, cookies, SSR and ISR require a runtime deployment and a separate architecture decision.
+A Git push alone does not publish the OCI site. After deployment, verify production
+English/Chinese pages, the Converloop showcase, redirects, RSS/sitemap/robots, assets,
+HTTPS and 404 behavior. The `X-Origin: oci-joviwdev-arm` header identifies OCI. Blog
+article routes remain unpublished while `BLOG_PUBLISHED` is false.
 
-`vercel.json` retains the same build command, which now also produces a static export. Vercel deployment is not part of the verification scope for this change. Moving to another static host requires checking clean URLs, redirects, 404 responses, headers and the custom domain.
+The `jovidalao-blog` Cloudflare Pages project and its production deployment remain at
+`https://jovidalao-blog.pages.dev` for rollback. Its Git integration can still build
+Pages, but DNS now controls which host serves the production domain. To roll back
+hosting, restore the proxied apex CNAME target to `jovidalao-blog.pages.dev`. Original
+zone records are backed up under `/var/backups/website-migration-20261114/` on OCI.
+Do not change Peelday, other subdomains or mail records. For an OCI content rollback,
+atomically restore `current` to the previous release and restore matching Nginx config
+if it changed. Services `nginx` and `cloudflared-websites` start automatically.
 
-After a branch preview succeeds, verify its pages and interactions before merging. After publishing to `main`, wait for the Pages deployment to succeed and check the production domain. A successful push or local build alone does not confirm publication. Record the previous successful production deployment and build settings so they can be restored if needed.
+Peelday remains a separate Cloudflare Pages build from `main` with command
+`pnpm build`, output `out`, `SITE=peelday`, `PNPM_VERSION=10.11.1`, Node `22.22.2`,
+and custom domain `peelday.jovidalao.com`. Branch previews remain available. Confirm
+the Pages deployment and live domain after publishing Peelday.
 
-The implementation scope and validation record are documented in [the static deployment plan](docs/STATIC_DEPLOYMENT_PLAN.md).
+`converloop.jovidalao.com` builds in the same way using `SITE=converloop` (`pnpm build`, output `out`, Node `22.22.2`, pnpm `10.11.1`) and requires its matching DNS record plus Cloudflare Pages project or OCI Nginx vhost before going live.
+
+`next.config.ts` keeps `output: "export"` and `images.unoptimized`. Both sites render
+at build time and serve images directly; there is no Next.js runtime server. Do not
+introduce request-time features without a separate architecture decision.
 
 ## Keeping the Converloop showcase in sync
 

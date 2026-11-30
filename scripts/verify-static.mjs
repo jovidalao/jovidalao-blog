@@ -4,10 +4,23 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "out");
-// SITE=peelday checks the peelday.jovidalao.com export, built from *.peelday.tsx routes.
-const peelday = process.env.SITE === "peelday";
-const origin = peelday ? "https://peelday.jovidalao.com" : "https://jovidalao.com";
-const pageFile = peelday ? "page.peelday.tsx" : "page.tsx";
+// SITE=peelday checks peelday.jovidalao.com; SITE=converloop checks converloop.jovidalao.com.
+const site = process.env.SITE === "peelday"
+  ? "peelday"
+  : process.env.SITE === "converloop"
+    ? "converloop"
+    : "home";
+const isSubdomain = site !== "home";
+const origin = site === "peelday"
+  ? "https://peelday.jovidalao.com"
+  : site === "converloop"
+    ? "https://converloop.jovidalao.com"
+    : "https://jovidalao.com";
+const pageFile = site === "peelday"
+  ? "page.peelday.tsx"
+  : site === "converloop"
+    ? "page.converloop.tsx"
+    : "page.tsx";
 
 async function verify() {
   try {
@@ -29,7 +42,7 @@ async function verify() {
     }
   }
 
-  for (const file of ["404.html", "robots.txt", "sitemap.xml", ...(peelday ? [] : ["rss.xml", "_redirects"])]) {
+  for (const file of ["404.html", "robots.txt", "sitemap.xml", ...(isSubdomain ? [] : ["rss.xml", "_redirects"])]) {
     await requireFile(file, "Required export");
   }
 
@@ -62,7 +75,7 @@ async function verify() {
     }
   }
 
-  if (!peelday) {
+  if (!isSubdomain) {
     const redirects = await readFile(path.join(output, "_redirects"), "utf8");
     for (const line of redirects.split("\n")) {
       const [from, , status] = line.trim().split(/\s+/);
@@ -108,7 +121,7 @@ async function verify() {
 
   for (const asset of assets) await requireFile(asset, "Local resource");
   if (failures.length) throw new Error(failures.join("\n"));
-  console.log(`Static export verified: ${routes.size} page routes, ${htmlFiles.length} HTML files, ${assets.size} local resources, ${peelday ? "" : "RSS, redirects, "}sitemap, robots and 404 for ${origin}.`);
+  console.log(`Static export verified: ${routes.size} page routes, ${htmlFiles.length} HTML files, ${assets.size} local resources, ${isSubdomain ? "" : "RSS, redirects, "}sitemap, robots and 404 for ${origin}.`);
 }
 
 verify().catch((error) => {

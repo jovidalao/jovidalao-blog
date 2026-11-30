@@ -68,7 +68,7 @@ export function ScenePreview({ locale }: { locale: Locale }) {
 export function ExpressionPreview({ locale }: { locale: Locale }) {
 	const c = getConverloop(locale);
 	return (
-		<Preview label={c.message.ask.alt} name="expression" className={s.expression}>
+		<Preview label={c.message.explain.alt} name="expression" className={s.expression}>
 			<p className={s.question}>{c.preview.expression.question}</p>
 			<div className={s.answer}><span className={s.answerIcon}><Icon name="sparkle" /></span><p lang="en">{c.preview.expression.answer}</p></div>
 			<div className={s.messageTools}><Icon name="headphones" /><Icon name="book" /></div>
@@ -91,9 +91,10 @@ export function SceneLibraryPreview({ locale }: { locale: Locale }) {
 
 export function ListeningPreview({ locale }: { locale: Locale }) {
 	const c = getConverloop(locale);
+	const card = c.listen.cards[0];
 	return (
-		<Preview label={c.listen.listening.alt} name="listening" className={s.listening}>
-			<div className={s.bar}><Icon name="headphones" /><span>{c.listen.listening.tag}</span><small>{c.preview.listening.sentence}</small></div>
+		<Preview label={card.alt} name="listening" className={s.listening}>
+			<div className={s.bar}><Icon name="headphones" /><span>{card.tag}</span><small>{c.preview.listening.sentence}</small></div>
 			<div className={s.playlist} lang="en"><p className={s.activeSentence}>{sentence}</p><p>It really is! Perfect for a walk.</p><p>Do you have any plans to get outside?</p></div>
 			<div className={s.playback}><span>{c.preview.listening.speed}</span><span className={s.play}><Play /></span><span>{c.preview.listening.loop}</span></div>
 		</Preview>
@@ -102,9 +103,10 @@ export function ListeningPreview({ locale }: { locale: Locale }) {
 
 export function DictationPreview({ locale }: { locale: Locale }) {
 	const c = getConverloop(locale);
+	const card = c.listen.cards[1];
 	return (
-		<Preview label={c.listen.dictation.alt} name="dictation" className={s.dictation}>
-			<div className={s.bar}><Icon name="edit" /><span>{c.listen.dictation.tag}</span></div>
+		<Preview label={card.alt} name="dictation" className={s.dictation}>
+			<div className={s.bar}><Icon name="edit" /><span>{card.tag}</span></div>
 			<span className={s.meta}>{c.preview.dictation.progress}</span>
 			<div className={s.progress}>{Array.from({ length: 10 }, (_, i) => <i key={i} data-current={i === 0 || undefined} />)}</div>
 			<p className={s.typedSentence} lang="en">The weather is lovely today,<span className={s.caret} /></p>
