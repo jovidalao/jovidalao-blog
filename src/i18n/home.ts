@@ -16,8 +16,6 @@ const content = {
 		sayHello: "Say hello",
 		writing: "Read the blog",
 		shots: {
-			peeldayHero: "Peelday v1.2.1 diary page with photo cutouts, weather stamps and text stickers on dotted cream paper",
-			converloopHero: "Converloop v1.2.0 conversation with expression help, inline corrections and a natural rewrite",
 			peeldayCard: "Peelday v1.2.1 Memory Wall showing a grid of decorated diary days across the month",
 			converloopCard: "Converloop v1.2.0 Bento Home showing Scene Library, Learning Activity, Sentence Book, Learning Items and live scenarios",
 		},
@@ -139,8 +137,6 @@ const content = {
 		sayHello: "打个招呼",
 		writing: "读读博客",
 		shots: {
-			peeldayHero: "贴贴手帐 1.2.1 页面：点阵米色纸上贴着照片抠图、天气贴纸和文字贴纸",
-			converloopHero: "Converloop 1.2.0 对话页：地道表达求助、行内红绿纠错与自然润色",
 			peeldayCard: "贴贴手帐 1.2.1 回忆墙：一览整月每一天贴好的手帐页面",
 			converloopCard: "Converloop 1.2.0 首页：场景库、学习活跃度、句子本、错题与知识点及进行中场景",
 		},

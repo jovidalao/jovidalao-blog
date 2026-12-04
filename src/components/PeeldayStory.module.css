@@ -1,0 +1,1541 @@
+/*
+  The Peelday story: chapters scroll past one sticky iPhone. On wide screens the
+  phone glides to the side the text is not on; on narrow ones it stays docked
+  under the header and the text scrolls up beneath it. Inside the phone,
+  everything is sized in screen widths (cqw), so the app's proportions hold at
+  any phone size.
+*/
+
+.story,
+.board {
+	/* The app's springs, sampled: AppMotion.stamp (0.5 / 0.65, 0.79s), .snap (0.28 / 0.82, 0.37s),
+	   the cutout's lift (0.42 / 0.62, 0.66s), the wall's gather (0.42 / 0.84, 0.55s) and landing
+	   (0.5 / 0.82, 0.65s), and a critically damped glide (0.8 / 1, 1.08s). */
+	--stamp-spring: linear(0, 0.044, 0.153, 0.295, 0.448, 0.594, 0.725, 0.833, 0.919, 0.982, 1.025, 1.052, 1.065, 1.068, 1.065, 1.057, 1.047, 1.037, 1.027, 1.018, 1.011, 1.005, 1.001, 0.998, 0.996, 0.996, 0.995, 0.996, 0.996, 0.997, 0.998, 1);
+	--snap-spring: linear(0, 0.101, 0.304, 0.514, 0.69, 0.82, 0.907, 0.961, 0.991, 1.005, 1.011, 1.011, 1.009, 1.007, 1.005, 1.003, 1);
+	--lift-spring: linear(0, 0.061, 0.206, 0.387, 0.569, 0.732, 0.865, 0.962, 1.028, 1.066, 1.082, 1.082, 1.073, 1.06, 1.044, 1.029, 1.017, 1.007, 1, 0.996, 0.994, 0.993, 0.993, 0.994, 0.996, 0.997, 1);
+	--gather-spring: linear(0, 0.057, 0.184, 0.335, 0.484, 0.617, 0.727, 0.814, 0.879, 0.926, 0.959, 0.981, 0.994, 1.002, 1.006, 1.008, 1.008, 1.007, 1.006, 1.005, 1.003, 1.002, 1);
+	--wall-spring: linear(0, 0.042, 0.14, 0.264, 0.395, 0.519, 0.63, 0.725, 0.802, 0.864, 0.911, 0.946, 0.971, 0.988, 0.999, 1.006, 1.01, 1.011, 1.011, 1.01, 1.009, 1.007, 1.006, 1.005, 1.004, 1.003, 1);
+	--glide: linear(0, 0.017, 0.06, 0.119, 0.187, 0.259, 0.331, 0.402, 0.468, 0.53, 0.587, 0.638, 0.684, 0.726, 0.762, 0.795, 0.823, 0.848, 0.869, 0.888, 0.904, 0.918, 0.93, 0.941, 0.95, 0.957, 0.964, 0.969, 0.974, 0.978, 0.981, 0.984, 0.987, 0.989, 0.991, 0.992, 0.993, 0.994, 0.995, 0.996, 0.997, 0.997, 0.998, 1);
+	--carry: cubic-bezier(0.42, 0, 0.58, 1);
+	--accent: #c84b45;
+	--sheet-ink: rgb(42 38 32 / 0.2);
+	--well: #e9e2d5;
+	--hand: "Bradley Hand", "Segoe Print", "Hannotate SC", "HanziPen SC", "Kaiti SC", cursive;
+	--rounded: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Yuanti SC", var(--font-sans), sans-serif;
+}
+
+.story {
+	--head: 64px;
+	position: relative;
+}
+
+:global(:root[data-theme="dark"]) .story {
+	--accent: #e0675f;
+	--sheet-ink: rgb(244 238 223 / 0.15);
+	--well: #24201b;
+}
+
+/* ---------- chapters ---------- */
+
+.chapter {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 48px;
+	align-items: center;
+	width: 100%;
+	max-width: var(--wrap);
+	min-height: calc(100svh - var(--head));
+	margin-inline: auto;
+	padding: 56px 24px;
+}
+
+.copy {
+	grid-column: 1;
+	max-width: 500px;
+	opacity: 0.16;
+	translate: 0 18px;
+	transition: opacity 0.6s var(--ease-out), translate 0.8s var(--ease-out);
+}
+
+.chapter[data-side="left"] .copy {
+	grid-column: 2;
+}
+
+.chapter[data-on] .copy {
+	opacity: 1;
+	translate: 0 0;
+}
+
+.opening .copy {
+	max-width: 560px;
+}
+
+.title {
+	margin-top: 26px;
+	font-size: clamp(42px, 5.4vw, 76px);
+	font-weight: var(--wt-display);
+	letter-spacing: -0.04em;
+	line-height: 1.05;
+	text-wrap: balance;
+}
+
+.lede {
+	margin-top: 24px;
+	max-width: 46ch;
+	font-size: clamp(16.5px, 1.5vw, 18.5px);
+	line-height: 1.68;
+	color: var(--ink-2);
+	text-wrap: pretty;
+}
+
+.kicker {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 18px;
+	font-size: 13.5px;
+	font-weight: 600;
+	color: var(--ink-2);
+}
+
+.kicker > span {
+	padding: 2px 7px;
+	border-radius: 6px;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--accent);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.points {
+	display: grid;
+	gap: 16px;
+	margin: 28px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.points li {
+	position: relative;
+	padding-left: 18px;
+}
+
+.points li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 9px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--accent);
+}
+
+.points b {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ink);
+}
+
+.points span {
+	display: block;
+	margin-top: 3px;
+	font-size: 14.5px;
+	line-height: 1.6;
+	color: var(--ink-2);
+}
+
+/* ---------- the phone ---------- */
+
+.layer {
+	/* Half the gap between the two text columns' centres. */
+	--reach: calc((min(100vw, var(--wrap)) - 48px) / 4 + 12px);
+	position: sticky;
+	top: var(--head);
+	z-index: 2;
+	height: calc(100svh - var(--head));
+	/* Lies over the opening chapter, so the phone is already in the hero. */
+	margin-top: calc(var(--head) - 100svh);
+	pointer-events: none;
+}
+
+.phone {
+	--side: 1;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	height: min(calc(100svh - var(--head) - 88px), 720px);
+	aspect-ratio: 1350 / 2760;
+	translate: -50% -50%;
+	transform: translateX(calc(var(--side) * var(--reach))) rotate(calc(var(--side) * var(--tilt, 1.5deg))) scale(var(--zoom, 1));
+	transition: transform 1.08s var(--glide);
+	isolation: isolate;
+	will-change: transform;
+	pointer-events: auto;
+}
+
+.phone[data-side="left"] {
+	--side: -1;
+}
+
+/* A shadow on its own layer, so redrawing the screen never redraws a filter. */
+.phone::before {
+	content: "";
+	position: absolute;
+	inset: 2% 4% 1%;
+	z-index: -1;
+	border-radius: 16% / 7.6%;
+	box-shadow: 0 46px 80px -26px rgb(20 23 31 / 0.38), 0 10px 24px rgb(20 23 31 / 0.1);
+}
+
+/* Screen opening measured in Apple's 1350 × 2760 device image (as Shot.tsx). */
+.screen {
+	position: absolute;
+	left: 5.333333%;
+	top: 2.5%;
+	width: 89.333333%;
+	height: 95%;
+	border-radius: 15% / 6.9%;
+	overflow: hidden;
+	isolation: isolate;
+	container-type: size;
+	background: var(--well);
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+
+.bezel {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.filters {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+.page,
+.maker,
+.wall,
+.widgets {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	scale: 0.97;
+	pointer-events: none;
+	transition: opacity 0.45s var(--ease-out), scale 0.55s var(--ease-out);
+}
+
+.page[data-on],
+.maker[data-on],
+.wall[data-on],
+.widgets[data-on] {
+	opacity: 1;
+	scale: 1;
+	pointer-events: auto;
+}
+
+.status {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 12.4cqw;
+	padding: 1.8cqw 9.5cqw 0 12cqw;
+	font-size: 3.9cqw;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+	color: var(--ink);
+	pointer-events: none;
+	transition: opacity 0.3s var(--ease-out);
+}
+
+.status i {
+	width: 6.4cqw;
+	height: 3cqw;
+	border-radius: 0.9cqw;
+	box-shadow: inset 0 0 0 0.3cqw currentColor, inset 0 0 0 0.75cqw transparent;
+	background: linear-gradient(90deg, currentColor 72%, transparent 72%) 0.75cqw 0.75cqw / calc(100% - 1.5cqw) calc(100% - 1.5cqw) no-repeat;
+	opacity: 0.85;
+}
+
+
+/* ---------- paper (PaperPalette, PaperPattern) ---------- */
+
+.page,
+.tile,
+.leaf,
+.desk {
+	--sheet: #f7f1e5;
+	--u: 4.6cqw;
+	--pattern: radial-gradient(circle at calc(var(--u) / 2) calc(var(--u) / 2), var(--sheet-ink) 0.32cqw, transparent 0.46cqw) 0 0 / var(--u) var(--u);
+	background: var(--pattern), var(--sheet);
+}
+
+:is(.page, .tile, .leaf, .desk)[data-paper="white"] { --sheet: #fcfbf8; }
+:is(.page, .tile, .leaf, .desk)[data-paper="kraft"] { --sheet: #e6d5b8; }
+:is(.page, .tile, .leaf, .desk)[data-paper="butter"] { --sheet: #faf1d3; }
+:is(.page, .tile, .leaf, .desk)[data-paper="blush"] { --sheet: #f9e8e3; }
+:is(.page, .tile, .leaf, .desk)[data-paper="lavender"] { --sheet: #eee9f5; }
+:is(.page, .tile, .leaf, .desk)[data-paper="sky"] { --sheet: #e6eef6; }
+:is(.page, .tile, .leaf, .desk)[data-paper="mint"] { --sheet: #e6f0e5; }
+
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk) { --sheet: #1b1714; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="white"] { --sheet: #1a1a1b; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="kraft"] { --sheet: #251e16; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="butter"] { --sheet: #1f1c13; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="blush"] { --sheet: #221819; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="lavender"] { --sheet: #1c1922; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="sky"] { --sheet: #161b21; }
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-paper="mint"] { --sheet: #151c18; }
+
+:is(.page, .tile, .leaf, .desk)[data-pattern="grid"] {
+	--pattern: linear-gradient(var(--sheet-ink) 0.22cqw, transparent 0.22cqw) 0 0 / 5cqw 5cqw, linear-gradient(90deg, var(--sheet-ink) 0.22cqw, transparent 0.22cqw) 0 0 / 5cqw 5cqw;
+}
+:is(.page, .tile, .leaf, .desk)[data-pattern="ruled"] {
+	--pattern: linear-gradient(transparent calc(6.4cqw - 0.24cqw), var(--sheet-ink) calc(6.4cqw - 0.24cqw)) 0 0 / 100% 6.4cqw;
+}
+:is(.page, .tile, .leaf, .desk)[data-pattern="isometric"] {
+	--pattern: radial-gradient(circle, var(--sheet-ink) 0.3cqw, transparent 0.44cqw) 0 0 / 5cqw 8.66cqw, radial-gradient(circle, var(--sheet-ink) 0.3cqw, transparent 0.44cqw) 2.5cqw 4.33cqw / 5cqw 8.66cqw;
+}
+:is(.page, .tile, .leaf, .desk)[data-pattern="cross"] {
+	--pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 7v6M7 10h6' stroke='%232a2620' stroke-opacity='.26'/%3E%3C/svg%3E") 0 0 / 5.2cqw 5.2cqw;
+}
+:global(:root[data-theme="dark"]) :is(.page, .tile, .leaf, .desk)[data-pattern="cross"] {
+	--pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 7v6M7 10h6' stroke='%23f4eedf' stroke-opacity='.2'/%3E%3C/svg%3E") 0 0 / 5.2cqw 5.2cqw;
+}
+:is(.page, .tile, .leaf, .desk)[data-pattern="gingham"] {
+	--pattern: linear-gradient(90deg, rgb(200 75 69 / 0.13) 50%, transparent 50%) 0 0 / 6cqw 6cqw, linear-gradient(rgb(200 75 69 / 0.13) 50%, transparent 50%) 0 0 / 6cqw 6cqw;
+}
+:is(.page, .tile, .leaf, .desk)[data-pattern="plain"] {
+	--pattern: none;
+}
+
+/* ---------- today's page ---------- */
+
+/* Pinched (PageLift.followingPinch), then landed in its card, cropped to its stickers. */
+.page {
+	transform-origin: 50% var(--cy);
+	clip-path: inset(0 0 0 0 round 0);
+	transition: opacity 0.45s var(--ease-out), scale 0.55s var(--ease-out), transform 0.65s var(--wall-spring), clip-path 0.65s var(--wall-spring), background-color 0.35s var(--ease-out);
+}
+
+.page[data-pinch] {
+	transform: translateY(2cqw) scale(0.8);
+	clip-path: inset(0 0 0 0 round 11cqw);
+	transition-duration: 0.45s, 0.55s, 0.55s, 0.55s, 0.35s;
+	transition-timing-function: var(--ease-out), var(--ease-out), var(--carry), var(--carry), var(--ease-out);
+}
+
+.page[data-wall] {
+	transform: translate(var(--tx), var(--ty)) scale(var(--s));
+	clip-path: var(--clip);
+}
+
+.page[data-wall][data-open] {
+	transform: none;
+	clip-path: inset(0 0 0 0 round 0);
+}
+
+/* The desk under the wall: the paper a step darker (far darker in dark mode). */
+.desk {
+	position: absolute;
+	inset: 0;
+	background: color-mix(in srgb, var(--sheet) 90%, #000);
+	opacity: 0;
+	transition: opacity 0.3s var(--ease-out);
+}
+
+:global(:root[data-theme="dark"]) .desk {
+	background: color-mix(in srgb, var(--sheet) 40%, #000);
+}
+
+.desk[data-on] {
+	opacity: 1;
+}
+
+/* A card's shadow, cast by a plain shape under it (OverviewCardStyle.Shadow). */
+.shade {
+	position: absolute;
+	left: var(--l);
+	top: var(--t);
+	width: var(--w);
+	height: var(--h);
+	border-radius: 3.56cqw;
+	background: var(--sheet, transparent);
+	box-shadow: 0 1.3cqw 2.6cqw rgb(0 0 0 / 0.18), 0 0.25cqw 0.4cqw rgb(0 0 0 / 0.1);
+	opacity: 0;
+	transition: opacity 0.2s var(--ease-out);
+}
+
+.desk .shade[data-on] {
+	opacity: 1;
+	transition: opacity 0.3s var(--ease-out) 0.3s;
+}
+
+.pill {
+	position: absolute;
+	top: 14cqw;
+	left: 5cqw;
+	z-index: 1;
+	padding: 1.3cqw 3.2cqw;
+	border-radius: 99px;
+	background: color-mix(in srgb, var(--card) 88%, transparent);
+	box-shadow: 0 0 0 0.2cqw var(--line-strong);
+	font-size: 3.4cqw;
+	font-weight: 600;
+	color: var(--ink);
+	white-space: nowrap;
+}
+
+.pill:empty {
+	visibility: hidden;
+}
+
+/* On the wall the card carries its own day label, as the app's thumbnails do. */
+.pill {
+	transition: opacity 0.2s var(--ease-out);
+}
+
+.page[data-wall]:not([data-open]) .pill {
+	opacity: 0;
+}
+
+.slot {
+	position: absolute;
+	left: var(--x);
+	top: var(--y);
+	width: calc(var(--w) * 1cqw);
+	translate: -50% -50%;
+	transform: translate(var(--dx, 0px), var(--dy, 0px));
+	container-type: inline-size;
+	touch-action: manipulation;
+}
+
+.page .slot {
+	cursor: grab;
+}
+
+.page .slot[data-lifted] {
+	cursor: grabbing;
+}
+
+/* Stickers on a web page (StickerBoard): they wait to land until the board scrolls into view. */
+.board {
+	container-type: inline-size;
+}
+
+.board .slot {
+	cursor: grab;
+}
+
+.board .slot[data-lifted] {
+	cursor: grabbing;
+}
+
+.board:not([data-in]) .pose {
+	animation-play-state: paused;
+}
+
+@media (hover: hover) {
+	.board .slot:not([data-lifted]):hover .pose {
+		--lift: 1.03;
+	}
+}
+
+/* Carried by the demo fingertip, at the fingertip's pace. */
+.slot[data-demo] {
+	transition: transform 0.6s var(--carry);
+}
+
+.slot img {
+	pointer-events: none;
+	-webkit-user-drag: none;
+}
+
+/* StickerShadow, by kind: paper on paper gets a contact line under a faint lift. */
+.pose {
+	--shade: drop-shadow(0 0.6px 0.7px rgb(0 0 0 / 0.22)) drop-shadow(0 4px 9px rgb(0 0 0 / 0.11));
+	display: block;
+	transform: rotate(var(--r)) scale(var(--lift, 1));
+	filter: var(--shade);
+	transition: transform 0.37s var(--snap-spring), filter 0.24s var(--ease-out);
+	animation: land 0.79s var(--stamp-spring) backwards;
+	animation-delay: calc(0.45s + var(--i) * 0.1s);
+}
+
+.slot[data-kind="cutout"] .pose { --shade: drop-shadow(0 3px 8px rgb(0 0 0 / 0.2)); }
+.slot[data-kind="text"] .pose { --shade: drop-shadow(0 1.5px 4px rgb(0 0 0 / 0.1)); }
+.slot[data-kind="flat"] .pose { --shade: drop-shadow(0 1px 3px rgb(0 0 0 / 0.1)); }
+
+.slot[data-still] .pose {
+	animation: none;
+}
+
+.slot[data-lifted] .pose {
+	--lift: 1.06;
+	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 10px 16px rgb(0 0 0 / 0.28));
+}
+
+/* New stickers fly out of the + button, as on the canvas. */
+.slot[data-fresh] .pose {
+	animation-name: enter;
+	animation-delay: 0s;
+}
+
+@keyframes land {
+	from {
+		opacity: 0;
+		transform: translateY(-26px) rotate(calc(var(--r) + 14deg)) scale(1.5);
+	}
+}
+
+@keyframes enter {
+	from {
+		opacity: 0.2;
+		transform: translate(var(--fx), var(--fy)) rotate(calc(var(--r) - 10deg)) scale(0.4);
+	}
+}
+
+.add {
+	position: absolute;
+	left: 50%;
+	bottom: 6cqw;
+	z-index: 1000;
+	display: grid;
+	place-items: center;
+	width: 14cqw;
+	aspect-ratio: 1;
+	translate: -50% 0;
+	border-radius: 50%;
+	background: var(--accent);
+	color: #fff7e8;
+	box-shadow: 0 0.4cqw 0.6cqw rgb(0 0 0 / 0.14), 0 3cqw 6cqw -2cqw color-mix(in srgb, var(--accent) 80%, transparent);
+	transition: scale 0.16s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+
+/* The wall shows the page, not its tools. */
+.page[data-wall] .add {
+	opacity: 0;
+}
+
+.add:active {
+	scale: 0.92;
+}
+
+.add svg {
+	width: 6.4cqw;
+	height: 6.4cqw;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.6;
+	stroke-linecap: round;
+}
+
+/* The paper picker, as a sheet over the page. */
+.sheet {
+	position: absolute;
+	left: 2.5cqw;
+	right: 2.5cqw;
+	bottom: 2.5cqw;
+	z-index: 2000;
+	padding: 5cqw 5cqw 6cqw;
+	border-radius: 8cqw;
+	background: color-mix(in srgb, var(--card) 92%, transparent);
+	-webkit-backdrop-filter: blur(12px) saturate(1.4);
+	backdrop-filter: blur(12px) saturate(1.4);
+	box-shadow: 0 0 0 0.2cqw var(--line), 0 6cqw 14cqw -4cqw rgb(0 0 0 / 0.35);
+	translate: 0 120%;
+	transition: translate 0.55s var(--snap-spring);
+}
+
+.sheet[data-on] {
+	translate: 0 0;
+}
+
+.sheet > p {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1.6cqw;
+	margin-bottom: 4cqw;
+	font-size: 4.4cqw;
+	font-weight: 650;
+	text-align: center;
+	color: var(--ink);
+}
+
+.tiles,
+.tints {
+	display: grid;
+	gap: 1.8cqw;
+}
+
+.tiles {
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.tints {
+	grid-template-columns: repeat(8, minmax(0, 1fr));
+	margin-top: 4.4cqw;
+}
+
+.tile,
+.tint {
+	aspect-ratio: 1;
+	box-shadow: inset 0 0 0 0.3cqw rgb(0 0 0 / 0.1);
+	transition: box-shadow 0.16s var(--ease-out);
+}
+
+.tile {
+	border-radius: 2.2cqw;
+}
+
+.tint {
+	border-radius: 50%;
+	background: var(--sw);
+}
+
+.sheet > p > b {
+	padding: 0.5cqw 1.7cqw;
+	border-radius: 99px;
+	background: var(--accent);
+	font-size: 2.6cqw;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: #fff7e8;
+}
+
+:global(:root[data-theme="dark"]) :is(.tile, .tint):not([aria-pressed="true"]) {
+	box-shadow: inset 0 0 0 0.3cqw rgb(255 255 255 / 0.16);
+}
+
+.tile[aria-pressed="true"],
+.tint[aria-pressed="true"] {
+	box-shadow: inset 0 0 0 0.3cqw rgb(0 0 0 / 0.1), 0 0 0 0.7cqw var(--card), 0 0 0 1.3cqw var(--accent);
+}
+
+:is(.tint, .day)[data-tint="cream"] { --sw: #f7f1e5; }
+:is(.tint, .day)[data-tint="white"] { --sw: #fcfbf8; }
+:is(.tint, .day)[data-tint="kraft"] { --sw: #e6d5b8; }
+:is(.tint, .day)[data-tint="butter"] { --sw: #faf1d3; }
+:is(.tint, .day)[data-tint="blush"] { --sw: #f9e8e3; }
+:is(.tint, .day)[data-tint="lavender"] { --sw: #eee9f5; }
+:is(.tint, .day)[data-tint="sky"] { --sw: #e6eef6; }
+:is(.tint, .day)[data-tint="mint"] { --sw: #e6f0e5; }
+
+/* ---------- the sticker maker (OnboardingCutoutScene, in screen widths) ---------- */
+
+.maker {
+	background: transparent;
+}
+
+.makerTitle {
+	position: absolute;
+	inset: 14.5cqw 0 auto;
+	font-size: 4.4cqw;
+	font-weight: 650;
+	text-align: center;
+	color: var(--ink);
+}
+
+.photo {
+	position: absolute;
+	left: 12cqw;
+	top: 32cqw;
+	width: 76cqw;
+	height: 101.3cqw;
+	padding: 0;
+	border-radius: 4.6cqw;
+	overflow: hidden;
+	box-shadow: 0 0 0 1.1cqw #fff, 0 3cqw 7cqw rgb(0 0 0 / 0.16);
+	cursor: pointer;
+	transition: transform 0.79s var(--stamp-spring), opacity 0.4s var(--ease-out);
+}
+
+.photo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: filter 0.4s var(--ease-out);
+}
+
+.photo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--bg);
+	opacity: 0;
+	transition: opacity 0.4s var(--ease-out);
+}
+
+.maker:not([data-phase="photo"]) .photo img {
+	filter: saturate(0.25);
+}
+
+.maker:not([data-phase="photo"]) .photo::after {
+	opacity: 0.45;
+}
+
+/* Placed: the photo steps back and turns while the sticker lands beside it. */
+.maker[data-phase="placed"] .photo {
+	transform: translate(-10.6cqw, -8.1cqw) rotate(-7deg) scale(0.82);
+}
+
+.maker[data-phase="style"] .photo {
+	opacity: 0;
+	transform: translate(-14cqw, -12cqw) rotate(-9deg) scale(0.7);
+	pointer-events: none;
+}
+
+/* The sticker at its placed size (0.74 of the photo), starting exactly over its subject
+   (0.193, 0.228, 0.483 of the photo). */
+.lift {
+	position: absolute;
+	left: 45cqw;
+	top: 79.9cqw;
+	width: 56.2cqw;
+	translate: -50% -50%;
+	transform: scale(0.653);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform 0.66s var(--lift-spring), filter 0.3s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+
+.maker[data-phase="lifted"] .lift {
+	opacity: 1;
+	transform: rotate(-3deg) scale(0.731);
+	filter: drop-shadow(0 10px 16px rgb(0 0 0 / 0.3));
+}
+
+.maker[data-phase="placed"] .lift,
+.maker[data-phase="style"] .lift {
+	opacity: 1;
+	transform: translate(20.2cqw, 23cqw) rotate(6deg);
+	filter: drop-shadow(0 4px 9px rgb(0 0 0 / 0.2));
+	transition-duration: 0.79s, 0.3s, 0.2s;
+	transition-timing-function: var(--stamp-spring), var(--ease-out), var(--ease-out);
+}
+
+.maker[data-phase="style"] .lift {
+	transform: translate(5cqw, 16cqw) rotate(-3deg) scale(1.12);
+}
+
+.edges {
+	position: absolute;
+	inset: 160cqw 0 auto;
+	display: grid;
+	justify-items: center;
+	gap: 4cqw;
+	opacity: 0;
+	translate: 0 5cqw;
+	pointer-events: none;
+	transition: opacity 0.3s var(--ease-out), translate 0.37s var(--snap-spring);
+}
+
+.maker[data-phase="style"] .edges {
+	opacity: 1;
+	translate: 0 0;
+	pointer-events: auto;
+	transition-delay: 0.2s;
+}
+
+.edges > p {
+	font-size: 3.8cqw;
+	font-weight: 600;
+	color: var(--ink-2);
+}
+
+.edges > div {
+	display: flex;
+	gap: 3.6cqw;
+}
+
+.edges button {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 13cqw;
+	aspect-ratio: 1;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--card);
+	box-shadow: var(--ring), 0 0.6cqw 1.6cqw rgb(0 0 0 / 0.1);
+	outline: 0.5cqw solid transparent;
+	outline-offset: 0.9cqw;
+	transition: outline-color 0.16s var(--ease-out), scale 0.37s var(--snap-spring);
+}
+
+.edges button:active {
+	scale: 0.92;
+}
+
+/* The tap area spans the gap, so the small swatches stay easy to hit on a phone. */
+.edges button::after {
+	content: "";
+	position: absolute;
+	inset: -1.8cqw;
+	border-radius: 50%;
+}
+
+.edges button img {
+	width: 58%;
+	height: auto;
+}
+
+.edges button[aria-pressed="true"] {
+	outline-color: var(--ink);
+}
+
+.edges [data-edge="border"] { --ring: inset 0 0 0 1cqw #fff, 0 0 0 0.25cqw rgb(0 0 0 / 0.08); }
+.edges [data-edge="backing"] { --ring: inset 0 0 0 0.8cqw #fff, inset 0 0 0 1.7cqw #c84b45; }
+.edges [data-edge="rainbow"] {
+	--ring: 0 0 0 0.25cqw rgb(0 0 0 / 0.06);
+	background: radial-gradient(circle, var(--card) 60%, #fff 61% 67%, transparent 68%), conic-gradient(#f2555a, #ffb347, #fbe463, #52c878, #4d86f7, #9a62e8, #f2555a);
+}
+.edges [data-edge="neon"] { --ring: inset 0 0 0 0.8cqw #fff, inset 0 0 0 1.5cqw #f5a8bc, 0 0 2.6cqw #f5a8bc; }
+.edges [data-edge="sparkle"] { --ring: inset 0 0 0 1cqw #fff, 0 0 0 0.25cqw rgb(0 0 0 / 0.08); }
+.edges [data-edge="sparkle"]::after {
+	content: "✦";
+	position: absolute;
+	top: -2.2cqw;
+	right: -1.4cqw;
+	font-size: 5cqw;
+	line-height: 1;
+	color: #f2b733;
+}
+
+/* ---------- stickers ---------- */
+
+.art {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.cutout {
+	position: relative;
+	display: block;
+	filter: url(#pd-rim);
+}
+
+.cutout > img:first-child {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.cutout[data-edge="backing"] { filter: url(#pd-backing); }
+.cutout[data-edge="rainbow"] { filter: url(#pd-rainbow); }
+.cutout[data-edge="neon"] { filter: url(#pd-neon); }
+
+.spark {
+	position: absolute;
+	width: 22%;
+	height: auto;
+}
+.spark:nth-of-type(2) { top: -4%; left: -10%; rotate: -14deg; }
+.spark:nth-of-type(3) { top: 14%; right: -12%; width: 16%; rotate: 18deg; }
+.spark:nth-of-type(4) { bottom: 8%; left: -8%; width: 13%; }
+
+/* stamp_classic_001: a 164 × 186 face, the photo inset 12 points over a 34-point date band. */
+.stamp {
+	--hole: 1.56cqw;
+	--pitch: 5.98cqw;
+	position: relative;
+	display: block;
+	aspect-ratio: 164 / 186;
+	background: var(--face) center / 100% 100% no-repeat, #fdfaf3;
+	-webkit-mask:
+		linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat,
+		radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) calc(var(--pitch) / -2) calc(var(--pitch) / -2) / var(--pitch) var(--pitch) round;
+	mask:
+		linear-gradient(#000 0 0) center / calc(100% - 2 * var(--hole)) calc(100% - 2 * var(--hole)) no-repeat,
+		radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) calc(var(--pitch) / -2) calc(var(--pitch) / -2) / var(--pitch) var(--pitch) round;
+}
+
+.stampPhoto {
+	position: absolute;
+	left: 7.32%;
+	top: 6.45%;
+	width: 85.37%;
+	height: 75.27%;
+	object-fit: cover;
+}
+
+.stampDate {
+	position: absolute;
+	inset: 84.9% 0 auto;
+	height: 8.6%;
+	display: grid;
+	place-items: center;
+	font-family: var(--font-mono);
+	font-size: 6.1cqw;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	color: #5c544a;
+}
+
+.postmark {
+	position: absolute;
+	left: calc(81.7% - 15cqw);
+	top: calc(16.13% - 15cqw);
+	display: grid;
+	place-items: center;
+	width: 30cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 0.7cqw rgb(var(--ink) / 0.85), inset 0 0 0 3cqw rgb(var(--ink) / 0.5);
+	font-family: var(--font-mono);
+	font-size: 3.6cqw;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	color: rgb(var(--ink) / 0.95);
+	rotate: -14deg;
+	--ink: 92 122 106; /* postalGreen */
+}
+
+/* stamp_airmail_001: the photo inset 16 points, 30 down, over a 36-point band labelled in #3E5C8A; a postal red postmark. */
+.stamp[data-face="airmail"] .stampPhoto {
+	left: 9.76%;
+	top: 16.13%;
+	width: 80.49%;
+	height: 64.52%;
+}
+
+.stamp[data-face="airmail"] .stampDate {
+	height: 9.68%;
+	font-size: 6.7cqw;
+	color: #3e5c8a;
+}
+
+.stamp[data-face="airmail"] .postmark {
+	--ink: 200 75 69;
+}
+
+/* card_frame_003 "Tape Corners": a 200 × 156 print held by four strips of tape. */
+.taped {
+	position: relative;
+	display: block;
+	aspect-ratio: 200 / 156;
+}
+
+.taped > img {
+	position: absolute;
+	left: 7%;
+	top: 8.97%;
+	width: 86%;
+	height: 82.05%;
+	object-fit: cover;
+	box-shadow: 0 0 0 1.4cqw #fffdf8;
+}
+
+.taped > i {
+	position: absolute;
+	width: 19cqw;
+	height: 7cqw;
+	background: var(--tape);
+	opacity: 0.9;
+}
+
+.taped > i:nth-of-type(1) { --tape: #fcefc7; left: calc(7% - 9.5cqw); top: calc(8.97% - 3.5cqw); rotate: -45deg; }
+.taped > i:nth-of-type(2) { --tape: #fadcd9; left: calc(93% - 9.5cqw); top: calc(8.97% - 3.5cqw); rotate: 45deg; }
+.taped > i:nth-of-type(3) { --tape: #d5e8d4; left: calc(7% - 9.5cqw); top: calc(91.03% - 3.5cqw); rotate: 45deg; }
+.taped > i:nth-of-type(4) { --tape: #e0d4f0; left: calc(93% - 9.5cqw); top: calc(91.03% - 3.5cqw); rotate: -45deg; }
+
+/* card_instax_classic: the polaroid-classic face (160 × 200), a 132-point print, a handwritten title. */
+.instax {
+	position: relative;
+	display: block;
+	aspect-ratio: 160 / 200;
+	background: url("/peelday/stickers/polaroid-classic.svg") 0 0 / 100% 100% no-repeat;
+}
+
+.instax > img {
+	position: absolute;
+	left: 6.25%;
+	top: 5%;
+	width: 82.5%;
+	height: 66%;
+	object-fit: cover;
+	border-radius: 1.2cqw;
+}
+
+.instax > span {
+	position: absolute;
+	left: 10%;
+	top: 78%;
+	font-family: var(--hand);
+	font-size: 8.4cqw;
+	line-height: 1;
+	color: #5c544a;
+}
+
+/* tape_kraft: kraft washi (#D8B98D at 0.9) with torn ends, ink #4A3520. */
+.tape {
+	display: block;
+	width: max-content;
+	max-width: 100%;
+	margin-inline: auto;
+	padding: 0.42em 1em 0.46em;
+	background:
+		repeating-linear-gradient(96deg, rgb(255 255 255 / 0.07) 0 0.12em, transparent 0.12em 0.5em),
+		rgb(216 185 141 / 0.92);
+	font-family: var(--font-sans);
+	font-size: 9.5cqw;
+	font-weight: 600;
+	line-height: 1.15;
+	letter-spacing: 0.005em;
+	color: #4a3520;
+	white-space: nowrap;
+	-webkit-mask:
+		linear-gradient(#000 0 0) center / calc(100% - 0.6em + 1px) 100% no-repeat,
+		linear-gradient(to bottom right, #0000 50%, #000 50%) left top / 0.3em 0.3em repeat-y,
+		linear-gradient(to bottom left, #0000 50%, #000 50%) right top / 0.3em 0.3em repeat-y;
+	mask:
+		linear-gradient(#000 0 0) center / calc(100% - 0.6em + 1px) 100% no-repeat,
+		linear-gradient(to bottom right, #0000 50%, #000 50%) left top / 0.3em 0.3em repeat-y,
+		linear-gradient(to bottom left, #0000 50%, #000 50%) right top / 0.3em 0.3em repeat-y;
+}
+
+/* ---------- Memory Wall (DiaryOverviewView) ---------- */
+
+/* Each card is a whole page, scaled into its slot and clipped to its crop; it gathers in
+   toward the card the page lands in, nearest first, and scatters when another opens. */
+.card {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	background: none;
+	pointer-events: none;
+	transform-origin: var(--ox) var(--oy);
+	opacity: 0;
+	translate: var(--px) var(--py);
+	scale: 0.86;
+	transition: opacity 0.2s var(--ease-out) var(--dout), translate 0.2s var(--ease-out) var(--dout), scale 0.2s var(--ease-out) var(--dout);
+}
+
+.wall[data-in] .card {
+	opacity: 1;
+	translate: 0 0;
+	scale: 1;
+	transition: opacity 0.3s var(--ease-out) var(--din), translate 0.55s var(--gather-spring) var(--din), scale 0.55s var(--gather-spring) var(--din);
+}
+
+.wall[data-in][data-open] .card:not([data-open]) {
+	opacity: 0;
+	translate: var(--px) var(--py);
+	scale: 0.86;
+	transition: opacity 0.2s var(--ease-out) var(--dout), translate 0.2s var(--ease-out) var(--dout), scale 0.2s var(--ease-out) var(--dout);
+}
+
+.card[data-open] {
+	z-index: 5;
+}
+
+.card .shade {
+	opacity: 1;
+}
+
+.leaf {
+	position: absolute;
+	inset: 0;
+	pointer-events: auto;
+	cursor: pointer;
+	transform-origin: 50% var(--cy);
+	transform: translate(var(--tx), var(--ty)) scale(var(--s));
+	clip-path: var(--clip);
+	transition: transform 0.65s var(--wall-spring), clip-path 0.65s var(--wall-spring);
+}
+
+.wall:not([data-in]) .leaf,
+.wall[data-open] .card:not([data-open]) .leaf {
+	pointer-events: none;
+}
+
+.card[data-open] .leaf {
+	transform: none;
+	clip-path: inset(0 0 0 0 round 0);
+}
+
+.card[data-open] :is(.shade, .day) {
+	opacity: 0;
+	transition-delay: 0s;
+}
+
+/* The day, in a capsule of its paper's colour. */
+.day {
+	position: absolute;
+	left: calc(var(--l) + 1.7cqw);
+	top: calc(var(--t) + var(--h) - 7.4cqw);
+	padding: 0.9cqw 2cqw;
+	border-radius: 99px;
+	background: color-mix(in srgb, var(--sw, #f7f1e5) 86%, transparent);
+	font-size: 2.9cqw;
+	font-weight: 650;
+	line-height: 1.2;
+	color: #2a2620;
+	white-space: nowrap;
+	pointer-events: none;
+	transition: opacity 0.25s var(--ease-out);
+}
+
+:global(:root[data-theme="dark"]) .day {
+	background: rgb(30 27 24 / 0.86);
+	color: #f4eedf;
+}
+
+.todayDay {
+	opacity: 0;
+}
+
+.wall[data-in]:not([data-open]) .todayDay {
+	opacity: 1;
+	transition-delay: 0.3s;
+}
+
+.today {
+	position: absolute;
+	left: var(--l);
+	top: var(--t);
+	width: var(--w);
+	height: var(--h);
+	padding: 0;
+	border-radius: 3.56cqw;
+	background: none;
+	pointer-events: none;
+}
+
+.wall[data-in]:not([data-open]) .today,
+.today[data-open] {
+	pointer-events: auto;
+	cursor: pointer;
+}
+
+.today[data-open] {
+	inset: 0;
+	z-index: 6;
+	width: auto;
+	height: auto;
+	border-radius: 0;
+}
+
+/* Title and month, in glass, follow the cards in and out (OverviewChromeReveal). */
+.wallBar {
+	position: absolute;
+	inset: 13.2cqw 4cqw auto;
+	display: flex;
+	justify-content: space-between;
+	pointer-events: none;
+}
+
+.wallBar > span,
+.wallBar > i,
+.month > span {
+	display: grid;
+	place-items: center;
+	height: 10.2cqw;
+	border-radius: 99px;
+	background: color-mix(in srgb, var(--card) 62%, transparent);
+	-webkit-backdrop-filter: blur(10px) saturate(1.6);
+	backdrop-filter: blur(10px) saturate(1.6);
+	box-shadow: inset 0 0 0 0.25cqw rgb(255 255 255 / 0.5), 0 0.8cqw 2.4cqw rgb(0 0 0 / 0.08);
+	color: var(--ink);
+}
+
+:global(:root[data-theme="dark"]) :is(.wallBar > span, .wallBar > i, .month > span) {
+	box-shadow: inset 0 0 0 0.25cqw rgb(255 255 255 / 0.1), 0 0.8cqw 2.4cqw rgb(0 0 0 / 0.3);
+}
+
+.wallBar > span {
+	padding: 0 4cqw;
+	font-size: 4.1cqw;
+	font-weight: 650;
+}
+
+.wallBar > i {
+	width: 10.2cqw;
+}
+
+.wallBar > i::before,
+.wallBar > i::after {
+	content: "";
+	grid-area: 1 / 1;
+	width: 3.4cqw;
+	height: 0.6cqw;
+	border-radius: 1cqw;
+	background: var(--ink-2);
+	rotate: 45deg;
+}
+
+.wallBar > i::after {
+	rotate: -45deg;
+}
+
+.month {
+	position: absolute;
+	top: 25.4cqw;
+	left: 4cqw;
+	margin: 0;
+	pointer-events: none;
+}
+
+.month > span {
+	display: inline-grid;
+	height: 7.6cqw;
+	padding: 0 3.4cqw;
+	font-size: 4.2cqw;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.wallBar,
+.month {
+	opacity: 0;
+	transition: opacity 0.15s var(--ease-out);
+}
+
+.wall[data-in]:not([data-open]) :is(.wallBar, .month) {
+	opacity: 1;
+	transition: opacity 0.28s var(--ease-out) 0.08s;
+}
+
+/* ---------- fingertips (the onboarding's: a soft dot in a white ring) ---------- */
+
+.finger {
+	position: absolute;
+	left: -6cqw;
+	top: -6cqw;
+	z-index: 30;
+	width: 12cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: rgb(42 38 32 / 0.24);
+	box-shadow: inset 0 0 0 0.7cqw #fff, 0 1cqw 2.2cqw rgb(0 0 0 / 0.25);
+	translate: var(--x) var(--y);
+	scale: 1.4;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s var(--ease-out), scale 0.25s var(--ease-out);
+}
+
+.finger[data-shown] {
+	opacity: 1;
+	scale: 1.1;
+	transition: opacity 0.25s var(--ease-out), scale 0.37s var(--snap-spring), translate 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.finger[data-shown][data-down] {
+	scale: 0.9;
+	transition: opacity 0.25s var(--ease-out), scale 0.16s var(--ease-out), translate 0.6s var(--carry);
+}
+
+/* ---------- no phone: the maker and the widgets stand on the page itself ---------- */
+
+.bezel,
+.phone::before {
+	transition: opacity 0.5s var(--ease-out);
+}
+
+.phone[data-bare] {
+	--tilt: 0deg;
+	--zoom: 1.06;
+}
+
+.phone[data-bare] .bezel,
+.phone[data-bare]::before,
+.phone[data-bare] .status,
+.phone[data-bare] .makerTitle {
+	opacity: 0;
+}
+
+.screen {
+	transition: background-color 0.5s var(--ease-out);
+}
+
+.phone[data-bare] .screen {
+	overflow: visible;
+	background-color: transparent;
+}
+
+/* ---------- Today's Stub: Home Screen widgets and the Lock Screen, sized as PeeldayWidget lays them out ---------- */
+
+.stub,
+.lock {
+	position: absolute;
+	top: 111cqw;
+	width: 42cqw;
+	height: 42cqw;
+	border-radius: 5.8cqw;
+	overflow: hidden;
+	opacity: 0;
+	translate: 0 5cqw;
+	scale: 0.96;
+	box-shadow: 0 0 0 0.2cqw rgb(0 0 0 / 0.04), 0 2cqw 5cqw rgb(60 40 20 / 0.16), 0 0.4cqw 1cqw rgb(60 40 20 / 0.08);
+	transition: opacity 0.3s var(--ease-out), translate 0.55s var(--gather-spring), scale 0.55s var(--gather-spring);
+}
+
+.widgets[data-on] :is(.stub, .lock) {
+	opacity: 1;
+	translate: 0 0;
+	scale: 1;
+}
+
+.widgets[data-on] .small { transition-delay: 0.08s; }
+.widgets[data-on] .lock { transition-delay: 0.16s; }
+
+.stub {
+	left: 5cqw;
+	background: radial-gradient(circle, rgb(42 38 32 / 0.2) 0.3cqw, transparent 0.45cqw) 0 0 / 4.6cqw 4.6cqw, #f7f1e5;
+	color: #2a2620;
+}
+
+:global(:root[data-theme="dark"]) .stub {
+	background: radial-gradient(circle, rgb(244 238 223 / 0.14) 0.3cqw, transparent 0.45cqw) 0 0 / 4.6cqw 4.6cqw, #1d1915;
+	box-shadow: 0 0 0 0.2cqw rgb(255 255 255 / 0.06), 0 2cqw 5cqw rgb(0 0 0 / 0.5);
+	color: #f4eedf;
+}
+
+.stub > b {
+	position: absolute;
+	left: 4cqw;
+	top: 3.2cqw;
+	z-index: 1;
+	font-family: ui-serif, "New York", Georgia, "Songti SC", serif;
+	font-size: 11.5cqw;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.stub > span:not(.count, .camera) {
+	position: absolute;
+	left: 4cqw;
+	top: 15.6cqw;
+	z-index: 1;
+	font-size: 3.4cqw;
+	font-weight: 500;
+	line-height: 1.35;
+	white-space: nowrap;
+	color: color-mix(in srgb, currentColor 58%, transparent);
+}
+
+.medium {
+	top: 63cqw;
+	width: 90cqw;
+}
+
+.small > b { font-size: 9.5cqw; }
+.small > span:not(.count, .camera) { top: 13.6cqw; font-size: 3.2cqw; }
+
+/* SF Symbols' seal.fill beside the sticker count. */
+.count {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.8cqw;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.count > i {
+	width: 0.9em;
+	aspect-ratio: 1;
+	background: currentColor;
+	-webkit-mask: var(--seal) center / contain no-repeat;
+	mask: var(--seal) center / contain no-repeat;
+	--seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='21.2' cy='12' r='2.4'/%3E%3Ccircle cx='19.97' cy='16.6' r='2.4'/%3E%3Ccircle cx='16.6' cy='19.97' r='2.4'/%3E%3Ccircle cx='12' cy='21.2' r='2.4'/%3E%3Ccircle cx='7.4' cy='19.97' r='2.4'/%3E%3Ccircle cx='4.03' cy='16.6' r='2.4'/%3E%3Ccircle cx='2.8' cy='12' r='2.4'/%3E%3Ccircle cx='4.03' cy='7.4' r='2.4'/%3E%3Ccircle cx='7.4' cy='4.03' r='2.4'/%3E%3Ccircle cx='12' cy='2.8' r='2.4'/%3E%3Ccircle cx='16.6' cy='4.03' r='2.4'/%3E%3Ccircle cx='19.97' cy='7.4' r='2.4'/%3E%3C/svg%3E");
+}
+
+.medium > .count {
+	position: absolute;
+	left: 4cqw;
+	top: 25.6cqw;
+	z-index: 1;
+	font-size: 3.2cqw;
+	color: color-mix(in srgb, currentColor 58%, transparent);
+}
+
+.camera {
+	position: absolute;
+	left: 4cqw;
+	bottom: 3.6cqw;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 7.8cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #2a2620;
+	color: #f7f1e5;
+}
+
+:global(:root[data-theme="dark"]) .camera {
+	background: #f4eedf;
+	color: #1d1915;
+}
+
+.camera svg,
+.control svg {
+	width: 52%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+
+/* The Lock Screen: Peelday's rectangular widget under the clock and its camera control in the corner, over a wallpaper. */
+.lock {
+	left: 53cqw;
+	isolation: isolate;
+	color: #fff;
+	text-align: center;
+	text-shadow: 0 0.2cqw 1.2cqw rgb(0 0 0 / 0.18);
+}
+
+.lock::before {
+	content: "";
+	position: absolute;
+	inset: -6px;
+	z-index: -1;
+	background: linear-gradient(rgb(20 24 40 / 0.22), rgb(20 16 12 / 0.42)), url("/peelday/stickers/photo-blossom.webp") center 35% / cover;
+	filter: blur(3px) saturate(1.15);
+}
+
+.lockDate {
+	position: absolute;
+	inset: 4.2cqw 0 auto;
+	font-size: 2.8cqw;
+	font-weight: 600;
+	opacity: 0.9;
+}
+
+.lock > b {
+	position: absolute;
+	inset: 7.2cqw 0 auto;
+	font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+	font-size: 12.5cqw;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.01em;
+}
+
+.accessory {
+	position: absolute;
+	inset: 22cqw 6.5cqw auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	text-align: left;
+}
+
+.accessory > span:first-child {
+	display: grid;
+	font-size: 2.6cqw;
+	font-weight: 600;
+	line-height: 1.25;
+	color: rgb(255 255 255 / 0.8);
+}
+
+.accessory > span:first-child > b {
+	font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+	font-size: 3.6cqw;
+	color: #fff;
+}
+
+.accessory > .count {
+	font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+	font-size: 4.4cqw;
+	font-weight: 700;
+}
+
+.accessory > .count > i {
+	width: 0.6em;
+	opacity: 0.75;
+}
+
+.control {
+	position: absolute;
+	right: 3.4cqw;
+	bottom: 3.4cqw;
+	display: grid;
+	place-items: center;
+	width: 8.4cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: rgb(0 0 0 / 0.3);
+	box-shadow: inset 0 0 0 0.15cqw rgb(255 255 255 / 0.16);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+/* ---------- narrow screens: the phone docks under the header, text scrolls beneath ---------- */
+
+@media (max-width: 960px) {
+	.chapter {
+		grid-template-columns: minmax(0, 1fr);
+		min-height: 0;
+		padding: 24px 24px 10svh;
+	}
+
+	.chapter[data-side="left"] .copy {
+		grid-column: 1;
+	}
+
+	.chapter:not(.opening) {
+		min-height: 52svh;
+		align-items: start;
+	}
+
+	.opening {
+		padding: 40px 24px 28px;
+	}
+
+	.layer {
+		height: 54svh;
+		margin-top: 0;
+		background: linear-gradient(var(--bg) 86%, transparent);
+	}
+
+	.phone {
+		height: calc(54svh - 30px);
+		top: calc(50% - 8px);
+		transform: none;
+	}
+
+	.phone::before {
+		box-shadow: 0 26px 44px -18px rgb(20 23 31 / 0.34), 0 6px 14px rgb(20 23 31 / 0.08);
+	}
+
+	/* With no frame to fit the dock, the maker and the widgets grow into it. */
+	.phone[data-bare="maker"] {
+		transform: scale(1.3);
+	}
+
+	.phone[data-bare="widget"] {
+		transform: scale(1.8);
+	}
+
+	.title {
+		font-size: clamp(38px, 10vw, 56px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(.story, .board) *,
+	:is(.story, .board) *::before,
+	:is(.story, .board) *::after {
+		animation: none !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+	}
+}

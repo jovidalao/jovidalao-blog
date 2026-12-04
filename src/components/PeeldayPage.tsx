@@ -1,13 +1,61 @@
 import Link from "next/link";
 import { PEELDAY } from "@/consts";
-import { getPeelday, getUi, localeBase, peeldayLibrary, type Locale } from "@/i18n";
-import { peeldayShots } from "@/lib/peelday-shots";
+import type { ReactNode } from "react";
+import { getPeelday, getUi, localeBase, type Locale } from "@/i18n";
 import { Arrow, pad, revealWords, vars } from "./Showcase";
 import s from "./Showcase.module.css";
 import { Icon } from "./Icon";
 import p from "./PeeldayPage.module.css";
-import { ShotSlot } from "./converloop/Shot";
+import { Art, Cutout, Instax, Stamp, Tape, Taped, vars as cssVars } from "./PeeldayStickerArt";
+import { PeeldayStory, type Chapter } from "./PeeldayStory";
+import st from "./PeeldayStory.module.css";
 import site from "./converloop/site.module.css";
+
+/* The library as stickers, not names: photo styles, then built-in art. Width in px, turn in degrees. */
+type FeedItem = [width: number, turn: number, node: ReactNode];
+const feed = (words: string): FeedItem[][] => [
+	[
+		[128, -5, <Stamp photo="blossom" label="2026.11.30" />],
+		[116, 4, <Instax photo="capybara" title="Hobart" />],
+		[122, -3, <Cutout name="icecream" />],
+		[172, 3, <Taped photo="tree" />],
+		[118, -4, <Cutout name="matcha" edge="rainbow" />],
+		[176, 2, <Tape text={words} />],
+		[114, 5, <Stamp photo="cafe" face="airmail" />],
+		[110, -6, <Cutout name="coffee" edge="backing" />],
+		[116, 4, <Instax photo="cat" />],
+		[108, -3, <Cutout name="wallaby" edge="neon" />],
+		[164, -4, <Taped photo="noodles" />],
+		[112, 5, <Cutout name="plush" edge="sparkle" />],
+		[118, -5, <Stamp photo="sheep" face="botanical" />],
+	],
+	[
+		[92, -6, <Art name="weather-sunny" />],
+		[108, 4, <Art name="stamp-japan" />],
+		[82, 8, <Art name="flower-sakuraSprig" />],
+		[62, -8, <Art name="deco-heart" />],
+		[100, 3, <Art name="weather-rainbow" />],
+		[104, -4, <Art name="stamp-france" />],
+		[68, 10, <Art name="flower-tulipStem" />],
+		[64, -6, <Art name="deco-strawberry" />],
+		[94, 5, <Art name="weather-cloudy" />],
+		[104, -3, <Art name="stamp-italy" />],
+		[80, 6, <Art name="flower-pressedDaisy" />],
+		[70, -7, <Art name="deco-bow" />],
+		[88, 4, <Art name="weather-snow" />],
+		[104, -5, <Art name="stamp-newzealand" />],
+		[84, 7, <Art name="flower-sunflower" />],
+		[66, -4, <Art name="journal-waxSeal" />],
+		[72, 6, <Art name="deco-butterfly" />],
+	],
+];
+
+const STEPS = [
+	{ id: "pick", side: "left", screen: "maker" },
+	{ id: "style", side: "left", screen: "maker" },
+	{ id: "paper", side: "right", screen: "page" },
+	{ id: "place", side: "right", screen: "page" },
+] as const;
 
 export function PeeldayPage({ locale }: { locale: Locale }) {
 	const c = getPeelday(locale);
@@ -15,8 +63,7 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 	const base = localeBase(locale);
 	const zh = locale === "zh";
 	const mail = `mailto:${PEELDAY.contactEmail}`;
-	const { hero } = c;
-	const shots = peeldayShots[locale];
+	const { hero, story } = c;
 	const suffix = zh ? "，" : "";
 
 	const appStoreButton = (
@@ -26,27 +73,16 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 		</a>
 	);
 
-	const visuals = [
-		<div className={p.peek} key="pick">
-			<ShotSlot index="01" title={zh ? "手绘空白手帐页与添加贴纸按钮" : "An illustrated blank diary page with the add sticker button"} frame="phone" src={shots.empty} assetBase="/converloop" />
-		</div>,
-		<div className={p.peek} key="style">
-			<ShotSlot index="02" title={hero.shots.maker} frame="phone" src={shots.maker} assetBase="/converloop" />
-		</div>,
-		<div className={p.peek} key="paper">
-			<ShotSlot index="03" title={hero.shots.paper} frame="phone" src={shots.paper} assetBase="/converloop" />
-		</div>,
-		<div className={p.peek} key="place">
-			<ShotSlot index="04" title={hero.shots.page} frame="phone" src={shots.page} assetBase="/converloop" />
-		</div>,
-	];
+	const kicker = (n: number, label: string) => <p className={st.kicker}><span>{pad(n)}</span>{label}</p>;
 
-	return (
-		<main className={`${p.page} ${zh ? s.zh : ""}`}>
-			{/* ---------- hero ---------- */}
-			<section className={s.hero}>
-				<div className={s.heroBackdrop} aria-hidden="true" />
-				<div className={`${site.shell} ${s.heroInner}`}>
+	// One phone, many chapters: each names the side the phone glides to and the screen it shows.
+	const chapters: Chapter[] = [
+		{
+			id: "top",
+			side: "right",
+			screen: "page",
+			node: (
+				<>
 					<p className={s.pill}>
 						{/* eslint-disable-next-line @next/next/no-img-element */}
 						<img className={p.icon} src="/peelday/app-icon.png" alt="" width={24} height={24} />
@@ -55,8 +91,7 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 						<span className={`${s.dot} ${p.live}`} aria-hidden="true" />
 						{c.status}
 					</p>
-
-					<h1 className={s.heroTitle}>
+					<h1 className={st.title}>
 						<span className="sr-only">
 							{zh ? `${hero.lead}${hero.words[0]}${suffix}${hero.tail}` : `${hero.lead} ${hero.words[0]} ${hero.tail}`}
 						</span>
@@ -72,80 +107,77 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 							{hero.tail}
 						</span>
 					</h1>
-
-					<p className={s.heroBody}>
+					<p className={st.lede}>
 						{hero.bodyBefore}
 						<mark className={s.marker}>{hero.bodyMark}</mark>
 						{hero.bodyAfter}
 					</p>
-
-					<div className={s.actions}>
+					<div className={`${s.actions} ${s.actionsStart}`}>
 						{appStoreButton}
-						<a className={`${site.btn} ${site.btnGhost}`} href="#make">{c.howItWorks}</a>
+						<a className={`${site.btn} ${site.btnGhost}`} href="#pick">{c.howItWorks}</a>
 					</div>
 					<p className={s.requirement}>{c.requirement}</p>
-
-					<ul className={`${s.strip} ${p.strip}`}>
-						{hero.strip.map((item) => (
-							<li key={item.title}>
-								<span className={s.stripIcon}><Icon name={item.icon} /></span>
-								<span>
-									<b>{item.title}</b>
-									<small>{item.body}</small>
-								</span>
-							</li>
+				</>
+			),
+		},
+		...c.make.steps.map((step, i): Chapter => ({
+			...STEPS[i],
+			node: (
+				<>
+					{kicker(i + 1, step.label)}
+					<h2 className={s.h2}>{step.title}</h2>
+					<p className={st.lede}>{step.body}</p>
+				</>
+			),
+		})),
+		{
+			id: "wall",
+			side: "left",
+			screen: "wall",
+			node: (
+				<>
+					{kicker(5, c.find.kicker)}
+					<h2 className={s.h2}>{c.find.heading}</h2>
+					<p className={st.lede}>{c.find.body}</p>
+					<ul className={st.points}>
+						{c.find.points.map((point) => (
+							<li key={point.title}><b>{point.title}</b><span>{point.body}</span></li>
 						))}
 					</ul>
-				</div>
+				</>
+			),
+		},
+		{
+			id: "widget",
+			side: "right",
+			screen: "widget",
+			node: (
+				<>
+					{kicker(6, c.widget.kicker)}
+					<h2 className={s.h2}>{c.widget.heading}</h2>
+					<p className={st.lede}>{c.widget.body}</p>
+					<ul className={`${site.checks} ${p.checks}`}>
+						{c.widget.points.map((point) => <li key={point}>{point}</li>)}
+					</ul>
+				</>
+			),
+		},
+	];
 
-				<div className={s.stage}>
-					<div className={`${s.stagePhone} ${s.stageSide} ${s.stageLeft}`}>
-						<ShotSlot index="02" title={hero.shots.maker} frame="phone" src={shots.maker} assetBase="/converloop" />
-					</div>
-					<div className={`${s.stagePhone} ${s.stageCenter}`}>
-						<ShotSlot index="01" title={hero.shots.page} frame="phone" priority src={shots.page} assetBase="/converloop" />
-					</div>
-					<div className={`${s.stagePhone} ${s.stageSide} ${s.stageRight}`}>
-						<ShotSlot index="03" title={hero.shots.memoryWall} frame="phone" src={shots.memoryWall} assetBase="/converloop" />
-					</div>
-				</div>
-			</section>
+	return (
+		<main className={`${p.page} ${zh ? s.zh : ""}`}>
+			<div className={s.heroBackdrop} aria-hidden="true" />
+
+			<PeeldayStory
+				chapters={chapters}
+				ui={{ ...story, locale }}
+			/>
 
 			{/* ---------- why ---------- */}
 			<section className={s.why}>
 				<div className={site.shell}>
 					<p className={s.eyebrow}>{c.why.kicker}</p>
 					<p className={s.whyText}>{revealWords(c.why.text, locale)}</p>
-				</div>
-			</section>
-
-			{/* ---------- how a page happens ---------- */}
-			<section className={s.loop} id="make">
-				<div className={`${site.shell} ${s.loopGrid}`}>
-					<div className={s.loopAside}>
-						<h2 className={s.h2}>{c.make.heading}</h2>
-						<p className={s.flow}>{c.make.flow.join("  →  ")}</p>
-						<ol className={s.loopIndex}>
-							{c.make.steps.map((step, i) => (
-								<li key={step.label}>
-									<a href={`#step-${i + 1}`}><span>{pad(i + 1)}</span>{step.label}</a>
-								</li>
-							))}
-						</ol>
-					</div>
-
-					<div className={s.loopCards}>
-						{c.make.steps.map((step, i) => (
-							<article className={`${s.loopCard} ${s.rise}`} id={`step-${i + 1}`} key={step.label}>
-								<div className={s.loopCopy}>
-									<p className={s.stepTag}><span>step {i + 1}</span>{step.label}</p>
-									<h3>{step.title}</h3>
-									<p>{step.body}</p>
-								</div>
-								<div className={`${s.loopVisual} ${p.visual}`} data-tone={i}>{visuals[i]}</div>
-							</article>
-						))}
-					</div>
 				</div>
 			</section>
 
@@ -159,64 +191,14 @@ export function PeeldayPage({ locale }: { locale: Locale }) {
 					</header>
 				</div>
 
-				<div className={s.marquee}>
-					{peeldayLibrary.map((row, r) => (
-						<div className={`${s.marqueeTrack} ${r === 1 ? s.marqueeReverse : ""}`} key={r}>
-							{[...row, ...row].map((item, k) => (
-								<span className={s.sceneChip} data-c={r} key={k} aria-hidden={k >= row.length || undefined}>
-									<span className={s.sceneChipEmoji}>{item.e}</span>
-									{zh ? item.zh : item.en}
-								</span>
+				<div className={p.feed} aria-hidden="true">
+					{feed(story.sticker).map((row, r) => (
+						<ul className={p.feedRow} data-row={r} key={r}>
+							{[...row, ...row].map(([width, turn, node], k) => (
+								<li key={k} style={cssVars({ "--w": `${width}px`, "--r": `${turn}deg` })}>{node}</li>
 							))}
-						</div>
-					))}
-				</div>
-			</section>
-
-			{/* ---------- calendar & memory wall ---------- */}
-			<section className={s.scenes}>
-				<div className={`${site.shell} ${p.split}`}>
-					<div className={s.rise}>
-						<p className={s.eyebrow}>{c.find.kicker}</p>
-						<h2 className={s.h2}>{c.find.heading}</h2>
-						<p className={s.lede}>{c.find.body}</p>
-						<ol className={`${s.shelves} ${p.points}`}>
-							{c.find.points.map((point, i) => (
-								<li key={point.title}>
-									<span>{pad(i + 1)}</span>
-									<div>
-										<h3>{point.title}</h3>
-										<p>{point.body}</p>
-									</div>
-								</li>
-							))}
-						</ol>
-					</div>
-					<div className={`${p.pair} ${s.rise}`}>
-						<div>
-							<ShotSlot index="05" title={c.find.shots.calendar} frame="phone" src={shots.calendar} assetBase="/converloop" />
-						</div>
-						<div>
-							<ShotSlot index="06" title={c.find.shots.memoryWall} frame="phone" src={shots.memoryWall} assetBase="/converloop" />
-						</div>
-					</div>
-				</div>
-			</section>
-
-			{/* ---------- widget ---------- */}
-			<section className={s.scenes}>
-				<div className={`${site.shell} ${p.split} ${p.splitFlip}`}>
-					<div className={s.rise}>
-						<p className={s.eyebrow}>{c.widget.kicker}</p>
-						<h2 className={s.h2}>{c.widget.heading}</h2>
-						<p className={s.lede}>{c.widget.body}</p>
-						<ul className={`${site.checks} ${p.checks}`}>
-							{c.widget.points.map((point) => <li key={point}>{point}</li>)}
 						</ul>
-					</div>
-					<div className={`${p.solo} ${s.rise}`}>
-						<ShotSlot index="07" title={c.widget.shot} frame="phone" ratio="9 / 14" crop src={shots.widget} assetBase="/converloop" />
-					</div>
+					))}
 				</div>
 			</section>
 

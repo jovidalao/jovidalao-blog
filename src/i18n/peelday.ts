@@ -6,74 +6,6 @@ import type { Locale } from "./ui";
  * and the fresh v1.2.1 simulator captures. Retired Ticket and Washi Tape styles are omitted.
  */
 
-/** Built-in material: sticker styles, paper patterns, weather, flowers and country stamps. */
-export const peeldayLibrary = [
-	[
-		{ e: "✉️", en: "Postage Stamp", zh: "邮票" },
-		{ e: "🖼️", en: "Photo Frame", zh: "照片相框" },
-		{ e: "🔲", en: "Stamp Border", zh: "邮票边框" },
-		{ e: "✂️", en: "Colored Border", zh: "彩色边框" },
-		{ e: "🎨", en: "Color Backing", zh: "立体底色" },
-		{ e: "🌈", en: "Rainbow", zh: "彩虹" },
-		{ e: "✨", en: "Sparkle", zh: "闪光" },
-		{ e: "✏️", en: "Doodle", zh: "涂鸦" },
-		{ e: "🎊", en: "Confetti", zh: "彩纸" },
-		{ e: "💡", en: "Neon", zh: "霓虹" },
-		{ e: "🎞️", en: "Film Frame", zh: "胶片画" },
-		{ e: "📄", en: "Dotted Paper", zh: "点阵纸" },
-		{ e: "📐", en: "Grid & Cross", zh: "方格与十字纸" },
-		{ e: "🧺", en: "Gingham Paper", zh: "格纹纸" },
-		{ e: "😀", en: "Emoji", zh: "Emoji" },
-	],
-	[
-		{ e: "☀️", en: "Sunny", zh: "晴" },
-		{ e: "☁️", en: "Cloudy", zh: "阴" },
-		{ e: "🌧️", en: "Rain", zh: "雨" },
-		{ e: "❄️", en: "Snow", zh: "雪" },
-		{ e: "🌫️", en: "Fog", zh: "雾" },
-		{ e: "🌈", en: "Rainbow", zh: "彩虹" },
-		{ e: "⛈️", en: "Storm", zh: "雷雨" },
-		{ e: "💨", en: "Wind", zh: "风" },
-		{ e: "🌼", en: "Pressed daisy", zh: "压花雏菊" },
-		{ e: "🌸", en: "Sakura sprig", zh: "樱花枝" },
-		{ e: "🌷", en: "Tulip", zh: "郁金香" },
-	],
-	[
-		{ e: "🇯🇵", en: "Japan", zh: "日本" },
-		{ e: "🇨🇳", en: "China", zh: "中国" },
-		{ e: "🇰🇷", en: "South Korea", zh: "韩国" },
-		{ e: "🇹🇭", en: "Thailand", zh: "泰国" },
-		{ e: "🇮🇳", en: "India", zh: "印度" },
-		{ e: "🇻🇳", en: "Vietnam", zh: "越南" },
-		{ e: "🇮🇩", en: "Indonesia", zh: "印度尼西亚" },
-		{ e: "🇸🇬", en: "Singapore", zh: "新加坡" },
-		{ e: "🇫🇷", en: "France", zh: "法国" },
-		{ e: "🇮🇹", en: "Italy", zh: "意大利" },
-		{ e: "🇬🇧", en: "United Kingdom", zh: "英国" },
-		{ e: "🇩🇪", en: "Germany", zh: "德国" },
-		{ e: "🇳🇱", en: "Netherlands", zh: "荷兰" },
-		{ e: "🇨🇭", en: "Switzerland", zh: "瑞士" },
-		{ e: "🇪🇸", en: "Spain", zh: "西班牙" },
-		{ e: "🇵🇹", en: "Portugal", zh: "葡萄牙" },
-		{ e: "🇬🇷", en: "Greece", zh: "希腊" },
-		{ e: "🇳🇴", en: "Norway", zh: "挪威" },
-		{ e: "🇺🇸", en: "United States", zh: "美国" },
-		{ e: "🇲🇽", en: "Mexico", zh: "墨西哥" },
-		{ e: "🇦🇺", en: "Australia", zh: "澳大利亚" },
-		{ e: "🇳🇿", en: "New Zealand", zh: "新西兰" },
-		{ e: "🇨🇦", en: "Canada", zh: "加拿大" },
-		{ e: "🇧🇷", en: "Brazil", zh: "巴西" },
-		{ e: "🇵🇪", en: "Peru", zh: "秘鲁" },
-		{ e: "🇦🇷", en: "Argentina", zh: "阿根廷" },
-		{ e: "🇹🇷", en: "Türkiye", zh: "土耳其" },
-		{ e: "🇦🇪", en: "United Arab Emirates", zh: "阿联酋" },
-		{ e: "🇪🇬", en: "Egypt", zh: "埃及" },
-		{ e: "🇿🇦", en: "South Africa", zh: "南非" },
-		{ e: "🇲🇦", en: "Morocco", zh: "摩洛哥" },
-		{ e: "🇷🇺", en: "Russia", zh: "俄罗斯" },
-	],
-] as const;
-
 const content = {
 	en: {
 		meta: {
@@ -92,26 +24,12 @@ const content = {
 			bodyBefore: "A quiet visual diary for the little things. Turn photos and notes into stickers ",
 			bodyMark: "right on your device",
 			bodyAfter: ", pick a paper style for each day, and pinch out whenever you want to see the whole month on your Memory Wall. No account, no feed.",
-			strip: [
-				{ icon: "cutout", title: "Made on device", body: "Stamps, frames and cutouts" },
-				{ icon: "page", title: "Paper your way", body: "Dotted, grid, ruled, isometric and cross" },
-				{ icon: "widget", title: "Memory Wall", body: "Pinch to see every decorated day" },
-				{ icon: "shield", title: "No account", body: "Your pages stay on your devices" },
-			],
-			shots: {
-				page: "Peelday v1.2.1 diary page with photo cutouts, a Sunny weather stamp, framed photos and text stickers on dotted cream paper",
-				maker: "Peelday Make Sticker editor in Cutout mode with styled photo cutouts, borders and outline colors",
-				paper: "Peelday Paper picker showing Dotted, Grid, Ruled, Isometric and Cross patterns alongside Cream, White, Kraft, Butter, Blush and Gingham",
-				memoryWall: "Peelday v1.2.1 Memory Wall displaying a visual grid of decorated diary pages across the month",
-			},
 		},
 		why: {
 			kicker: "Why Peelday?",
 			text: "Your camera roll keeps everything and remembers nothing. Peelday keeps the few moments you chose: the coffee, the walk, the weather, a line you wrote, laid out on one sheet of paper that belongs to that day, so a year from now you can open it in a heartbeat.",
 		},
 		make: {
-			heading: "Snap it, style it, stick it down.",
-			flow: ["Pick", "Style", "Paper", "Place"],
 			steps: [
 				{
 					label: "Pick",
@@ -126,7 +44,7 @@ const content = {
 				{
 					label: "Paper",
 					title: "Dress each day in its own stationery.",
-					body: "Every page keeps its own paper choice: Dotted, Grid, Ruled, Isometric, Cross or Blank, paired with Cream, White, Kraft, Butter, Blush or Gingham. A rainy afternoon and a Sunday market do not need the same sheet.",
+					body: "Every page keeps its own paper: Dotted, Grid, Ruled, Isometric, Cross, Gingham or Blank, in one of eight colors from Cream and Kraft to Lavender and Mint. A rainy afternoon and a Sunday market do not need the same sheet.",
 				},
 				{
 					label: "Place",
@@ -149,10 +67,6 @@ const content = {
 				{ title: "Swipeable months & search", body: "Flip smoothly across months with sticker previews on each date, and search text stickers or captions locally on device." },
 				{ title: "Night-owl friendly & safe", body: "Days roll over at 2:00 a.m. instead of midnight, and deleted stickers stay recoverable for 30 days." },
 			],
-			shots: {
-				calendar: "Peelday v1.2.1 swipeable month calendar showing sticker previews inside decorated dates",
-				memoryWall: "Peelday v1.2.1 Memory Wall displaying a colorful multi-column overview of past diary pages",
-			},
 		},
 		widget: {
 			kicker: "Home Screen & Lock Screen",
@@ -164,6 +78,19 @@ const content = {
 				"Capture a moment in Control Center opens the camera straight onto today",
 			],
 			shot: "An iPhone Home Screen with small and medium Peelday widgets showing photo cutouts and stickers",
+		},
+		story: {
+			demo: "A Peelday page you can try",
+			maker: "Make Sticker",
+			wall: "Memory Wall",
+			cutAgain: "Cut it out again",
+			edges: { border: "Colored Border", backing: "Color Backing", rainbow: "Rainbow", neon: "Neon", sparkle: "Sparkle" },
+			paper: "Paper",
+			tints: { cream: "Cream", white: "White", kraft: "Kraft", butter: "Butter", blush: "Blush", lavender: "Lavender", sky: "Sky", mint: "Mint" },
+			patterns: { dotted: "Dotted", grid: "Grid", ruled: "Ruled", isometric: "Isometric", cross: "Cross", gingham: "Gingham", plain: "Blank" },
+			sticker: "Spring in Hobart",
+			add: "Add a sticker",
+			open: "Open day",
 		},
 		privacy: {
 			kicker: "Private by default",
@@ -272,26 +199,12 @@ const content = {
 			bodyBefore: "记录日常小事的安静手帐。把照片和随手记变成贴纸",
 			bodyMark: "全在你的设备上完成",
 			bodyAfter: "，为每天挑一张喜欢的纸张底纹，双指一捏还能展开整月回忆墙。不用注册，没有信息流，也没有别人在看。",
-			strip: [
-				{ icon: "cutout", title: "设备上完成", body: "邮票、相框与智能抠图" },
-				{ icon: "page", title: "每页自选纸张", body: "点阵、方格、横线、等距与十字" },
-				{ icon: "widget", title: "回忆墙总览", body: "双指捏合纵览每一天" },
-				{ icon: "shield", title: "无需账号", body: "页面只存在你的设备上" },
-			],
-			shots: {
-				page: "贴贴手帐 1.2.1 页面：点阵米色纸上贴着照片抠图、“晴”天气贴纸、相框照片和文字贴纸",
-				maker: "贴贴手帐「制作贴纸」抠图模式：照片主体抠图、彩色边框样式与轮廓颜色选择",
-				paper: "贴贴手帐纸张选择器：点阵、方格、横线、等距、十字纹理，以及米白、纯白、牛皮纸、奶油黄、浅粉和格纹底色",
-				memoryWall: "贴贴手帐 1.2.1 回忆墙：多列画廊式浏览整月所有贴好的手帐页面",
-			},
 		},
 		why: {
 			kicker: "为什么是贴贴手帐？",
 			text: "相册什么都存，却什么都记不住。贴贴手帐只留下你挑出来的那几样：一杯咖啡、一次散步、当天的天气、一句随手写下的话，贴在属于那一天的纸页上，一年以后翻开，那一天的空气还在。",
 		},
 		make: {
-			heading: "拍下来，选个样式，贴上去。",
-			flow: ["挑选", "样式", "选纸", "摆放"],
 			steps: [
 				{
 					label: "挑选",
@@ -306,7 +219,7 @@ const content = {
 				{
 					label: "选纸",
 					title: "每一天都可以换一张专属纸张。",
-					body: "每一页独立保存纸张风格：点阵、方格、横线、等距、十字或空白，自由搭配米白、纯白、牛皮纸、奶油黄、浅粉和格纹。下雨的午后和热闹的周末，不必用同一张纸。",
+					body: "每一页独立保存纸张风格：点阵、方格、横线、等距、十字、格纹或空白，再从米白、牛皮纸到薰衣草、薄荷八种纸色里挑一种。下雨的午后和热闹的周末，不必用同一张纸。",
 				},
 				{
 					label: "摆放",
@@ -329,10 +242,6 @@ const content = {
 				{ title: "流畅切月与本地搜索", body: "丝滑滑动切换月份，日期格内自带贴纸预览；文字贴纸与说明支持设备端离线搜索。" },
 				{ title: "熬夜友好，误删无忧", body: "每天凌晨 2:00 才翻新日期，夜猫子也能从容收尾；删除的贴纸会在最近删除里保留 30 天。" },
 			],
-			shots: {
-				calendar: "贴贴手帐 1.2.1 可滑动月历面板，每个已记录的日期格里都带有贴纸预览",
-				memoryWall: "贴贴手帐 1.2.1 回忆墙界面，按时间展示多列贴纸手帐缩略页",
-			},
 		},
 		widget: {
 			kicker: "主屏幕与锁定屏幕",
@@ -340,6 +249,19 @@ const content = {
 			body: "把「今日贴纸」小组件放到主屏幕，今天最新贴上的贴纸就安静待在你的应用之间；点一下直达今日页面。手帐只有足够顺手，才会每天都想打开。",
 			points: ["主屏幕的小号和中号小组件", "锁定屏幕显示今天的日期与贴纸数", "控制中心的「拍下此刻」一键打开相机贴到今天"],
 			shot: "iPhone 主屏幕上的小号和中号贴贴手帐小组件，展示照片抠图与贴纸",
+		},
+		story: {
+			demo: "可以上手试的贴贴手帐页面",
+			maker: "制作贴纸",
+			wall: "回忆墙",
+			cutAgain: "再抠一次",
+			edges: { border: "彩色边框", backing: "立体底色", rainbow: "彩虹", neon: "霓虹", sparkle: "闪光" },
+			paper: "纸张",
+			tints: { cream: "奶油", white: "白色", kraft: "牛皮", butter: "奶黄", blush: "淡粉", lavender: "薰衣草", sky: "天蓝", mint: "薄荷" },
+			patterns: { dotted: "点阵", grid: "网格", ruled: "横线", isometric: "三角点阵", cross: "十字", gingham: "格纹", plain: "空白" },
+			sticker: "霍巴特的春天",
+			add: "添加贴纸",
+			open: "打开日期",
 		},
 		privacy: {
 			kicker: "默认私密",

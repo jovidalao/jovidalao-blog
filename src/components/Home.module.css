@@ -74,45 +74,48 @@
 	}
 }
 
-/* Paired real app showcase in the hero right column */
-.heroShowcase {
+/* The hero's right column: a Peelday page (cream paper, dotted) with stickers to pick up. */
+.desk {
 	position: relative;
-	display: flex;
-	align-items: flex-start;
-	justify-content: center;
-	padding: 28px 24px 0;
+	width: 100%;
+	max-width: 520px;
+	justify-self: start;
+	aspect-ratio: 1 / 1.04;
 	border-radius: 24px;
-	background: linear-gradient(155deg, #f5f2eb 0%, #eaeef7 100%);
-	box-shadow: inset 0 0 0 0.5px var(--line-strong);
 	overflow: hidden;
-	min-height: 430px;
+	background: radial-gradient(circle at 11px 11px, rgb(42 38 32 / 0.2) 1.5px, transparent 2.2px) 0 0 / 22px 22px, #f7f1e5;
+	box-shadow: inset 0 0 0 0.5px var(--line-strong), 0 40px 70px -50px rgb(60 40 20 / 0.5);
 }
 
-:global(:root[data-theme="dark"]) .heroShowcase {
-	background: linear-gradient(155deg, #1d1b18 0%, #151b2b 100%);
+:global(:root[data-theme="dark"]) .desk {
+	background: radial-gradient(circle at 11px 11px, rgb(244 238 223 / 0.15) 1.5px, transparent 2.2px) 0 0 / 22px 22px, #1b1714;
 }
 
-.heroPhoneBack {
-	width: 212px;
-	flex: none;
-	margin-top: 30px;
-	margin-right: -46px;
-	transform: rotate(-3.5deg);
-	opacity: 0.96;
+.iconSticker > img {
+	border-radius: 22.37%;
 }
 
-.heroPhoneFront {
-	position: relative;
-	z-index: 2;
-	width: 228px;
-	flex: none;
-	margin-bottom: -86px;
-	transform: rotate(2deg);
+/* The Say hello card as an envelope: its stamp sits in the corner and can be picked up anywhere on the card. */
+.envelope {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
 }
 
-.heroPhoneBack > div,
-.heroPhoneFront > div {
-	max-width: none;
+.envelope [data-key] {
+	left: auto;
+	right: clamp(18px, 3.4vw, 40px);
+	top: clamp(18px, 3.4vw, 38px);
+	width: clamp(72px, 9vw, 108px);
+	translate: none;
+	pointer-events: auto;
+}
+
+/* Once the card is narrow, the heading moves down to clear the stamp. */
+@media (max-width: 720px) {
+	.hello:has(.envelope) {
+		padding-top: 112px;
+	}
 }
 
 /* App cards */
@@ -432,18 +435,6 @@
 	text-wrap: pretty;
 }
 
-@media (max-width: 960px) {
-	.heroShowcase {
-		min-height: 360px;
-	}
-	.heroPhoneBack {
-		width: 184px;
-	}
-	.heroPhoneFront {
-		width: 200px;
-	}
-}
-
 @media (max-width: 720px) {
 	.apps,
 	.desktop,
@@ -459,13 +450,6 @@
 	}
 	.appShot {
 		width: min(76%, 248px);
-	}
-	.heroPhoneBack {
-		width: 164px;
-		margin-right: -34px;
-	}
-	.heroPhoneFront {
-		width: 178px;
 	}
 }
 

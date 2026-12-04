@@ -6,6 +6,7 @@ node_modules/
 .next/
 .next-dev/
 .next-dev-peelday/
+.next-dev-converloop/
 out/
 tsconfig.tsbuildinfo
 

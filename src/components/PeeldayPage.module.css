@@ -27,128 +27,77 @@
 	justify-self: start;
 }
 
-.page .strip li:nth-child(1) {
-	--hue: #c84b45;
-}
-.page .strip li:nth-child(2) {
-	--hue: #b9822f;
-}
-.page .strip li:nth-child(3) {
-	--hue: #4f7a62;
-}
-.page .strip li:nth-child(4) {
-	--hue: #7b6f8e;
-}
-
-:global(:root[data-theme="dark"]) .page .strip li:nth-child(1) {
-	--hue: #ef7d74;
-}
-:global(:root[data-theme="dark"]) .page .strip li:nth-child(2) {
-	--hue: #e8b86c;
-}
-:global(:root[data-theme="dark"]) .page .strip li:nth-child(3) {
-	--hue: #8fc4a6;
-}
-:global(:root[data-theme="dark"]) .page .strip li:nth-child(4) {
-	--hue: #b9aed0;
-}
-
-/* ---------- how a page happens ---------- */
-
-.page .visual[data-tone="0"] {
-	--hue-a: #c84b45;
-	--hue-b: #d4a05c;
-}
-.page .visual[data-tone="1"] {
-	--hue-a: #d4a05c;
-	--hue-b: #5c7a6a;
-}
-.page .visual[data-tone="2"] {
-	--hue-a: #7b6f8e;
-	--hue-b: #c84b45;
-}
-.page .visual[data-tone="3"] {
-	--hue-a: #5c7a6a;
-	--hue-b: #d4a05c;
-}
-
-/* Complete framed iPhone centered cleanly inside each step visual. */
-.peek {
-	align-self: center;
-	width: min(100%, 248px);
-}
-
-.peek > div {
-	max-width: none;
-}
-
 /* ---------- styles & stickers ---------- */
 
-.page .library [data-c="0"] {
-	--tint: #c84b45;
-}
-.page .library [data-c="1"] {
-	--tint: #d4a05c;
-}
-.page .library [data-c="2"] {
-	--tint: #5c7a6a;
-}
-
-/* ---------- calendar & search, widget ---------- */
-
-.split {
+/* Two rows of real stickers drifting past; one lifts like a pickup under the pointer. */
+.feed {
+	--snap: linear(0, 0.101, 0.304, 0.514, 0.69, 0.82, 0.907, 0.961, 0.991, 1.005, 1.011, 1.011, 1.009, 1.007, 1.005, 1.003, 1);
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 64px;
-	align-items: center;
+	gap: 18px;
+	margin-top: 40px;
+	padding-block: 28px;
+	overflow: hidden;
+	-webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+	mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
 }
 
-.splitFlip > :first-child {
-	order: 2;
-}
-
-.points {
-	margin-top: 36px;
-}
-
-.pair {
+.feedRow {
+	--gap: 46px;
 	display: flex;
-	justify-content: center;
-	align-items: flex-start;
-	padding-block: 8px 24px;
+	align-items: center;
+	gap: var(--gap);
+	width: max-content;
+	margin: 0;
+	padding: 0 var(--gap) 0 0;
+	list-style: none;
+	animation: drift 90s linear infinite;
+	will-change: translate;
 }
 
-.pair > div {
+.feedRow[data-row="1"] {
+	--gap: 54px;
+	animation-duration: 75s;
+	animation-direction: reverse;
+}
+
+.feed:hover .feedRow {
+	animation-play-state: paused;
+}
+
+.feedRow > li {
 	flex: none;
+	width: var(--w);
+	container-type: inline-size;
+	rotate: var(--r);
+	filter: drop-shadow(0 0.6px 0.7px rgb(0 0 0 / 0.2)) drop-shadow(0 6px 12px rgb(60 40 20 / 0.14));
+	transition: scale 0.37s var(--snap), filter 0.24s var(--ease-out);
 }
 
-.pair > div > div {
-	max-width: none;
+.feedRow > li:hover {
+	scale: 1.06;
+	filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.1)) drop-shadow(0 14px 20px rgb(60 40 20 / 0.26));
 }
 
-.pair > :first-child {
-	position: relative;
-	z-index: 1;
-	width: 256px;
-	transform: rotate(-3deg);
+@media (max-width: 600px) {
+	.feed {
+		gap: 10px;
+		margin-top: 24px;
+	}
+
+	.feedRow > li {
+		width: calc(var(--w) * 0.72);
+	}
+
+	.feedRow,
+	.feedRow[data-row="1"] {
+		--gap: 30px;
+	}
 }
 
-.pair > :last-child {
-	width: 236px;
-	margin-top: 72px;
-	margin-left: -52px;
-	transform: rotate(4deg);
-}
-
-/* Only the top of the Home Screen matters; the rest fades out rather than ending in a stubby phone. */
-.solo {
-	width: min(100%, 300px);
-	margin-inline: auto;
-	mask-image: linear-gradient(180deg, #000 70%, transparent 98%);
-}
-
-.solo > div {
-	max-width: none;
+@keyframes drift {
+	to {
+		translate: -50% 0;
+	}
 }
 
 .checks {
@@ -211,30 +160,13 @@
 	}
 }
 
-/* ---------- responsive ---------- */
-
-@media (max-width: 980px) {
-	.split {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 48px;
-	}
-	.splitFlip > :first-child {
-		order: 0;
-	}
-}
-
-@media (max-width: 480px) {
-	.pair > :first-child {
-		width: 62vw;
-	}
-	.pair > :last-child {
-		width: 56vw;
-		margin-left: -18vw;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
-	.finalIcon {
+	.finalIcon,
+	.feedRow {
 		animation: none;
+	}
+
+	.feed {
+		overflow-x: auto;
 	}
 }

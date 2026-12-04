@@ -9,11 +9,37 @@ import { converloopShots } from "@/lib/converloop-shots";
 import converloopIcon from "../../public/converloop/icon.webp";
 import { Arrow } from "./Showcase";
 import { Icon } from "./Icon";
+import { Art, Cutout, Instax, Stamp, Taped } from "./PeeldayStickerArt";
+import st from "./PeeldayStory.module.css";
+import { StickerBoard, type Spot } from "./StickerBoard";
 import { ShotSlot } from "./converloop/Shot";
 import { CONVERLOOP as CONVERLOOP_APP } from "./converloop/consts";
 import s from "./converloop/ConverloopPage.module.css";
 import site from "./converloop/site.module.css";
 import h from "./Home.module.css";
+
+/** An app icon cut out as a Peelday sticker: the icon's own rounded square, with a white die-cut edge. */
+const iconSticker = (src: string) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <span className={`${st.cutout} ${h.iconSticker}`}><img src={src} alt="" draggable={false} /></span>
+);
+
+/* A page from my Peelday diary, in widths of the page: what I make, where, and what keeps me going. */
+const desk: Spot[] = [
+  { key: "tree", x: 32, y: 26, w: 44, r: -5, kind: "card", node: <Taped photo="tree" /> },
+  { key: "stamp", x: 78, y: 24, w: 25, r: 6, kind: "card", node: <Stamp photo="blossom" label="2026.11.28" /> },
+  { key: "star", x: 49, y: 51, w: 6, r: -12, kind: "flat", node: <Art name="deco-star" /> },
+  { key: "peelday", x: 64, y: 55, w: 16, r: -8, kind: "cutout", node: iconSticker("/peelday/app-icon.png") },
+  { key: "converloop", x: 83, y: 60, w: 14, r: 9, kind: "cutout", node: iconSticker(converloopIcon.src) },
+  { key: "wallaby", x: 25, y: 72, w: 26, r: 3, kind: "cutout", node: <Cutout name="wallaby" /> },
+  { key: "instax", x: 57, y: 83, w: 21, r: -5, kind: "card", node: <Instax photo="sheep" title="Hobart" /> },
+  { key: "coffee", x: 84, y: 84, w: 14, r: 8, kind: "cutout", node: <Cutout name="coffee" /> },
+];
+
+/* The Say hello card is an envelope: an airmail stamp in its corner, labelled where it was posted. */
+const envelope: Spot[] = [
+  { key: "stamp", x: 0, y: 0, w: 0, r: 5, kind: "card", node: <Stamp photo="cafe" face="airmail" label="HOBART · TAS" /> },
+];
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const c = getHome(locale);
@@ -86,14 +112,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
               </div>
             </div>
 
-            <div className={h.heroShowcase}>
-              <div className={h.heroPhoneBack}>
-                <ShotSlot index="01" title={c.shots.peeldayHero} frame="phone" src={peeldayShots[locale].page} assetBase="/converloop" priority />
-              </div>
-              <div className={h.heroPhoneFront}>
-                <ShotSlot index="02" title={c.shots.converloopHero} frame="phone" src={converloopShots[locale].conversation} assetBase="/converloop" priority />
-              </div>
-            </div>
+            <StickerBoard className={h.desk} spots={desk} filters />
           </div>
         </div>
       </section>
@@ -280,7 +299,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
       {/* ---------- contact ---------- */}
       <section className={s.final} id="contact">
         <div className={site.shell}>
-          <div className={s.finalCard}>
+          <div className={`${s.finalCard} ${h.hello}`}>
+            <StickerBoard className={h.envelope} spots={envelope} />
             <h2>{c.hello.heading}</h2>
             <p>{c.hello.body}</p>
             <div className={s.actions}>

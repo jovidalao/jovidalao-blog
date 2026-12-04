@@ -111,7 +111,7 @@ Peelday remains a separate Cloudflare Pages build from `main` with command
 and custom domain `peelday.jovidalao.com`. Branch previews remain available. Confirm
 the Pages deployment and live domain after publishing Peelday.
 
-`converloop.jovidalao.com` builds in the same way using `SITE=converloop` (`pnpm build`, output `out`, Node `22.22.2`, pnpm `10.11.1`) and requires its matching DNS record plus Cloudflare Pages project or OCI Nginx vhost before going live.
+`converloop.jovidalao.com` is the `converloop` Cloudflare Pages project, built the same way from `main` with `SITE=converloop` and `PNPM_VERSION=10.11.1`; its custom domain is a proxied CNAME to `converloop.pages.dev`. Confirm the Pages deployment and live domain after publishing it.
 
 `next.config.ts` keeps `output: "export"` and `images.unoptimized`. Both sites render
 at build time and serve images directly; there is no Next.js runtime server. Do not
