@@ -1,8 +1,10 @@
 /*
   Shared visual foundations for jovidalao.com and converloop.jovidalao.com:
-  warm paper canvas, soft stone cards on crisp 0.5px ink rings, airy editorial
-  display typography, and calm light/dark themes. The Peelday build re-points
-  these semantic tokens to its warm cream-and-postal-red palette below.
+  liquid-glass surfaces over a soft peach-and-cobalt aura, airy editorial
+  display typography, and calm light/dark themes. The glass follows
+  liquidglass.onemorethink.dev's GlassCard in CSS, like converloopai.com. The
+  Peelday build re-points these semantic tokens to its warm cream-and-postal-red
+  palette below and keeps its flat paper canvas.
 */
 
 :root {
@@ -40,6 +42,24 @@
 	--shadow-card: 0 0 0 0.5px rgba(20, 23, 31, 0.1), 0 2px 6px rgba(20, 23, 31, 0.04), 0 16px 36px -22px rgba(20, 23, 31, 0.14);
 	--shadow-pop: 0 0 0 0.5px rgba(20, 23, 31, 0.12), 0 4px 12px rgba(20, 23, 31, 0.06), 0 24px 48px -24px rgba(20, 23, 31, 0.2);
 	--shadow-device: 0 0 0 0.5px rgba(20, 23, 31, 0.12), 0 18px 40px -18px rgba(20, 23, 31, 0.24), 0 4px 12px rgba(20, 23, 31, 0.06);
+
+	/* Liquid glass: a frosted face, a bright rim and a soft two-layer drop shadow */
+	--glass: rgb(255 255 255 / 0.56);
+	--glass-strong: rgb(255 255 255 / 0.8);
+	--glass-filter: blur(22px) saturate(180%);
+	--glass-rim: inset 0 1px 0.5px rgb(255 255 255 / 0.95), inset 0 0 0 0.5px rgb(255 255 255 / 0.65), inset 0 -1px 1px rgb(20 23 31 / 0.04);
+	--glass-edge: 0 0 0 0.5px rgb(20 23 31 / 0.07);
+	--glass-shadow: 0 16px 36px -10px rgb(20 23 31 / 0.08), 0 26px 56px -28px rgb(20 23 31 / 0.14);
+	--glass-lift: var(--glass-rim), var(--glass-edge), var(--glass-shadow);
+	--glass-flat: var(--glass-rim), var(--glass-edge), 0 2px 8px -2px rgb(20 23 31 / 0.06);
+
+	/* The aura behind the glass: soft light that the glass frosts as the page scrolls */
+	--aura:
+		radial-gradient(50% 46% at 4% 6%, rgb(255 186 156 / 0.42), transparent 72%),
+		radial-gradient(44% 42% at 96% 8%, rgb(130 158 255 / 0.42), transparent 72%),
+		radial-gradient(48% 48% at 84% 84%, rgb(198 172 255 / 0.4), transparent 72%),
+		radial-gradient(46% 44% at 8% 92%, rgb(140 222 196 / 0.34), transparent 72%),
+		radial-gradient(34% 30% at 50% 50%, rgb(255 222 196 / 0.26), transparent 72%);
 
 	/* Type: airy editorial weights */
 	--fs-h1: clamp(38px, 5vw, 60px);
@@ -96,6 +116,20 @@
 	--shadow-card: 0 0 0 0.5px rgba(255, 255, 255, 0.09), 0 14px 36px -20px rgba(0, 0, 0, 0.72);
 	--shadow-pop: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 24px 56px -24px rgba(0, 0, 0, 0.85);
 	--shadow-device: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 26px 60px -24px rgba(0, 0, 0, 0.88);
+
+	--glass: rgb(34 37 48 / 0.55);
+	--glass-strong: rgb(40 43 56 / 0.78);
+	--glass-rim: inset 0 1px 0.5px rgb(255 255 255 / 0.16), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+	--glass-edge: 0 0 0 0.5px rgb(0 0 0 / 0.36);
+	--glass-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.6), 0 30px 60px -30px rgb(0 0 0 / 0.7);
+	--glass-flat: var(--glass-rim), var(--glass-edge), 0 2px 10px -2px rgb(0 0 0 / 0.4);
+
+	--aura:
+		radial-gradient(50% 46% at 4% 6%, rgb(200 100 70 / 0.26), transparent 72%),
+		radial-gradient(44% 42% at 96% 8%, rgb(56 88 230 / 0.36), transparent 72%),
+		radial-gradient(48% 48% at 84% 84%, rgb(126 84 230 / 0.3), transparent 72%),
+		radial-gradient(46% 44% at 8% 92%, rgb(30 140 110 / 0.22), transparent 72%),
+		radial-gradient(34% 30% at 50% 50%, rgb(80 70 170 / 0.16), transparent 72%);
 }
 
 /*
@@ -122,6 +156,15 @@
 	--blue: #c84b45;
 	--blue-deep: #a3352f;
 	--blue-tint: #f8e5e1;
+
+	/* Warm cream glass on Peelday's flat paper: no aura. */
+	--glass: rgb(255 252 245 / 0.72);
+	--glass-strong: rgb(255 253 248 / 0.88);
+	--glass-rim: inset 0 1px 0.5px rgb(255 255 255 / 0.9), inset 0 0 0 0.5px rgb(255 255 255 / 0.6), inset 0 -1px 1px rgb(42 38 32 / 0.04);
+	--glass-edge: 0 0 0 0.5px rgb(42 38 32 / 0.1);
+	--glass-shadow: 0 16px 36px -10px rgb(60 40 20 / 0.08), 0 26px 56px -28px rgb(60 40 20 / 0.14);
+	--glass-flat: var(--glass-rim), var(--glass-edge), 0 2px 8px -2px rgb(60 40 20 / 0.06);
+	--aura: none;
 
 	/* Shared landing tokens. */
 	--brand-grad: linear-gradient(135deg, #ec9a7c 0%, #c84b45 52%, #9e3a33 100%);
@@ -165,6 +208,14 @@
 	--blue-deep: #f19089;
 	--blue-tint: rgba(224, 103, 95, 0.16);
 
+	--glass: rgb(40 35 30 / 0.66);
+	--glass-strong: rgb(46 40 34 / 0.84);
+	--glass-rim: inset 0 1px 0.5px rgb(255 245 230 / 0.14), inset 0 0 0 0.5px rgb(255 245 230 / 0.12);
+	--glass-edge: 0 0 0 0.5px rgb(0 0 0 / 0.4);
+	--glass-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.6), 0 30px 60px -30px rgb(0 0 0 / 0.7);
+	--glass-flat: var(--glass-rim), var(--glass-edge), 0 2px 10px -2px rgb(0 0 0 / 0.4);
+	--aura: none;
+
 	--glow-a: rgba(224, 103, 95, 0.18);
 	--glow-b: rgba(226, 179, 115, 0.11);
 	--glow-c: rgba(143, 179, 159, 0.11);
@@ -207,6 +258,16 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	overflow-wrap: break-word;
+}
+
+/* The aura stays put while the page scrolls, so every glass surface frosts a changing colour. */
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--aura);
+	pointer-events: none;
 }
 
 h1,

@@ -3,64 +3,26 @@
 	position: sticky;
 	top: 0;
 	z-index: 50;
+	padding: 12px 12px 0;
 }
 
-.header::before {
-	content: "";
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: color-mix(in srgb, var(--bg) 88%, transparent);
-	backdrop-filter: saturate(160%) blur(14px);
-	-webkit-backdrop-filter: saturate(160%) blur(14px);
-	border-bottom: 1px solid var(--line);
-}
-
+/* A floating capsule of liquid glass: the page frosts as it scrolls under it. */
 .nav {
 	box-sizing: border-box;
 	width: 100%;
-	max-width: var(--wrap);
+	max-width: calc(var(--wrap) - 24px);
 	margin-inline: auto;
-	padding: 0 24px;
-	min-height: 64px;
+	padding: 0 8px 0 18px;
+	min-height: 56px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 	align-items: center;
 	gap: 18px;
-}
-
-@supports (animation-timeline: scroll()) {
-	@media (min-width: 56.01rem) and (prefers-reduced-motion: no-preference) {
-		.header::before,
-		.nav {
-			animation: barFade linear both;
-			animation-timeline: scroll(root);
-			animation-range: 0 110px;
-		}
-
-		.nav {
-			animation-name: navFloat;
-		}
-	}
-}
-
-@keyframes barFade {
-	to {
-		opacity: 0;
-	}
-}
-
-@keyframes navFloat {
-	to {
-		max-width: 1000px;
-		padding-inline: 18px 10px;
-		transform: translateY(10px);
-		border-radius: 999px;
-		background-color: color-mix(in srgb, var(--card) 86%, transparent);
-		box-shadow: var(--ring-soft), 0 12px 28px -16px rgba(20, 23, 31, 0.16);
-		backdrop-filter: saturate(170%) blur(16px);
-		-webkit-backdrop-filter: saturate(170%) blur(16px);
-	}
+	border-radius: 28px;
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	-webkit-backdrop-filter: var(--glass-filter);
+	box-shadow: var(--glass-lift);
 }
 
 .brand {
@@ -103,15 +65,15 @@
 @media (hover: hover) {
 	.link:hover {
 		color: var(--ink);
-		background: var(--paper);
+		background: color-mix(in srgb, var(--glass-strong) 70%, transparent);
 	}
 }
 
 .linkActive {
 	color: var(--ink);
 	font-weight: var(--wt-strong);
-	background: var(--paper);
-	box-shadow: inset 0 0 0 0.5px var(--line-strong);
+	background: var(--glass-strong);
+	box-shadow: var(--glass-flat);
 }
 
 .tools {
@@ -134,13 +96,14 @@
 	font-size: 13.5px;
 	font-weight: var(--wt-medium);
 	color: #ffffff;
-	background: var(--blue);
-	transition: background-color 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+	background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 82%, #ffffff), var(--blue));
+	box-shadow: inset 0 1px 0.5px rgb(255 255 255 / 0.4), inset 0 -1px 1px rgb(0 0 0 / 0.12), 0 6px 16px -6px color-mix(in srgb, var(--blue) 70%, transparent);
+	transition: filter 0.15s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
 @media (hover: hover) {
 	.cta:hover {
-		background: var(--blue-deep);
+		filter: brightness(1.06);
 	}
 }
 
@@ -150,11 +113,6 @@
 
 :global(:root[data-theme="dark"]) .cta {
 	color: #0e1015;
-	background: var(--blue);
-}
-
-:global(:root[data-theme="dark"]) .cta:hover {
-	background: var(--blue-deep);
 }
 
 .dropdown {
@@ -184,7 +142,7 @@
 .dropdown > summary:hover,
 .dropdown[open] > summary {
 	color: var(--ink);
-	background: var(--paper);
+	background: color-mix(in srgb, var(--glass-strong) 70%, transparent);
 }
 
 .dropdown svg {
@@ -204,9 +162,10 @@
 	right: 0;
 	min-width: 158px;
 	padding: 6px;
-	border-radius: 14px;
-	background: var(--card);
-	box-shadow: var(--shadow-pop);
+	border-radius: 18px;
+	/* Nearly solid: a backdrop-filter inside the capsule only sees the capsule, not the page. */
+	background: color-mix(in srgb, var(--card) 94%, transparent);
+	box-shadow: var(--glass-lift);
 	display: grid;
 	gap: 2px;
 }
@@ -218,7 +177,7 @@
 	gap: 10px;
 	width: 100%;
 	padding: 8px 11px;
-	border-radius: 9px;
+	border-radius: 12px;
 	font-size: 13.5px;
 	color: var(--ink-2);
 	text-align: left;
@@ -228,7 +187,7 @@
 @media (hover: hover) {
 	.menu a:hover,
 	.menu button:hover {
-		background: var(--paper);
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
 		color: var(--ink);
 	}
 }
@@ -251,7 +210,7 @@
 
 .menuButton:hover {
 	color: var(--ink);
-	background: var(--paper);
+	background: color-mix(in srgb, var(--glass-strong) 70%, transparent);
 }
 
 .menuButton svg {
@@ -264,8 +223,13 @@
 }
 
 @media (max-width: 56rem) {
+	.header {
+		padding: 8px 8px 0;
+	}
+
 	.nav {
-		padding-inline: 20px;
+		padding-inline: 16px 6px;
+		border-radius: 24px;
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 8px;
 		row-gap: 0;
@@ -292,8 +256,8 @@
 		flex-direction: column;
 		align-items: stretch;
 		gap: 2px;
-		padding-block: 10px 14px;
-		border-top: 1px solid var(--line);
+		padding-block: 6px 12px;
+		border-top: 0.5px solid var(--line-strong);
 	}
 
 	.linksOpen {
@@ -302,7 +266,7 @@
 
 	.link {
 		height: 44px;
-		border-radius: 10px;
+		border-radius: 14px;
 		font-size: var(--fs-body);
 	}
 }

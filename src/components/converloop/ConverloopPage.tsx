@@ -180,6 +180,12 @@ export function ConverloopPage({ locale, assetBase = "", officialUrl }: { locale
 						<div className={s.heroPhoneFront}>
 							<ShotSlot index="01" title={c.hero.convAlt} frame="phone" src={shot("iphone", "01-conversation")} assetBase={assetBase} priority />
 						</div>
+						{/* Repeats the first stage tab below, so screen readers skip it. */}
+						<p className={s.heroGlass} aria-hidden="true">
+							{/* eslint-disable-next-line @next/next/no-img-element */}
+							<img src={`${assetBase}/icon.webp?v=20261027`} alt="" width={38} height={38} />
+							<span><b>{c.hero.features[0].kicker}</b>{c.hero.features[0].title}</span>
+						</p>
 					</div>
 				</div>
 

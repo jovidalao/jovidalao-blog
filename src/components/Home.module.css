@@ -4,8 +4,10 @@
 	height: 30px;
 	padding-inline: 12px;
 	border-radius: 999px;
-	background: var(--card);
-	box-shadow: var(--ring-soft);
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	-webkit-backdrop-filter: var(--glass-filter);
+	box-shadow: var(--glass-flat);
 	font-family: var(--font-mono);
 	font-size: 12px;
 	font-weight: 500;
@@ -74,21 +76,23 @@
 	}
 }
 
-/* The hero's right column: a Peelday page (cream paper, dotted) with stickers to pick up. */
+/* The hero's right column: a dotted Peelday page cut from frosted glass, with stickers to pick up. */
 .desk {
 	position: relative;
 	width: 100%;
 	max-width: 520px;
 	justify-self: start;
 	aspect-ratio: 1 / 1.04;
-	border-radius: 24px;
+	border-radius: 36px;
 	overflow: hidden;
-	background: radial-gradient(circle at 11px 11px, rgb(42 38 32 / 0.2) 1.5px, transparent 2.2px) 0 0 / 22px 22px, #f7f1e5;
-	box-shadow: inset 0 0 0 0.5px var(--line-strong), 0 40px 70px -50px rgb(60 40 20 / 0.5);
+	background: radial-gradient(circle at 11px 11px, rgb(42 38 32 / 0.16) 1.5px, transparent 2.2px) 0 0 / 22px 22px, color-mix(in srgb, #fbf4e6 52%, transparent);
+	backdrop-filter: var(--glass-filter);
+	-webkit-backdrop-filter: var(--glass-filter);
+	box-shadow: var(--glass-lift);
 }
 
 :global(:root[data-theme="dark"]) .desk {
-	background: radial-gradient(circle at 11px 11px, rgb(244 238 223 / 0.15) 1.5px, transparent 2.2px) 0 0 / 22px 22px, #1b1714;
+	background: radial-gradient(circle at 11px 11px, rgb(244 238 223 / 0.13) 1.5px, transparent 2.2px) 0 0 / 22px 22px, color-mix(in srgb, #241e18 60%, transparent);
 }
 
 .iconSticker > img {
@@ -204,9 +208,9 @@
 }
 
 .appFrame {
-	margin: auto 12px 12px;
+	margin: auto 10px 10px;
 	padding: 28px 24px 0;
-	border-radius: 18px;
+	border-radius: 20px;
 	overflow: hidden;
 	box-shadow: inset 0 0 0 0.5px var(--line);
 	display: flex;
@@ -214,19 +218,19 @@
 }
 
 .tonePeelday {
-	background: linear-gradient(155deg, #f8f2e8 0%, #efe5d5 100%);
+	background: radial-gradient(80% 70% at 20% 10%, #ffd9c2, transparent 70%), radial-gradient(70% 70% at 90% 90%, #ffc9cf, transparent 70%), #fbeee4;
 }
 
 .toneConverloop {
-	background: linear-gradient(155deg, #eef3fc 0%, #e1eafb 100%);
+	background: radial-gradient(80% 70% at 20% 10%, #c9d8ff, transparent 70%), radial-gradient(70% 70% at 90% 90%, #d9ccff, transparent 70%), #e8eeff;
 }
 
 :global(:root[data-theme="dark"]) .tonePeelday {
-	background: linear-gradient(155deg, #221d17 0%, #191511 100%);
+	background: radial-gradient(80% 70% at 20% 10%, #4a3020, transparent 70%), radial-gradient(70% 70% at 90% 90%, #4a2230, transparent 70%), #1d1715;
 }
 
 :global(:root[data-theme="dark"]) .toneConverloop {
-	background: linear-gradient(155deg, #171f33 0%, #111624 100%);
+	background: radial-gradient(80% 70% at 20% 10%, #24356e, transparent 70%), radial-gradient(70% 70% at 90% 90%, #33245e, transparent 70%), #141a2c;
 }
 
 .appShot {
@@ -278,8 +282,12 @@
 .log {
 	list-style: none;
 	margin: 0;
-	padding: 0;
-	border-top: 1px solid var(--line);
+	padding: 4px 28px;
+	border-radius: 28px;
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	-webkit-backdrop-filter: var(--glass-filter);
+	box-shadow: var(--glass-lift);
 }
 
 .log li {
@@ -287,7 +295,10 @@
 	grid-template-columns: 9.5rem minmax(0, 1fr);
 	gap: 8px 24px;
 	padding: 20px 0;
-	border-bottom: 1px solid var(--line);
+}
+
+.log li + li {
+	border-top: 0.5px solid var(--line-strong);
 }
 
 .log time {
@@ -349,9 +360,11 @@
 	align-items: center;
 	gap: 24px;
 	padding: 22px 26px;
-	border-radius: 20px;
-	background: var(--paper);
-	box-shadow: inset 0 0 0 0.5px var(--line-strong);
+	border-radius: 24px;
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	-webkit-backdrop-filter: var(--glass-filter);
+	box-shadow: var(--glass-flat);
 }
 
 .post p {
@@ -402,7 +415,7 @@
 }
 
 .rules tbody tr {
-	border-top: 1px solid var(--line);
+	border-top: 0.5px solid var(--line-strong);
 }
 
 .rules thead th {
@@ -450,6 +463,9 @@
 	}
 	.appShot {
 		width: min(76%, 248px);
+	}
+	.log {
+		padding-inline: 20px;
 	}
 }
 

@@ -44,16 +44,18 @@
 	stroke-linejoin: round;
 }
 
+/* Clear glass: frosts what is behind it. */
 .btnGhost {
-	background: var(--card);
+	background: var(--glass);
+	backdrop-filter: var(--glass-filter);
+	-webkit-backdrop-filter: var(--glass-filter);
 	color: var(--ink);
-	box-shadow: inset 0 0 0 1px var(--line-strong);
+	box-shadow: var(--glass-flat);
 }
 
 @media (hover: hover) {
 	.btnGhost:hover {
-		background: var(--paper);
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent);
+		background: var(--glass-strong);
 	}
 }
 
