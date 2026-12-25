@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BLOG_PUBLISHED, CONVERLOOP, PEELDAY, SITE_TITLE, SITE_URL, type Site } from "@/consts";
+import { BLOG_PUBLISHED, CONVERLOOP, PEELDAY, POPALLINONE, SITE_TITLE, SITE_URL, type Site } from "@/consts";
 import { getUi, localeBase, type Locale } from "@/i18n";
 import styles from "./converloop/Footer.module.css";
 
@@ -8,6 +8,7 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
   const f = t.footer;
   const base = localeBase(locale);
   const home = site === "home" ? base : `${SITE_URL}${base}`;
+  const popallinone = `${POPALLINONE.url}${base}`;
   const peelday = site === "peelday" ? base : `${PEELDAY.url}${base}`;
   const converloopOfficial = `${CONVERLOOP.url}${base}`;
   const converloopSubdomain = site === "converloop" ? base : `${CONVERLOOP.subdomainUrl}${base}`;
@@ -36,6 +37,8 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
         <div className={styles.col}>
           <p className={styles.colTitle}>{f.appsTitle}</p>
           <ul>
+            <li><a href={popallinone}>{f.popallinoneWebsite}</a></li>
+            <li><a href={POPALLINONE.repoUrl} target="_blank" rel="noreferrer">{f.popallinoneSource}</a></li>
             <li><Link href={peelday || "/"}>{t.peelday.name}</Link></li>
             <li><Link href={converloopSubdomain || "/"}>Converloop</Link></li>
             <li><a href={converloopOfficial}>{f.converloopWebsite}</a></li>
@@ -48,6 +51,7 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
           <p className={styles.colTitle}>{f.supportTitle}</p>
           <ul>
             <li><a href={`mailto:${PEELDAY.contactEmail}`}>{f.email}</a></li>
+            <li><a href={`${popallinone}/privacy`}>{f.popallinonePrivacy}</a></li>
             <li><a href={`${peelday}/privacy`}>{f.peeldayPrivacy}</a></li>
             <li><a href={`${peelday}/terms`}>{f.peeldayTerms}</a></li>
             <li><a href={`${converloopOfficial}/privacy`}>{f.converloopPrivacy}</a></li>

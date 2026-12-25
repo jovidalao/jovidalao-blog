@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getUi, localeBase, type Locale } from "@/i18n";
-import { CONVERLOOP, PEELDAY, SITE_TITLE, SITE_URL, type Site } from "@/consts";
+import { CONVERLOOP, PEELDAY, POPALLINONE, SITE_TITLE, SITE_URL, type Site } from "@/consts";
 import styles from "./converloop/Header.module.css";
 
 type Theme = "light" | "dark" | "system";
@@ -60,10 +60,12 @@ export function Header({ locale, site }: { locale: Locale; site: Site }) {
   }
 
   const home = site === "home" ? base || "/" : `${SITE_URL}${base}`;
+  const popallinone = `${POPALLINONE.url}${base}`;
   const peelday = site === "peelday" ? base || "/" : `${PEELDAY.url}${base}`;
   const converloop = site === "converloop" ? base || "/" : `${CONVERLOOP.subdomainUrl}${base}`;
   const links = [
     { href: home, label: t.nav.home, active: site === "home" && pathname === home },
+    { href: popallinone, label: t.nav.popallinone, active: false },
     { href: peelday, label: t.nav.peelday, active: site === "peelday" },
     { href: converloop, label: t.nav.converloop, active: site === "converloop" },
   ];

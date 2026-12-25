@@ -1,9 +1,9 @@
 import type { Locale } from "./ui";
 
 /**
- * Copy for the Peelday page (aligned with Peelday v1.2.1, Nov 2026).
+ * Copy for the Peelday page (aligned with Peelday v1.2.3, Dec 2026).
  * Every claim is checked against ../peelday/Peelday/docs/{RELEASE_NOTES.md,APP_STORE_SUBMISSION.md}
- * and the fresh v1.2.1 simulator captures. Retired Ticket and Washi Tape styles are omitted.
+ * and the fresh simulator captures. Retired Ticket and Washi Tape styles are omitted.
  */
 
 const content = {
@@ -13,7 +13,7 @@ const content = {
 			description:
 				"Peelday turns photos, notes and emoji into stickers on your iPhone and iPad, with customizable per-page paper and a pinch-to-zoom Memory Wall. Cutouts run on device, there is no account, and iCloud sync is optional.",
 		},
-		status: "v1.2.1 · On the App Store",
+		status: "v1.2.3 · On the App Store",
 		appStore: "Download on the App Store",
 		howItWorks: "See how a page happens",
 		requirement: "iPhone & iPad · iOS 18 or later · Free to start",
@@ -39,7 +39,7 @@ const content = {
 				{
 					label: "Style",
 					title: "Give every cutout its own edge.",
-					body: "Switch between Rectangle and Cutout, then pick a postage stamp, photo frame, colored border, film frame, rainbow, sparkle or neon. Style a batch together, undo accidental removals, and stick them all down at once.",
+					body: "Switch between Rectangle and Cutout, try a new look with one tap, or turn several photos into a matching set with face-aware framing. Pick a stamp, photo frame, colored border, film frame, rainbow, sparkle or neon.",
 				},
 				{
 					label: "Paper",
@@ -48,8 +48,8 @@ const content = {
 				},
 				{
 					label: "Place",
-					title: "Lay the day out by hand.",
-					body: "Drag, rotate and layer stickers freely on iPhone or iPad. Pages roll over at 2:00 a.m. so late-night entries still belong to tonight, and full undo keeps experimenting relaxed.",
+					title: "Lay the day out by hand, or tidy up in one tap.",
+					body: "Drag, rotate and layer stickers freely on iPhone or iPad, or tap Tidy Up to rearrange the whole page with instant undo. Pages roll over at 2:00 a.m. so late-night entries still belong to tonight.",
 				},
 			],
 		},
@@ -169,7 +169,7 @@ const content = {
 				{ q: "Can I get back something I deleted?", a: "Yes. Deleted stickers wait in Recently Deleted for 30 days, and multi-photo editing supports instant undo." },
 				{
 					q: "Which devices and languages?",
-					a: "iPhone and iPad running iOS 18 or later (including iPhone Duo layouts). Peelday speaks English, Simplified and Traditional Chinese, Japanese, Korean, French, German and Spanish.",
+					a: "iPhone and iPad running iOS 18 or later (including iPhone Duo layouts). Peelday supports 12 languages: English, Simplified and Traditional Chinese, Japanese, Korean, French, German, Spanish, Italian, Brazilian Portuguese, Dutch and Swedish.",
 				},
 				{
 					q: "What does Pro add?",
@@ -188,7 +188,7 @@ const content = {
 			description:
 				"贴贴手帐（Peelday）在你的 iPhone 与 iPad 上把照片、文字和 Emoji 做成贴纸，支持每页独立纸张底纹与双指捏合回忆墙。抠图全在设备端完成，无需账号，iCloud 同步可选。",
 		},
-		status: "v1.2.1 · App Store 已上架",
+		status: "v1.2.3 · App Store 已上架",
 		appStore: "在 App Store 下载",
 		howItWorks: "看看一页怎么贴",
 		requirement: "iPhone 与 iPad · iOS 18 及以上 · 免费开始",
@@ -214,7 +214,7 @@ const content = {
 				{
 					label: "样式",
 					title: "给每张抠图配好边框与质感。",
-					body: "在矩形和主体抠图之间切换，再挑邮票、照片相框、彩色边框、胶片画、彩虹、闪光或霓虹。支持一次批量编辑多张照片、误删即时撤销，最后一键全贴上。",
+					body: "在矩形和主体抠图之间切换，支持「灵感换装」一键换风格、多张照片搭成协调套装，相框和邮票会自动保留完整人脸。提供邮票、照片相框、彩色边框、胶片画、彩虹、闪光和霓虹样式。",
 				},
 				{
 					label: "选纸",
@@ -223,8 +223,8 @@ const content = {
 				},
 				{
 					label: "摆放",
-					title: "亲手把这一天排出来。",
-					body: "在 iPhone 或 iPad 上自由拖动、旋转、叠放贴纸。支持凌晨 2 点日切，深夜补记依然归属今天；随时撤销，怎么摆都轻松。",
+					title: "自由排版，或一键整理。",
+					body: "在 iPhone 或 iPad 上自由拖动、旋转、叠放贴纸，也可以轻点「整理」一键重新排版并随时撤销。支持凌晨 2 点日切，深夜补记依然归属今天。",
 				},
 			],
 		},
@@ -321,7 +321,7 @@ const content = {
 				{ q: "删掉的东西还能找回吗？", a: "能。删掉的贴纸会在「最近删除」里保留 30 天；多图编辑时也可以随时撤销移除。" },
 				{
 					q: "支持哪些设备和语言？",
-					a: "支持运行 iOS 18 及以上的 iPhone 与 iPad（亦适配宽屏与折叠屏布局）。界面支持简体中文、繁体中文、英语、日语、韩语、法语、德语和西班牙语。",
+					a: "支持运行 iOS 18 及以上的 iPhone 与 iPad（亦适配宽屏与折叠屏布局）。界面与照片文字识别支持 12 种语言：简体中文、繁体中文、英语、日语、韩语、法语、德语、西班牙语、意大利语、巴西葡萄牙语、荷兰语和瑞典语。",
 				},
 				{
 					q: "Pro 多了什么？",

@@ -6,7 +6,7 @@ export const BLOG_PUBLISHED = false;
 
 export const SITE_TITLE = "jovidalao";
 export const SITE_DESCRIPTION =
-	"Personal homepage of jovidalao, an indie developer in Hobart building Peelday and Converloop.";
+	"Personal homepage of jovidalao, an indie developer in Hobart building PopAllInOne, Peelday and Converloop.";
 
 export const SITE_URL = "https://jovidalao.com";
 
@@ -18,6 +18,13 @@ export const SITE_URL = "https://jovidalao.com";
  * Links between sites are absolute; links within one stay relative.
  */
 export type Site = "home" | "peelday" | "converloop";
+
+export const POPALLINONE = {
+	name: "PopAllInOne",
+	url: "https://popallin.one",
+	repoUrl: "https://github.com/jovidalao/popallinone",
+	releaseUrl: "https://github.com/jovidalao/popallinone/releases/latest",
+} as const;
 
 export const PEELDAY = {
 	name: "Peelday",
