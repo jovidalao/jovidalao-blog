@@ -13,7 +13,9 @@ The site intentionally has no account system, authentication, database, or runti
 
 Hanken Grotesk and IBM Plex Mono are bundled in `src/fonts` with their SIL Open Font License files and source hashes. `next/font/local` serves them from the static export; builds do not fetch Google Fonts. Keep the font files, licenses and `sources.json` together when updating typography.
 
-The jovidalao.com share images `public/og-{en,zh}.png` are rendered from `scripts/og-image.html` with headless Chrome (the command is in the file). Re-render them when the home copy or app screenshots change, and bump the `?v=` revision in `src/app/layout.tsx` and `src/app/zh/page.tsx`. The Peelday build keeps its own metadata.
+The jovidalao.com share images `public/og-{en,zh}.png` are rendered from `scripts/og-image.html` with headless Chrome (the command is in the file). Re-render them when the home copy, app icons or sky artwork change, and bump the `?v=` revision in `src/app/layout.tsx` and `src/app/zh/page.tsx`. The Peelday build keeps its own metadata.
+
+The personal homepage uses local WebP files in `public/home` from VenustAI’s [Kites & curiosity](https://backgrounds.venust.ai/themes/kites-curiosity) (desktop, mobile and evening) and [Peach horizon](https://backgrounds.venust.ai/themes/peach-horizon) (contact card). The original filenames identify the [CC0 images](https://backgrounds.venust.ai/license). The homepage header and hero share `--home-bar-height` so the sky reaches the top of the page. The header links jump to `#apps`, `#about`, `#updates` and `#contact`.
 
 ## Local development
 
@@ -51,7 +53,7 @@ Use `pnpm dev` for hot-reload development; verify the exported files locally bef
 
 ## Three sites, one codebase
 
-`SITE=peelday` switches `pageExtensions` in `next.config.ts` to `peelday.tsx`/`peelday.ts`, and `SITE=converloop` switches them to `converloop.tsx`/`converloop.ts`, so each subdomain build sees only its own route files; the default build is `jovidalao.com` and never sees either subdomain's routes. All three sites share components, styles, the top row with the theme and language switches (`TopBar`, which scrolls with the page) and the Footer; both take a `site` prop and link across sites by absolute URL. The palette comes from `data-site` on `<html>`: `globals.css` holds the personal site's paper-and-ink block and Peelday's cream-and-red block, and the Converloop subdomain keeps the plain `:root` values.
+`SITE=peelday` switches `pageExtensions` in `next.config.ts` to `peelday.tsx`/`peelday.ts`, and `SITE=converloop` switches them to `converloop.tsx`/`converloop.ts`, so each subdomain build sees only its own route files; the default build is `jovidalao.com` and never sees either subdomain's routes. All three sites share components, styles, the top row with the theme and language switches (`TopBar`, which scrolls with the page) and the Footer; both take a `site` prop and link across sites by absolute URL. The palette comes from `data-site` on `<html>`: `globals.css` holds the personal site's coastal palette and Peelday's cream-and-red block, and the Converloop subdomain keeps the plain `:root` values.
 
 jovidalao.com:
 
