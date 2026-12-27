@@ -471,7 +471,7 @@
 	z-index: -1;
 }
 
-/* ShotSlot caps its phone at 268px; the stage sizes phones itself. */
+/* PhoneShot caps its phone at 268px; the stage sizes phones itself. */
 .stagePhone > div {
 	max-width: none;
 }

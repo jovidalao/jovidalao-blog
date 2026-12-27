@@ -10,5 +10,4 @@ After a repair, review the new diff and unresolved findings. Do not repeat resol
 
 - Check both site variants when touching shared routing, the TopBar or Footer, tokens or the build configuration.
 - Preserve Markdown article discovery, language alternates, clean/deep URLs and redirects. Static export verification does not execute browser interactions.
-- Generated Converloop changes must originate in the source website and follow the sync script; document which repository owns each instruction.
 - Require actual deployment and production evidence before claiming publication; a dated plan is historical.

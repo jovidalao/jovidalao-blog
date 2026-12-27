@@ -13,8 +13,7 @@ import { Icon } from "./Icon";
 import { Art, Cutout, Instax, Stamp, Taped } from "./PeeldayStickerArt";
 import st from "./PeeldayStory.module.css";
 import { StickerBoard, type Spot } from "./StickerBoard";
-import { ShotSlot } from "./converloop/Shot";
-import { CONVERLOOP as CONVERLOOP_APP } from "./converloop/consts";
+import { PhoneShot } from "./PhoneShot";
 import h from "./Home.module.css";
 
 const PEELDAY_ICON = "/peelday/app-icon-128.png";
@@ -62,7 +61,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const { popallinone, peelday, converloop } = c.apps;
   const popallinoneHref = `${POPALLINONE.url}${base}`;
   const peeldayHref = `${PEELDAY.url}${base}`;
-  const converloopHref = `${CONVERLOOP.subdomainUrl}${base}`;
+  const converloopHref = `${CONVERLOOP.url}${base}`;
   const apps = [
     {
       key: "popallinone",
@@ -85,7 +84,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       copy: peelday,
       link: { label: peelday.store, href: PEELDAY.appStoreUrl },
       color: h.peach,
-      shot: <ShotSlot className={h.appShot} index="03" title={c.shots.peeldayCard} frame="phone" src={peeldayShots[locale].memoryWall} assetBase="/converloop" />,
+      shot: <PhoneShot className={h.appShot} alt={c.shots.peeldayCard} src={peeldayShots[locale].memoryWall} />,
     },
     {
       key: "converloop",
@@ -93,9 +92,9 @@ export async function HomePage({ locale }: { locale: Locale }) {
       icon: converloopIcon.src,
       href: converloopHref,
       copy: converloop,
-      link: { label: converloop.store, href: CONVERLOOP_APP.appStoreUrl },
+      link: { label: converloop.store, href: CONVERLOOP.appStoreUrl },
       color: h.lilac,
-      shot: <ShotSlot className={h.appShot} index="04" title={c.shots.converloopCard} frame="phone" src={converloopShots[locale].home} assetBase="/converloop" />,
+      shot: <PhoneShot className={h.appShot} alt={c.shots.converloopCard} src={converloopShots[locale]} />,
     },
   ] as const;
   const jsonLd = {

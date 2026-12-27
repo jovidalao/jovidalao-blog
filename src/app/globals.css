@@ -1,8 +1,7 @@
 /*
-  Semantic tokens for all three sites. The plain :root values are the
-  liquid-glass look of converloop.jovidalao.com (GlassCard from
-  liquidglass.onemorethink.dev in CSS, like converloopai.com). jovidalao.com
-  and Peelday re-point the same tokens below, through data-site on <html>.
+  Semantic tokens for both sites. The plain :root values are the
+  liquid-glass look of converloopai.com (GlassCard from
+  liquidglass.onemorethink.dev in CSS). jovidalao.com and Peelday re-point the same tokens below, through data-site on <html>.
 */
 
 :root {

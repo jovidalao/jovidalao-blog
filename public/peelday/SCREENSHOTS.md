@@ -13,6 +13,6 @@ Captured directly from the live `iPhone 17 Pro` (`iOS 26.5`) simulator framebuff
 | `{en,zh}/empty.webp` | Live v1.2.1 blank diary page with hand-drawn `EmptyCanvasScene` illustration |
 | `{en,zh}/widget.webp` | v1.2.1 Home Screen medium & small widgets with serif date header, camera button and sticker collage |
 
-All phones on `peelday.jovidalao.com` and `jovidalao.com` are framed with Apple's official iPhone 16 Pro Black Titanium bezel (`public/converloop/devices/iphone-16-pro-black-titanium.webp`) via `src/components/converloop/Shot.tsx`.
+All phones on `peelday.jovidalao.com` and `jovidalao.com` are framed with Apple's official iPhone 16 Pro Black Titanium bezel (`public/converloop/devices/iphone-16-pro-black-titanium.webp`) via `src/components/PhoneShot.tsx`.
 
 Pages import these captures through `src/lib/peelday-shots.ts`. Next.js emits content-hashed `/_next/static/media/` URLs, so replacing an image also changes its URL and avoids stale browser caches.
