@@ -94,10 +94,6 @@ After a push, confirm the Pages checks on the commit and then the live domain: E
 and Chinese pages, redirects, RSS/sitemap/robots and 404. To roll back, use "Rollback to
 this deployment" in the Pages project, then revert the commit.
 
-`jovidalao.com` was served by Nginx on OCI from 2026-11-14. That server and
-`scripts/deploy-oci.sh` are kept only as a fallback; using them again also needs the apex
-DNS record pointed back to the `oci-websites-20261114` tunnel.
-
 ## Automatic release updates
 
 `src/data/releases.json` holds the version numbers and the "Lately" list on the home page,
