@@ -1,3 +1,4 @@
+import { latestVersion } from "@/lib/releases";
 import type { Locale } from "./ui";
 
 /**
@@ -27,7 +28,7 @@ const content = {
 			heading: "My apps",
 			body: "No accounts, no ads, no tracking.",
 			popallinone: {
-				status: "v1.3.0 · macOS open source",
+				status: `v${latestVersion("popallinone")} · macOS open source`,
 				tagline: "All-in-one macOS selection utility for the AI era",
 				body: "Select text in any app or sketch with Screen Brush for offline OCR, privacy redaction, multi-engine translation, AI queries, note clipping and sandboxed plugins right at your pointer.",
 				facts: ["macOS 14+ · Native Swift", "Free · GPL-3.0", "Offline OCR · Sandboxed plugins"],
@@ -35,7 +36,7 @@ const content = {
 				source: "GitHub",
 			},
 			peelday: {
-				status: "v1.2.3 · App Store",
+				status: `v${latestVersion("peelday")} · App Store`,
 				tagline: "A sticker diary for iPhone and iPad",
 				body: "Cut out photos on device, restyle stickers or build matching sets with face-aware framing, tidy up a page in one tap, and pinch out into a Memory Wall of every decorated day.",
 				facts: ["iPhone & iPad · iOS 18+", "Free · One-time Pro unlock", "12 languages · optional iCloud sync"],
@@ -43,7 +44,7 @@ const content = {
 				store: "App Store",
 			},
 			converloop: {
-				status: "v1.2.0 · App Store",
+				status: `v${latestVersion("converloop")} · App Store`,
 				tagline: "Speak freely, then practise until it sticks.",
 				body: "Chat by text or voice with inline corrections, natural phrasing and reply ideas, then drill your own lines with Play, Dictation, Shadowing and Recall, backed by offline on-device speech.",
 				facts: ["iPhone & iPad · iOS 26+", "7-day free trial", "4 Sentence Book drills · offline speech"],
@@ -58,60 +59,10 @@ const content = {
 				"PopAllInOne brings translation, offline OCR, AI queries and sandboxed plugins to any Mac app at the pointer. Converloop grew out of how I practise English with AI, turning daily conversations into structured drills. Peelday keeps the small, meaningful moments of each day on paper without posting them to a feed.",
 			],
 		},
-		// Newest first. Dates match App Store releases and GitHub releases.
+		// The entries live in src/data/releases.json; scripts/update-releases.mjs adds new ones.
 		lately: {
 			kicker: "Release log",
 			heading: "Lately.",
-			items: [
-				{
-					date: "2026-12-25",
-					label: "Dec 25, 2026",
-					title: "PopAllInOne 1.3.0",
-					body: "Added editable AI prompt preview before sending, plugin AI routes and custom SVG icons, narrower sandbox permissions (per-port and per-folder), AI-written plugin docs, and plugin security hardening.",
-				},
-				{
-					date: "2026-12-25",
-					label: "Dec 25, 2026",
-					title: "PopAllInOne 1.2.0",
-					body: "First public open-source release (GPL-3.0) for macOS: selection Action Bar, single-stroke Screen Brush OCR and screenshots, automatic privacy redaction, multi-engine translation, sandboxed .paio plugins, and local AI agent bridge.",
-				},
-				{
-					date: "2026-12-16",
-					label: "Dec 16, 2026",
-					title: "Peelday 1.2.3",
-					body: "One-tap sticker restyling, matching multi-photo sticker sets, face-aware photo framing in frames and stamps, and Tidy Up page layout rearrangement with one-tap undo.",
-				},
-				{
-					date: "2026-12-06",
-					label: "Dec 6, 2026",
-					title: "Peelday 1.2.2",
-					body: "Added Italian, Brazilian Portuguese, Dutch and Swedish (12 languages total) including on-device photo text recognition, plus an emoji picker inside the text sticker editor.",
-				},
-				{
-					date: "2026-11-28",
-					label: "Nov 28, 2026",
-					title: "Peelday 1.2.1",
-					body: "Added Memory Wall (pinch out from any page or jump in from the calendar), swipeable months, per-page paper patterns and colors, 2 a.m. day boundary, multi-photo sticker editing with undo, illustrated empty pages, and iPad support.",
-				},
-				{
-					date: "2026-11",
-					label: "Nov 2026",
-					title: "Converloop 1.2.0",
-					body: "New single-canvas Bento Home with live scenarios, Recall (meaning-judged back-translation), Sentence Book with four practice drills, and on-device offline speech models (Qwen3-ASR, Parakeet and Kokoro).",
-				},
-				{
-					date: "2026-11",
-					label: "Nov 2026",
-					title: "Converloop 1.1.0 & 1.1.1",
-					body: "Introduced Sentence Book, Shadowing with word match, rhythm and intonation curves, Reply Ideas, and the Review Calendar.",
-				},
-				{
-					date: "2026-10",
-					label: "Oct 2026",
-					title: "Converloop 1.0.1 on the App Store",
-					body: "Initial iPhone and iPad release with inline corrections, contextual explanations, 54 built-in scenes and a 7-day free trial.",
-				},
-			],
 		},
 		principles: {
 			heading: "How I build my apps",
@@ -180,7 +131,7 @@ const content = {
 			heading: "我的应用",
 			body: "无需注册，没有广告，也没有追踪。",
 			popallinone: {
-				status: "v1.3.0 · macOS 开源",
+				status: `v${latestVersion("popallinone")} · macOS 开源`,
 				tagline: "AI 时代的 macOS 全能划词弹窗工具",
 				body: "在任意应用中划选文字或使用屏幕画笔，即可在指针旁完成离线文字提取、截图隐私脱敏、多引擎翻译、AI 提问、网页归档与沙盒插件扩展。",
 				facts: ["macOS 14+ · 原生 Swift", "免费开源 · GPL-3.0", "离线识别 · 沙盒插件"],
@@ -188,7 +139,7 @@ const content = {
 				source: "GitHub",
 			},
 			peelday: {
-				status: "v1.2.3 · App Store 已上架",
+				status: `v${latestVersion("peelday")} · App Store 已上架`,
 				tagline: "iPhone 与 iPad 上的贴纸手帐",
 				body: "设备端离线照片抠图，支持灵感换装、多图协调搭配、人脸智能取景与一键整理排版，双指捏合即可展开整月回忆墙。",
 				facts: ["iPhone 与 iPad · iOS 18+", "免费 · Pro 一次买断", "12 种语言 · iCloud 同步可选"],
@@ -196,7 +147,7 @@ const content = {
 				store: "App Store",
 			},
 			converloop: {
-				status: "v1.2.0 · App Store 已上架",
+				status: `v${latestVersion("converloop")} · App Store 已上架`,
 				tagline: "开口练习，并真正练熟。",
 				body: "支持文字与语音对话，即时提供行内批改、地道润色与回复思路；对话句子自动沉淀进句子本，配合精听、听写、跟读与回译四维训练及端侧离线语音模型。",
 				facts: ["iPhone 与 iPad · iOS 26+", "7 天免费试用", "句子本四维练习 · 离线语音"],
@@ -214,56 +165,6 @@ const content = {
 		lately: {
 			kicker: "更新日志",
 			heading: "近期发布。",
-			items: [
-				{
-					date: "2026-12-25",
-					label: "2026 年 12 月 25 日",
-					title: "PopAllInOne 1.3.0",
-					body: "新增发送前可编辑的 AI 提示词预览、插件接入本地或任意 AI、自定义 SVG 图标、按端口与单目录隔离的精细沙盒权限、官网插件开发文档及多项插件安全加固。",
-				},
-				{
-					date: "2026-12-25",
-					label: "2026 年 12 月 25 日",
-					title: "PopAllInOne 1.2.0",
-					body: "首个公开开源版本（GPL-3.0）：划词动作栏、单笔屏幕画笔离线取字与截图、自动隐私脱敏、多引擎翻译、沙盒化 .paio 插件系统与本地 AI 智能体桥接。",
-				},
-				{
-					date: "2026-12-16",
-					label: "2026 年 12 月 16 日",
-					title: "贴贴手帐 1.2.3",
-					body: "新增贴纸「灵感换装」、多张照片自动搭配风格套装、相框与邮票的人脸智能取景，以及支持一步撤销的「整理」重新排版功能。",
-				},
-				{
-					date: "2026-12-06",
-					label: "2026 年 12 月 6 日",
-					title: "贴贴手帐 1.2.2",
-					body: "新增意大利语、巴西葡萄牙语、荷兰语和瑞典语支持（共 12 种语言），同步支持照片内对应语言文字识别；文字贴纸编辑器内置 Emoji 选择器。",
-				},
-				{
-					date: "2026-11-28",
-					label: "2026 年 11 月 28 日",
-					title: "贴贴手帐 1.2.1",
-					body: "新增回忆墙（双指捏合或从日历进入）、左右滑动切月、每页独立纸张纹理与配色、凌晨 2 点日切、多图贴纸编辑与撤销、手绘空画布插画及 iPad 适配。",
-				},
-				{
-					date: "2026-11",
-					label: "2026 年 11 月",
-					title: "Converloop 1.2.0",
-					body: "全新单画布 Bento 首页与实时场景、回译练习（语义判分）、句子本四维训练，以及端侧离线语音模型（Qwen3-ASR、Parakeet 与 Kokoro）。",
-				},
-				{
-					date: "2026-11",
-					label: "2026 年 11 月",
-					title: "Converloop 1.1.0 与 1.1.1",
-					body: "上线句子本、带词匹配/节奏/语调曲线的跟读练习、回复思路面板与复习日历。",
-				},
-				{
-					date: "2026-10",
-					label: "2026 年 10 月",
-					title: "Converloop 1.0.1 上架 App Store",
-					body: "iPhone 与 iPad 版首发，带来行内批改、语境讲解、54 个内置场景与 7 天免费试用。",
-				},
-			],
 		},
 		principles: {
 			heading: "我的开发原则",

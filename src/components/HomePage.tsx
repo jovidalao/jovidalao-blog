@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BLOG_PUBLISHED, CONVERLOOP, PEELDAY, POPALLINONE, SITE_TITLE, SITE_URL } from "@/consts";
 import { getHome, getUi, localeBase, type Locale } from "@/i18n";
+import { releaseLog } from "@/lib/releases";
 import { getAllPosts } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
 import { peeldayShots } from "@/lib/peelday-shots";
@@ -217,7 +218,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <div className={`${h.shell} ${h.split}`}>
           <h2 className={h.h2}>{c.lately.kicker}</h2>
           <ol className={h.log}>
-            {c.lately.items.map(item => (
+            {releaseLog(locale).map(item => (
               <li key={item.title}>
                 <time dateTime={item.date}>{item.label}</time>
                 <div>
