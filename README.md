@@ -7,7 +7,7 @@ Personal site of jovidalao, plus the Peelday site at [peelday.jovidalao.com](htt
 - React + Next.js App Router + TypeScript
 - CSS Modules
 - Local Markdown content rendered at build time
-- Static export; the personal site runs on OCI through Cloudflare Tunnel, while Peelday remains on Cloudflare Pages
+- Static export; Cloudflare Pages builds and publishes all three sites from `main`
 
 The site intentionally has no account system, authentication, database, or runtime content API because the original product is a public, read-only personal site.
 
@@ -74,44 +74,54 @@ converloop.jovidalao.com (`SITE=converloop`):
 
 ## Deployment
 
-The personal site `jovidalao.com` is served by Nginx on OCI through the
-`oci-websites-20261114` Cloudflare Tunnel. Nginx listens only on
-`127.0.0.1:8080`; Cloudflare supplies the public HTTPS endpoint and the tunnel encrypts
-origin traffic. This migration does not move `peelday.jovidalao.com`.
+GitHub is the source of truth. A push to `main` publishes all three sites; nothing is
+deployed from a local machine. Three Cloudflare Pages projects build this repository
+with `pnpm build`, output `out`, Node `22.22.2` and `PNPM_VERSION=10.11.1`:
 
-With Node **22.22.2** and pnpm **10.11.1** active, deploy the personal site using:
+| Pages project | `SITE` | Domain |
+| --- | --- | --- |
+| `jovidalao-blog` | not set | `jovidalao.com` |
+| `peelday` | `peelday` | `peelday.jovidalao.com` |
+| `converloop` | `converloop` | `converloop.jovidalao.com` |
 
-```sh
-bash scripts/deploy-oci.sh
-```
+Every other branch gets a preview URL from each project, linked in the pull request's
+checks. The `Check` workflow builds and verifies all three sites on pull requests and on
+`main`. Redirects come from `public/_redirects`.
 
-The script builds the working tree, runs typecheck/static verification, uploads `out`
-using `~/.ssh/oci_rsa`, retains old immutable bundles for cached clients, and atomically
-switches `/var/www/jovidalao-blog/current`. It keeps the previous release and restores
-it if the origin health check fails. Review uncommitted changes first. `SITE=peelday`
-and `SITE=converloop` are rejected to prevent publishing the wrong site. Changes to `public/_redirects` also
-require updating `/etc/nginx/sites-available/jovidalao-blog.nginx` on the server.
+After a push, confirm the Pages checks on the commit and then the live domain: English
+and Chinese pages, redirects, RSS/sitemap/robots and 404. To roll back, use "Rollback to
+this deployment" in the Pages project, then revert the commit.
 
-A Git push alone does not publish the OCI site. After deployment, verify production
-English/Chinese pages, the Converloop showcase, redirects, RSS/sitemap/robots, assets,
-HTTPS and 404 behavior. The `X-Origin: oci-joviwdev-arm` header identifies OCI. Blog
-article routes remain unpublished while `BLOG_PUBLISHED` is false.
+`jovidalao.com` was served by Nginx on OCI from 2026-11-14. That server and
+`scripts/deploy-oci.sh` are kept only as a fallback; using them again also needs the apex
+DNS record pointed back to the `oci-websites-20261114` tunnel.
 
-The `jovidalao-blog` Cloudflare Pages project and its production deployment remain at
-`https://jovidalao-blog.pages.dev` for rollback. Its Git integration can still build
-Pages, but DNS now controls which host serves the production domain. To roll back
-hosting, restore the proxied apex CNAME target to `jovidalao-blog.pages.dev`. Original
-zone records are backed up under `/var/backups/website-migration-20261114/` on OCI.
-Do not change Peelday, other subdomains or mail records. For an OCI content rollback,
-atomically restore `current` to the previous release and restore matching Nginx config
-if it changed. Services `nginx` and `cloudflared-websites` start automatically.
+## Automatic release updates
 
-Peelday remains a separate Cloudflare Pages build from `main` with command
-`pnpm build`, output `out`, `SITE=peelday`, `PNPM_VERSION=10.11.1`, Node `22.22.2`,
-and custom domain `peelday.jovidalao.com`. Branch previews remain available. Confirm
-the Pages deployment and live domain after publishing Peelday.
+`src/data/releases.json` holds the version numbers and the "Lately" list on the home page,
+newest first. Every hour the `Update releases` workflow runs `pnpm update:releases`, which
+reads PopAllInOne's latest GitHub release with its English and Chinese changelogs, and the
+App Store versions and release notes of Peelday and Converloop. A new version is added,
+all three sites are built and checked, and the result is pushed to `main`, which
+publishes it. No AI is involved, so write the release notes in both languages before
+releasing. To publish without waiting, run the workflow from the Actions tab. Entries can
+be edited by hand afterwards; existing ones are never overwritten.
 
-`converloop.jovidalao.com` is the `converloop` Cloudflare Pages project, built the same way from `main` with `SITE=converloop` and `PNPM_VERSION=10.11.1`; its custom domain is a proxied CNAME to `converloop.pages.dev`. Confirm the Pages deployment and live domain after publishing it.
+Screenshots, feature copy and Converloop's own changelog are not updated this way. GitHub
+disables scheduled workflows in a public repository after 60 days without activity;
+re-enable it in the Actions tab.
+
+## Editing in the cloud
+
+Claude Code and Codex can work from the GitHub repository alone: `pnpm install
+--frozen-lockfile`, then `bash scripts/check-sites.sh` for all three sites or with `home`,
+`peelday` or `converloop` for one. No secrets are needed. Work on a
+branch, open a pull request, review its Pages previews and merge to publish. To publish a
+post, add `content/blog/en/<slug>.md` and `content/blog/zh/<slug>.md`; the first one also
+needs `BLOG_PUBLISHED` set to true in `src/consts.ts`.
+
+Refreshing the Converloop showcase needs the private `converloopai` repository as well.
+Add it to the session and pass its path to `pnpm sync:converloop`.
 
 `next.config.ts` keeps `output: "export"` and `images.unoptimized`. Both sites render
 at build time and serve images directly; there is no Next.js runtime server. Do not
@@ -143,8 +153,7 @@ their styles. Product captures on home are static imports with content-hashed UR
 The home page's Converloop App Store button also uses the synced product
 configuration, keeping its country-neutral download URL identical to the showcase
 and official site. Update the home page's English and Chinese availability labels
-in `src/i18n/home.ts` when the product's release status changes, and add the
-release to the home page's dated "Lately" list in the same file.
+in `src/i18n/home.ts` when the product's release status changes.
 
 ## Documentation
 

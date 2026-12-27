@@ -1,0 +1,44 @@
+# Adds new app versions to the site. Pushing to main makes Cloudflare Pages publish them.
+name: Update releases
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-releases
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - run: node scripts/update-releases.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # Still runs when one app could not be read, so the others are published.
+      - id: changed
+        if: ${{ !cancelled() }}
+        run: git diff --quiet -- src/data/releases.json || echo "yes=1" >> "$GITHUB_OUTPUT"
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: ${{ !cancelled() && steps.changed.outputs.yes }}
+      - name: Check all sites, then publish
+        if: ${{ !cancelled() && steps.changed.outputs.yes }}
+        run: |
+          pnpm install --frozen-lockfile
+          bash scripts/check-sites.sh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/releases.json
+          git commit -m "Add new app releases"
+          git pull --rebase origin main
+          git push origin HEAD:main

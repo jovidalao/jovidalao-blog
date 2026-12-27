@@ -1,3 +1,4 @@
+import { latestVersion } from "@/lib/releases";
 import type { Locale } from "./ui";
 
 /**
@@ -13,7 +14,7 @@ const content = {
 			description:
 				"Peelday turns photos, notes and emoji into stickers on your iPhone and iPad, with customizable per-page paper and a pinch-to-zoom Memory Wall. Cutouts run on device, there is no account, and iCloud sync is optional.",
 		},
-		status: "v1.2.3 · On the App Store",
+		status: `v${latestVersion("peelday")} · On the App Store`,
 		appStore: "Download on the App Store",
 		howItWorks: "See how a page happens",
 		requirement: "iPhone & iPad · iOS 18 or later · Free to start",
@@ -188,7 +189,7 @@ const content = {
 			description:
 				"贴贴手帐（Peelday）在你的 iPhone 与 iPad 上把照片、文字和 Emoji 做成贴纸，支持每页独立纸张底纹与双指捏合回忆墙。抠图全在设备端完成，无需账号，iCloud 同步可选。",
 		},
-		status: "v1.2.3 · App Store 已上架",
+		status: `v${latestVersion("peelday")} · App Store 已上架`,
 		appStore: "在 App Store 下载",
 		howItWorks: "看看一页怎么贴",
 		requirement: "iPhone 与 iPad · iOS 18 及以上 · 免费开始",

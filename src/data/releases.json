@@ -1,0 +1,106 @@
+[
+  {
+    "app": "popallinone",
+    "version": "1.3.0",
+    "date": "2026-12-25",
+    "en": {
+      "title": "PopAllInOne 1.3.0",
+      "body": "Added editable AI prompt preview before sending, plugin AI routes and custom SVG icons, narrower sandbox permissions (per-port and per-folder), AI-written plugin docs, and plugin security hardening."
+    },
+    "zh": {
+      "title": "PopAllInOne 1.3.0",
+      "body": "新增发送前可编辑的 AI 提示词预览、插件接入本地或任意 AI、自定义 SVG 图标、按端口与单目录隔离的精细沙盒权限、官网插件开发文档及多项插件安全加固。"
+    }
+  },
+  {
+    "app": "popallinone",
+    "version": "1.2.0",
+    "date": "2026-12-25",
+    "en": {
+      "title": "PopAllInOne 1.2.0",
+      "body": "First public open-source release (GPL-3.0) for macOS: selection Action Bar, single-stroke Screen Brush OCR and screenshots, automatic privacy redaction, multi-engine translation, sandboxed .paio plugins, and local AI agent bridge."
+    },
+    "zh": {
+      "title": "PopAllInOne 1.2.0",
+      "body": "首个公开开源版本（GPL-3.0）：划词动作栏、单笔屏幕画笔离线取字与截图、自动隐私脱敏、多引擎翻译、沙盒化 .paio 插件系统与本地 AI 智能体桥接。"
+    }
+  },
+  {
+    "app": "peelday",
+    "version": "1.2.3",
+    "date": "2026-12-16",
+    "en": {
+      "title": "Peelday 1.2.3",
+      "body": "One-tap sticker restyling, matching multi-photo sticker sets, face-aware photo framing in frames and stamps, and Tidy Up page layout rearrangement with one-tap undo."
+    },
+    "zh": {
+      "title": "贴贴手帐 1.2.3",
+      "body": "新增贴纸「灵感换装」、多张照片自动搭配风格套装、相框与邮票的人脸智能取景，以及支持一步撤销的「整理」重新排版功能。"
+    }
+  },
+  {
+    "app": "peelday",
+    "version": "1.2.2",
+    "date": "2026-12-06",
+    "en": {
+      "title": "Peelday 1.2.2",
+      "body": "Added Italian, Brazilian Portuguese, Dutch and Swedish (12 languages total) including on-device photo text recognition, plus an emoji picker inside the text sticker editor."
+    },
+    "zh": {
+      "title": "贴贴手帐 1.2.2",
+      "body": "新增意大利语、巴西葡萄牙语、荷兰语和瑞典语支持（共 12 种语言），同步支持照片内对应语言文字识别；文字贴纸编辑器内置 Emoji 选择器。"
+    }
+  },
+  {
+    "app": "peelday",
+    "version": "1.2.1",
+    "date": "2026-11-28",
+    "en": {
+      "title": "Peelday 1.2.1",
+      "body": "Added Memory Wall (pinch out from any page or jump in from the calendar), swipeable months, per-page paper patterns and colors, 2 a.m. day boundary, multi-photo sticker editing with undo, illustrated empty pages, and iPad support."
+    },
+    "zh": {
+      "title": "贴贴手帐 1.2.1",
+      "body": "新增回忆墙（双指捏合或从日历进入）、左右滑动切月、每页独立纸张纹理与配色、凌晨 2 点日切、多图贴纸编辑与撤销、手绘空画布插画及 iPad 适配。"
+    }
+  },
+  {
+    "app": "converloop",
+    "version": "1.2.0",
+    "date": "2026-11",
+    "en": {
+      "title": "Converloop 1.2.0",
+      "body": "New single-canvas Bento Home with live scenarios, Recall (meaning-judged back-translation), Sentence Book with four practice drills, and on-device offline speech models (Qwen3-ASR, Parakeet and Kokoro)."
+    },
+    "zh": {
+      "title": "Converloop 1.2.0",
+      "body": "全新单画布 Bento 首页与实时场景、回译练习（语义判分）、句子本四维训练，以及端侧离线语音模型（Qwen3-ASR、Parakeet 与 Kokoro）。"
+    }
+  },
+  {
+    "app": "converloop",
+    "version": "1.1.1",
+    "date": "2026-11",
+    "en": {
+      "title": "Converloop 1.1.0 & 1.1.1",
+      "body": "Introduced Sentence Book, Shadowing with word match, rhythm and intonation curves, Reply Ideas, and the Review Calendar."
+    },
+    "zh": {
+      "title": "Converloop 1.1.0 与 1.1.1",
+      "body": "上线句子本、带词匹配/节奏/语调曲线的跟读练习、回复思路面板与复习日历。"
+    }
+  },
+  {
+    "app": "converloop",
+    "version": "1.0.1",
+    "date": "2026-10",
+    "en": {
+      "title": "Converloop 1.0.1 on the App Store",
+      "body": "Initial iPhone and iPad release with inline corrections, contextual explanations, 54 built-in scenes and a 7-day free trial."
+    },
+    "zh": {
+      "title": "Converloop 1.0.1 上架 App Store",
+      "body": "iPhone 与 iPad 版首发，带来行内批改、语境讲解、54 个内置场景与 7 天免费试用。"
+    }
+  }
+]
