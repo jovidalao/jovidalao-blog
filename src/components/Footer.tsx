@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BLOG_PUBLISHED, CONVERLOOP, PEELDAY, POPALLINONE, SITE_TITLE, SITE_URL, type Site } from "@/consts";
 import { getUi, localeBase, type Locale } from "@/i18n";
-import styles from "./converloop/Footer.module.css";
+import styles from "./Footer.module.css";
 
 export function Footer({ locale, site }: { locale: Locale; site: Site }) {
   const t = getUi(locale);
@@ -10,9 +10,8 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
   const home = site === "home" ? base : `${SITE_URL}${base}`;
   const popallinone = `${POPALLINONE.url}${base}`;
   const peelday = site === "peelday" ? base : `${PEELDAY.url}${base}`;
-  const converloopOfficial = `${CONVERLOOP.url}${base}`;
-  const converloopSubdomain = site === "converloop" ? base : `${CONVERLOOP.subdomainUrl}${base}`;
-  const wordmark = site === "converloop" ? CONVERLOOP.name : site === "peelday" ? t.peelday.name : SITE_TITLE;
+  const converloop = `${CONVERLOOP.url}${base}`;
+  const wordmark = t.peelday.name;
 
   return (
     <footer className={styles.footer}>
@@ -39,7 +38,7 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
           <ul>
             <li><a href={popallinone}>{f.popallinoneWebsite}</a></li>
             <li><Link href={peelday || "/"}>{t.peelday.name}</Link></li>
-            <li><Link href={converloopSubdomain || "/"}>Converloop</Link></li>
+            <li><a href={converloop}>Converloop</a></li>
             {BLOG_PUBLISHED ? <li><Link href={`${home}/blog`}>{f.writing}</Link></li> : null}
           </ul>
         </div>
@@ -51,8 +50,8 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
             <li><a href={`${popallinone}/privacy`}>{f.popallinonePrivacy}</a></li>
             <li><a href={`${peelday}/privacy`}>{f.peeldayPrivacy}</a></li>
             <li><a href={`${peelday}/terms`}>{f.peeldayTerms}</a></li>
-            <li><a href={`${converloopOfficial}/privacy`}>{f.converloopPrivacy}</a></li>
-            <li><a href={`${converloopOfficial}/terms`}>{f.converloopTerms}</a></li>
+            <li><a href={`${converloop}/privacy`}>{f.converloopPrivacy}</a></li>
+            <li><a href={`${converloop}/terms`}>{f.converloopTerms}</a></li>
           </ul>
         </div>
       </div>
@@ -69,7 +68,7 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
           ? "Apple、Apple 标志、App Store、iPhone、iPad 和 Mac 是 Apple Inc. 在美国及其他国家和地区注册的商标。"
           : "Apple, the Apple logo, App Store, iPhone, iPad, and Mac are trademarks of Apple Inc., registered in the U.S. and other countries."}
       </p>
-      {/* The personal site stays quiet; the product sites keep their signature. */}
+      {/* The personal site stays quiet; the product site keeps its signature. */}
       {site === "home" ? null : <p className={styles.wordmark} aria-hidden="true">{wordmark}</p>}
     </footer>
   );

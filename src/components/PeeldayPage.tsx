@@ -9,7 +9,7 @@ import p from "./PeeldayPage.module.css";
 import { Art, Cutout, Instax, Stamp, Tape, Taped, vars as cssVars } from "./PeeldayStickerArt";
 import { PeeldayStory, type Chapter } from "./PeeldayStory";
 import st from "./PeeldayStory.module.css";
-import site from "./converloop/site.module.css";
+import site from "./PeeldayUi.module.css";
 
 /* The library as stickers, not names: photo styles, then built-in art. Width in px, turn in degrees. */
 type FeedItem = [width: number, turn: number, node: ReactNode];

@@ -13,7 +13,6 @@
     "start": "pnpm preview",
     "typecheck": "tsc --noEmit",
     "check:static": "node scripts/verify-static.mjs",
-    "sync:converloop": "node scripts/sync-converloop.mjs",
     "update:releases": "node scripts/update-releases.mjs",
     "test": "node --test scripts/*.test.mjs"
   },

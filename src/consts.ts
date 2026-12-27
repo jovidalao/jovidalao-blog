@@ -11,13 +11,12 @@ export const SITE_DESCRIPTION =
 export const SITE_URL = "https://jovidalao.com";
 
 /**
- * This repo builds three static sites:
+ * This repo builds two static sites:
  * - jovidalao.com (default)
  * - peelday.jovidalao.com (SITE=peelday)
- * - converloop.jovidalao.com (SITE=converloop)
  * Links between sites are absolute; links within one stay relative.
  */
-export type Site = "home" | "peelday" | "converloop";
+export type Site = "home" | "peelday";
 
 export const POPALLINONE = {
 	name: "PopAllInOne",
@@ -38,6 +37,7 @@ export const PEELDAY = {
 
 export const CONVERLOOP = {
 	name: "Converloop",
-	subdomainUrl: "https://converloop.jovidalao.com",
 	url: "https://converloopai.com",
+	// Let the App Store select the visitor's country or region.
+	appStoreUrl: "https://apps.apple.com/app/converloop/id6788364286",
 } as const;

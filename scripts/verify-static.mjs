@@ -4,23 +4,10 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.join(root, "out");
-// SITE=peelday checks peelday.jovidalao.com; SITE=converloop checks converloop.jovidalao.com.
-const site = process.env.SITE === "peelday"
-  ? "peelday"
-  : process.env.SITE === "converloop"
-    ? "converloop"
-    : "home";
-const isSubdomain = site !== "home";
-const origin = site === "peelday"
-  ? "https://peelday.jovidalao.com"
-  : site === "converloop"
-    ? "https://converloop.jovidalao.com"
-    : "https://jovidalao.com";
-const pageFile = site === "peelday"
-  ? "page.peelday.tsx"
-  : site === "converloop"
-    ? "page.converloop.tsx"
-    : "page.tsx";
+// SITE=peelday checks peelday.jovidalao.com.
+const isSubdomain = process.env.SITE === "peelday";
+const origin = isSubdomain ? "https://peelday.jovidalao.com" : "https://jovidalao.com";
+const pageFile = isSubdomain ? "page.peelday.tsx" : "page.tsx";
 
 async function verify() {
   try {

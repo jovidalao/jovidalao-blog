@@ -26,7 +26,7 @@ function ThemeIcon({ theme }: { theme: Theme }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" /></svg>;
 }
 
-/** The top of all three sites: the way home, the theme and the language. It scrolls away with the page. */
+/** The top of both sites: the way home, the theme and the language. It scrolls away with the page. */
 export function TopBar({ locale, site }: { locale: Locale; site: Site }) {
   const pathname = usePathname() ?? "/";
   const [theme, setTheme] = useState<Theme>("system");
