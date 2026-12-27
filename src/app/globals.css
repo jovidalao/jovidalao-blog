@@ -130,32 +130,25 @@
 		radial-gradient(34% 30% at 50% 50%, rgb(80 70 170 / 0.16), transparent 72%);
 }
 
-/*
-  jovidalao.com: warm paper and ink, taken from the brand mark (ivory, navy ink,
-  one persimmon dot). --blue is the shared accent token, so here it holds the
-  persimmon, darkened until it passes as text. The "glass" tokens are plain paper.
-  The dark block repeats every colour the light one sets.
-*/
+/* jovidalao.com: white paper, coastal blues and the brand mark's coral dot. */
 :root[data-site="home"] {
-	--wrap: 920px;
-	--font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
-
-	--bg: #f4f2ed;
-	--card: #fffdf9;
-	--card-soft: #faf8f3;
-	--paper: #ebe8e0;
-	--ink: #1a1c25;
-	--ink-2: #5a564f;
-	--ink-3: #716c63;
-	--ink-surface: #1a1c25;
-	--on-ink: #f6f2ea;
-	--line: rgb(26 28 37 / 0.09);
-	--line-strong: rgb(26 28 37 / 0.16);
-	--ring-soft: 0 0 0 0.5px rgb(26 28 37 / 0.13), 0 1px 2px rgb(26 28 37 / 0.04), 0 14px 32px -20px rgb(26 28 37 / 0.2);
-	--dots: rgb(26 28 37 / 0.14);
-	--blue: #b4422c;
-	--blue-deep: #93321f;
-	--blue-tint: #f5e3dd;
+	--wrap: 1120px;
+	--home-bar-height: 80px;
+	--gap-section: 96px;
+	--bg: #fff;
+	--card: #fff;
+	--card-soft: #f8fbff;
+	--paper: #f1f7fc;
+	--ink: #152942;
+	--ink-2: #42566b;
+	--ink-3: #566b80;
+	--line: rgb(33 68 110 / 0.1);
+	--line-strong: rgb(33 68 110 / 0.18);
+	--ring-soft: 0 0 0 1px var(--line), 0 4px 8px -4px rgb(33 68 110 / 0.05), 0 16px 40px -20px rgb(33 68 110 / 0.15);
+	--dots: rgb(63 101 149 / 0.18);
+	--blue: #195cbd;
+	--blue-deep: #12499c;
+	--blue-tint: #e7f2ff;
 	--dot: #e8634e;
 
 	--glass: var(--card);
@@ -164,8 +157,7 @@
 	--glass-flat: 0 0 0 0.5px var(--line-strong);
 	--glass-lift: var(--ring-soft);
 
-	/* Paper grain in place of the colour aura. */
-	--aura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.16'/%3E%3C/svg%3E");
+	--aura: none;
 }
 
 :root[data-site="home"][data-theme="dark"] {
@@ -176,7 +168,6 @@
 	--ink: #ede9e0;
 	--ink-2: #b1ab9f;
 	--ink-3: #8d877c;
-	--ink-surface: #25211b;
 	--line: rgb(237 233 224 / 0.09);
 	--line-strong: rgb(237 233 224 / 0.16);
 	--ring-soft: 0 0 0 0.5px rgb(237 233 224 / 0.12), 0 14px 32px -20px rgb(0 0 0 / 0.8);
@@ -404,6 +395,10 @@ pre {
 @media (max-width: 720px) {
 	:root {
 		--gap-section: 76px;
+	}
+	:root[data-site="home"] {
+		--home-bar-height: 64px;
+		--gap-section: 64px;
 	}
 }
 

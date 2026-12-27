@@ -67,14 +67,23 @@ export function TopBar({ locale, site }: { locale: Locale; site: Site }) {
   }
 
   const home = site === "home" ? base || "/" : `${SITE_URL}${base}`;
+  const isHome = site === "home" && pathname === home;
 
   return (
-    <header className={styles.bar}>
-      <Link className={styles.brand} href={home} aria-current={site === "home" && pathname === home ? "page" : undefined}>
+    <header className={styles.bar} data-home={isHome || undefined}>
+      <Link className={styles.brand} href={home} aria-current={isHome ? "page" : undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand-mark.svg" alt="" width={24} height={24} />
         {SITE_TITLE}
       </Link>
+      {isHome ? (
+        <nav className={styles.sections} aria-label={locale === "zh" ? "页面导航" : "On this page"}>
+          <a href="#apps">{t.footer.appsTitle}</a>
+          <a href="#about">{locale === "zh" ? "关于我" : "About"}</a>
+          <a href="#updates">{locale === "zh" ? "更新" : "Updates"}</a>
+          <a href="#contact">{locale === "zh" ? "联系" : "Contact"}</a>
+        </nav>
+      ) : null}
       <button type="button" className={styles.tool} onClick={cycleTheme} aria-label={`${t.theme.label}: ${t.theme[theme]}`} title={t.theme[theme]}>
         <ThemeIcon theme={theme} />
       </button>

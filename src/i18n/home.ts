@@ -7,14 +7,15 @@ import type { Locale } from "./ui";
 const content = {
 	en: {
 		pill: "Hobart, Tasmania",
-		bodyBefore: "I'm jovidalao, an indie developer. I build ",
+		iAm: "I’m",
+		bodyBefore: "I design and build ",
 		bodyMark0: "PopAllInOne",
-		bodyMiddle0: ", an all-in-one macOS selection utility, ",
+		bodyMiddle0: ", ",
 		bodyMark: "Peelday",
-		bodyMiddle: ", a sticker diary for iPhone and iPad, and ",
+		bodyMiddle: " and ",
 		bodyMark2: "Converloop",
-		bodyAfter: ", an AI partner for practising a language. None ask for an account, and your data stays on your own devices.",
-		seeApps: "See the apps",
+		bodyAfter: " for Mac, iPhone and iPad.",
+		seeApps: "View apps",
 		sayHello: "Say hello",
 		writing: "Read the blog",
 		shots: {
@@ -23,9 +24,8 @@ const content = {
 			converloopCard: "Converloop v1.2.0 Bento Home showing Scene Library, Learning Activity, Sentence Book, Learning Items and live scenarios",
 		},
 		apps: {
-			kicker: "Shipped software",
-			heading: "Focused apps, built local-first.",
-			body: "Tools for macOS, iPhone and iPad without account walls, feeds, or tracking.",
+			heading: "My apps",
+			body: "No accounts, no ads, no tracking.",
 			popallinone: {
 				status: "v1.3.0 · macOS open source",
 				tagline: "All-in-one macOS selection utility for the AI era",
@@ -52,8 +52,7 @@ const content = {
 			},
 		},
 		about: {
-			kicker: "About",
-			heading: "Made by one person in Hobart.",
+			heading: "About me",
 			body: [
 				"I live in Hobart, Tasmania, and design and build these tools on my own. Every app starts with a workflow I wanted in my own daily routine.",
 				"PopAllInOne brings translation, offline OCR, AI queries and sandboxed plugins to any Mac app at the pointer. Converloop grew out of how I practise English with AI, turning daily conversations into structured drills. Peelday keeps the small, meaningful moments of each day on paper without posting them to a feed.",
@@ -115,8 +114,7 @@ const content = {
 			],
 		},
 		principles: {
-			kicker: "How I build",
-			heading: "Four rules every app keeps.",
+			heading: "How I build my apps",
 			body: "No dark patterns, no account walls, and clear boundaries on what stays on your device.",
 			items: [
 				{
@@ -155,20 +153,21 @@ const content = {
 			all: "All posts",
 		},
 		hello: {
-			heading: "Say hello.",
+			heading: "Say hello",
 			body: "I read every email. Source code, release notes and works in progress live on GitHub.",
 			email: "Email me",
 		},
 	},
 	zh: {
 		pill: "塔斯马尼亚 · 霍巴特",
-		bodyBefore: "我是 jovidalao，一名独立开发者。我开发了 ",
+		iAm: "我是",
+		bodyBefore: "我独立设计和开发了 ",
 		bodyMark0: "PopAllInOne",
-		bodyMiddle0: "（AI 时代的 macOS 全能划词弹窗工具）、",
+		bodyMiddle0: "、",
 		bodyMark: "贴贴手帐",
-		bodyMiddle: "（iPhone 与 iPad 贴纸手帐），以及 ",
+		bodyMiddle: " 和 ",
 		bodyMark2: "Converloop",
-		bodyAfter: "（AI 外语陪练应用）。所有应用均无需注册账号，个人数据保存在本地设备。",
+		bodyAfter: "。",
 		seeApps: "查看应用",
 		sayHello: "联系我",
 		writing: "阅读博客",
@@ -178,10 +177,8 @@ const content = {
 			converloopCard: "Converloop 1.2.0 首页：场景库、学习活跃度、句子本、错题与知识点及进行中场景",
 		},
 		apps: {
-			kicker: "已发布应用",
-			// \u200b: zh headings break only at punctuation, so this is where a phone may wrap.
-			heading: "专注、本地优先的\u200b独立软件。",
-			body: "面向 macOS、iPhone 与 iPad，无账号门槛、无信息流、无追踪。",
+			heading: "我的应用",
+			body: "无需注册，没有广告，也没有追踪。",
 			popallinone: {
 				status: "v1.3.0 · macOS 开源",
 				tagline: "AI 时代的 macOS 全能划词弹窗工具",
@@ -208,8 +205,7 @@ const content = {
 			},
 		},
 		about: {
-			kicker: "关于我",
-			heading: "独立设计与开发，常驻霍巴特。",
+			heading: "关于我",
 			body: [
 				"我住在塔斯马尼亚的霍巴特，独立设计和开发这些工具。每款产品都源自日常工作与学习中的真实需求。",
 				"PopAllInOne 把翻译、离线 OCR、AI 提问和沙盒插件整合进 macOS 划词动作栏；Converloop 脱胎于我用 AI 练英语的流程，把听说读写串成完整闭环；贴贴手帐则用于把日常片段安静留在本地纸页上，不发往任何社交动态。",
@@ -270,8 +266,7 @@ const content = {
 			],
 		},
 		principles: {
-			kicker: "开发原则",
-			heading: "每款应用遵循的\u200b四项约定。",
+			heading: "我的开发原则",
 			body: "不设账号门槛、不接入追踪分析，明确本地与外部服务的边界。",
 			items: [
 				{
@@ -310,7 +305,7 @@ const content = {
 			all: "全部文章",
 		},
 		hello: {
-			heading: "联系我。",
+			heading: "联系我",
 			body: "每封邮件我都会认真阅读。开源代码、发布记录与进行中的项目均托管在 GitHub。",
 			email: "发送邮件",
 		},
