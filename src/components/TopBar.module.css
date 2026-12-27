@@ -31,6 +31,72 @@
 	border-radius: 23%;
 }
 
+/* The personal homepage extends its sky behind this row. */
+.bar[data-home] {
+	position: relative;
+	z-index: 1;
+	height: var(--home-bar-height);
+	padding-right: 12px;
+}
+
+.bar[data-home] .brand {
+	gap: 12px;
+	font-size: 20px;
+	letter-spacing: -0.035em;
+	font-weight: 700;
+}
+
+.bar[data-home] .brand img {
+	width: 32px;
+	height: 32px;
+}
+
+.bar[data-home] .tool {
+	width: 44px;
+	min-height: 44px;
+	border-radius: 6px;
+	font-size: 14px;
+	color: var(--ink);
+}
+
+.bar[data-home] .tool svg {
+	width: 20px;
+	height: 20px;
+}
+
+.bar[data-home] :focus-visible {
+	outline-color: var(--ink);
+}
+
+.sections {
+	display: flex;
+	gap: 32px;
+	align-items: center;
+	margin-right: 8px;
+	font-size: 16px;
+	font-weight: var(--wt-medium);
+}
+
+.sections::after {
+	content: "";
+	height: 18px;
+	width: 1px;
+	background: currentColor;
+	opacity: 0.35;
+}
+
+.sections a {
+	padding-block: 8px;
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-underline-offset: 6px;
+	transition: text-decoration-color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.sections a:active {
+	transform: translateY(1px);
+}
+
 .tool {
 	justify-content: center;
 	width: 40px;
@@ -55,7 +121,13 @@
 }
 
 @media (hover: hover) {
-	.tool:hover {
+	.sections a:hover {
+		text-decoration-color: currentColor;
+	}
+	.bar[data-home] .tool:hover {
+		background: var(--card);
+	}
+	.bar:not([data-home]) .tool:hover {
 		color: var(--ink);
 		background: color-mix(in srgb, var(--ink) 6%, transparent);
 	}
@@ -64,5 +136,15 @@
 @media (max-width: 760px) {
 	.bar {
 		padding-inline: 20px 12px;
+	}
+	.bar[data-home] {
+		padding-right: 8px;
+	}
+	.bar[data-home] .brand {
+		font-size: 18px;
+		gap: 8px;
+	}
+	.sections {
+		display: none;
 	}
 }

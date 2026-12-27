@@ -49,23 +49,55 @@ export async function HomePage({ locale }: { locale: Locale }) {
   const base = localeBase(locale);
   const zh = locale === "zh";
   const greetings = [
-    { lang: locale, text: zh ? "你好" : "Hello" },
-    { lang: zh ? "en" : "zh", text: zh ? "Hello" : "你好" },
-    { lang: "ja", text: "こんにちは" },
-    { lang: "ko", text: "안녕하세요" },
-    { lang: "fr", text: "Bonjour" },
-    { lang: "es", text: "Hola" },
-    { lang: "it", text: "Ciao" },
-    { lang: "ar", text: "مرحبًا" },
+    { lang: locale, text: zh ? "你好，" : "Hello," },
+    { lang: zh ? "en" : "zh", text: zh ? "Hello," : "你好，" },
+    { lang: "ja", text: "こんにちは、" },
+    { lang: "ko", text: "안녕하세요," },
+    { lang: "fr", text: "Bonjour," },
+    { lang: "es", text: "Hola," },
+    { lang: "it", text: "Ciao," },
+    { lang: "ar", text: "مرحبًا،" },
   ];
   const posts = BLOG_PUBLISHED ? (await getAllPosts(locale)).slice(0, 3) : [];
   const { popallinone, peelday, converloop } = c.apps;
   const popallinoneHref = `${POPALLINONE.url}${base}`;
   const peeldayHref = `${PEELDAY.url}${base}`;
   const converloopHref = `${CONVERLOOP.subdomainUrl}${base}`;
-  const facts = (items: readonly string[]) => (
-    <ul className={h.facts}>{items.map(fact => <li key={fact}>{fact}</li>)}</ul>
-  );
+  const apps = [
+    {
+      key: "popallinone",
+      name: POPALLINONE.name,
+      icon: "/popallinone/app-icon.png",
+      href: popallinoneHref,
+      copy: popallinone,
+      link: { label: popallinone.source, href: POPALLINONE.repoUrl },
+      color: h.sky,
+      shot: (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={h.macShot} src={`/popallinone/settings-${locale}.webp`} alt={c.shots.popallinoneCard} width={2032} height={1512} loading="lazy" />
+      ),
+    },
+    {
+      key: "peelday",
+      name: ui.peelday.name,
+      icon: PEELDAY_ICON,
+      href: peeldayHref,
+      copy: peelday,
+      link: { label: peelday.store, href: PEELDAY.appStoreUrl },
+      color: h.peach,
+      shot: <ShotSlot className={h.appShot} index="03" title={c.shots.peeldayCard} frame="phone" src={peeldayShots[locale].memoryWall} assetBase="/converloop" />,
+    },
+    {
+      key: "converloop",
+      name: CONVERLOOP.name,
+      icon: converloopIcon.src,
+      href: converloopHref,
+      copy: converloop,
+      link: { label: converloop.store, href: CONVERLOOP_APP.appStoreUrl },
+      color: h.lilac,
+      shot: <ShotSlot className={h.appShot} index="04" title={c.shots.converloopCard} frame="phone" src={converloopShots[locale].home} assetBase="/converloop" />,
+    },
+  ] as const;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -86,9 +118,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       {/* ---------- hello ---------- */}
-      <section className={`${h.shell} ${h.hero}`}>
-        <div>
-          <p className={h.location}>{c.pill}</p>
+      <section className={h.hero}>
+        <div className={h.shell}>
+          <p className={h.location}>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.6" />
+            </svg>
+            {c.pill}
+          </p>
           <h1 className={h.title}>
             <span className="sr-only">{greetings[0].text}</span>
             <span className={h.greetings} aria-hidden="true">
@@ -97,6 +135,14 @@ export async function HomePage({ locale }: { locale: Locale }) {
                   {greeting.text}
                 </span>
               ))}
+            </span>
+            <span className={h.identity}>
+              {c.iAm} <span className={h.name}>
+                {SITE_TITLE}
+                <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path fill="currentColor" d="M5 14Q118-8 289 8q14 2 7 6Q151 3 7 20q-11 1-2-6Z" />
+                </svg>
+              </span><span className={h.dot} aria-hidden="true" />
             </span>
           </h1>
           <p className={h.intro}>
@@ -109,122 +155,68 @@ export async function HomePage({ locale }: { locale: Locale }) {
             {c.bodyAfter}
           </p>
           <div className={h.actions}>
-            <a className={`${h.btn} ${h.primary}`} href="#apps">{c.seeApps}<Arrow down /></a>
-            <a className={h.textLink} href={`mailto:${PEELDAY.contactEmail}`}>{c.sayHello}</a>
+            <a className={h.btn} href="#apps">{c.seeApps}<Arrow down /></a>
+            <a className={h.textLink} href={`mailto:${PEELDAY.contactEmail}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
+                <path d="m3.5 6 8.5 6.5L20.5 6" />
+              </svg>
+              {c.sayHello}
+            </a>
             {BLOG_PUBLISHED ? <Link className={h.textLink} href={`${base}/blog`}>{c.writing}</Link> : null}
           </div>
         </div>
-
-        <StickerBoard className={h.desk} spots={desk} filters />
       </section>
 
       {/* ---------- shipped apps ---------- */}
-      <section className={h.section} id="apps">
-        <div className={h.shell}>
-          <header className={h.head}>
-            <p className={h.eyebrow}>{c.apps.kicker}</p>
-            <h2 className={h.h2}>{c.apps.heading}</h2>
-            <p className={h.lede}>{c.apps.body}</p>
-          </header>
-
-          <div className={h.apps}>
-            <article className={`${h.app} ${h.featured}`}>
-              <div className={h.appCopy}>
+      <section className={`${h.shell} ${h.showcase}`} id="apps">
+        <header className={h.appsHead}>
+          <h2 className={h.h2}>{c.apps.heading}</h2>
+          <p>{c.apps.body}</p>
+        </header>
+        <div className={h.apps}>
+          {apps.map(app => (
+            <article className={`${h.app} ${app.color}`} key={app.key}>
+              <div className={h.panel}>
                 <div className={h.appHead}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/popallinone/app-icon.png" alt="" width={40} height={40} loading="lazy" />
+                  <img src={app.icon} alt="" width={48} height={48} loading="lazy" />
                   <div>
-                    <span>{POPALLINONE.name}</span>
-                    <small>{popallinone.status}</small>
+                    <h3>{app.name}</h3>
+                    <small>{app.copy.status}</small>
                   </div>
                 </div>
-                <h3>{popallinone.tagline}</h3>
-                <p>{popallinone.body}</p>
-                {facts(popallinone.facts)}
-                <div className={h.appActions}>
-                  <a className={`${h.btn} ${h.primary}`} href={popallinoneHref}>{popallinone.cta}<Arrow /></a>
-                  <a className={h.textLink} href={POPALLINONE.repoUrl} target="_blank" rel="noreferrer">{popallinone.source}</a>
-                </div>
+                <p>{app.copy.tagline}</p>
+                <div className={h.frame}>{app.shot}</div>
               </div>
-              <div className={`${h.frame} ${h.matPopallinone}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className={h.macShot} src={`/popallinone/settings-${locale}.webp`} alt={c.shots.popallinoneCard} width={2032} height={1512} loading="lazy" />
-              </div>
-            </article>
-
-            <article className={h.app}>
               <div className={h.appCopy}>
-                <div className={h.appHead}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={PEELDAY_ICON} alt="" width={40} height={40} loading="lazy" />
-                  <div>
-                    <span>{ui.peelday.name}</span>
-                    <small>{peelday.status}</small>
-                  </div>
-                </div>
-                <h3>{peelday.tagline}</h3>
-                <p>{peelday.body}</p>
-                {facts(peelday.facts)}
+                <p>{app.copy.body}</p>
+                <ul className={h.facts}>{app.copy.facts.map(fact => <li key={fact}>{fact}</li>)}</ul>
                 <div className={h.appActions}>
-                  <Link className={`${h.btn} ${h.primary}`} href={peeldayHref}>{peelday.cta}<Arrow /></Link>
-                  <a className={h.textLink} href={PEELDAY.appStoreUrl} target="_blank" rel="noreferrer">{peelday.store}</a>
-                </div>
-              </div>
-              <div className={`${h.frame} ${h.matPeelday}`}>
-                <div className={h.appShot}>
-                  <ShotSlot index="03" title={c.shots.peeldayCard} frame="phone" src={peeldayShots[locale].memoryWall} assetBase="/converloop" />
+                  <a className={h.explore} href={app.href}>{app.copy.cta}<Arrow /></a>
+                  <a className={h.textLink} href={app.link.href} target="_blank" rel="noreferrer">{app.link.label}</a>
                 </div>
               </div>
             </article>
-
-            <article className={h.app}>
-              <div className={h.appCopy}>
-                <div className={h.appHead}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={converloopIcon.src} alt="" width={40} height={40} loading="lazy" />
-                  <div>
-                    <span>{CONVERLOOP.name}</span>
-                    <small>{converloop.status}</small>
-                  </div>
-                </div>
-                <h3>{converloop.tagline}</h3>
-                <p>{converloop.body}</p>
-                {facts(converloop.facts)}
-                <div className={h.appActions}>
-                  <Link className={`${h.btn} ${h.primary}`} href={converloopHref}>{converloop.cta}<Arrow /></Link>
-                  <a className={h.textLink} href={CONVERLOOP_APP.appStoreUrl} target="_blank" rel="noreferrer">{converloop.store}</a>
-                </div>
-              </div>
-              <div className={`${h.frame} ${h.matConverloop}`}>
-                <div className={h.appShot}>
-                  <ShotSlot index="04" title={c.shots.converloopCard} frame="phone" src={converloopShots[locale].home} assetBase="/converloop" />
-                </div>
-              </div>
-            </article>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* ---------- about ---------- */}
-      <section className={h.section} id="about">
-        <div className={`${h.shell} ${h.split}`}>
-          <header>
-            <p className={h.eyebrow}>{c.about.kicker}</p>
-            <h2 className={h.h2}>{c.about.heading}</h2>
-          </header>
+      <section className={`${h.shell} ${h.section} ${h.about}`} id="about">
+        <div>
+          <h2 className={h.h2}>{c.about.heading}</h2>
           <div className={h.prose}>
             {c.about.body.map(text => <p key={text}>{text}</p>)}
           </div>
         </div>
+        <StickerBoard className={h.desk} spots={desk} filters />
       </section>
 
       {/* ---------- release log ---------- */}
-      <section className={h.section}>
+      <section className={h.section} id="updates">
         <div className={`${h.shell} ${h.split}`}>
-          <header>
-            <p className={h.eyebrow}>{c.lately.kicker}</p>
-            <h2 className={h.h2}>{c.lately.heading}</h2>
-          </header>
+          <h2 className={h.h2}>{c.lately.kicker}</h2>
           <ol className={h.log}>
             {releaseLog(locale).map(item => (
               <li key={item.title}>
@@ -243,7 +235,6 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <section className={h.section}>
         <div className={h.shell}>
           <header className={h.head}>
-            <p className={h.eyebrow}>{c.principles.kicker}</p>
             <h2 className={h.h2}>{c.principles.heading}</h2>
             <p className={h.lede}>{c.principles.body}</p>
           </header>
@@ -252,12 +243,12 @@ export async function HomePage({ locale }: { locale: Locale }) {
               <thead>
                 <tr>
                   <td />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <th scope="col"><img src="/popallinone/app-icon.png" alt="" width={20} height={20} loading="lazy" />{POPALLINONE.name}</th>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <th scope="col"><img src={PEELDAY_ICON} alt="" width={20} height={20} loading="lazy" />{ui.peelday.name}</th>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <th scope="col"><img src={converloopIcon.src} alt="" width={20} height={20} loading="lazy" />{CONVERLOOP.name}</th>
+                  {apps.map(app => (
+                    <th key={app.key} scope="col">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={app.icon} alt="" width={20} height={20} loading="lazy" />{app.name}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -267,9 +258,12 @@ export async function HomePage({ locale }: { locale: Locale }) {
                       <span><Icon name={item.icon} /></span>
                       {item.title}
                     </th>
-                    <td>{item.popallinone}</td>
-                    <td>{item.peelday}</td>
-                    <td>{item.converloop}</td>
+                    {apps.map(app => (
+                      <td key={app.key}>
+                        <span className={h.ruleApp} aria-hidden="true">{app.name}</span>
+                        {item[app.key]}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
@@ -304,13 +298,15 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <section className={h.final} id="contact">
         <div className={h.shell}>
           <div className={h.hello}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={h.horizon} src="/home/peach-horizon-01-hero-left.webp" alt="" width={1916} height={821} loading="lazy" />
             <StickerBoard className={h.envelope} spots={envelope} />
             <h2>{c.hello.heading}</h2>
             <p>{c.hello.body}</p>
             <div className={h.actions}>
-              <a className={`${h.btn} ${h.ivory}`} href={`mailto:${PEELDAY.contactEmail}`}>{c.hello.email}<Arrow /></a>
-              <a className={h.contactLink} href="https://github.com/jovidalao" target="_blank" rel="noreferrer">GitHub</a>
-              <a className={h.contactLink} href="https://x.com/jovidalao" target="_blank" rel="noreferrer">X</a>
+              <a className={h.btn} href={`mailto:${PEELDAY.contactEmail}`}>{c.hello.email}<Arrow /></a>
+              <a className={h.textLink} href="https://github.com/jovidalao" target="_blank" rel="noreferrer">GitHub</a>
+              <a className={h.textLink} href="https://x.com/jovidalao" target="_blank" rel="noreferrer">X</a>
             </div>
           </div>
         </div>
