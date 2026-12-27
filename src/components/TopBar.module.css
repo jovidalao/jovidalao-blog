@@ -36,8 +36,7 @@
 	position: relative;
 	z-index: 1;
 	height: var(--home-bar-height);
-	padding-right: 24px;
-	gap: 8px;
+	padding-right: 12px;
 }
 
 .bar[data-home] .brand {
@@ -53,19 +52,37 @@
 }
 
 .bar[data-home] .tool {
-	background: color-mix(in srgb, var(--card) 58%, transparent);
+	width: 44px;
+	min-height: 44px;
+	border-radius: 6px;
+	font-size: 14px;
 	color: var(--ink);
-	box-shadow: var(--glass-rim);
-	backdrop-filter: blur(12px);
+}
+
+.bar[data-home] .tool svg {
+	width: 20px;
+	height: 20px;
+}
+
+.bar[data-home] :focus-visible {
+	outline-color: var(--ink);
 }
 
 .sections {
 	display: flex;
 	gap: 32px;
 	align-items: center;
-	margin-right: 24px;
+	margin-right: 8px;
 	font-size: 16px;
 	font-weight: var(--wt-medium);
+}
+
+.sections::after {
+	content: "";
+	height: 18px;
+	width: 1px;
+	background: currentColor;
+	opacity: 0.35;
 }
 
 .sections a {
@@ -104,13 +121,13 @@
 }
 
 @media (hover: hover) {
-	.bar[data-home] .tool:hover {
-		background: var(--card);
-	}
 	.sections a:hover {
 		text-decoration-color: currentColor;
 	}
-	.tool:hover {
+	.bar[data-home] .tool:hover {
+		background: var(--card);
+	}
+	.bar:not([data-home]) .tool:hover {
 		color: var(--ink);
 		background: color-mix(in srgb, var(--ink) 6%, transparent);
 	}
@@ -121,7 +138,7 @@
 		padding-inline: 20px 12px;
 	}
 	.bar[data-home] {
-		padding-right: 20px;
+		padding-right: 8px;
 	}
 	.bar[data-home] .brand {
 		font-size: 18px;

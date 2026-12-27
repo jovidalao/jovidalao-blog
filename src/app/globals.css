@@ -144,18 +144,19 @@
 	--ink-3: #566b80;
 	--line: rgb(33 68 110 / 0.1);
 	--line-strong: rgb(33 68 110 / 0.18);
-	--ring-soft: 0 0 0 1px var(--line), 0 4px 8px -4px rgb(33 68 110 / 0.05), 0 16px 40px -20px rgb(33 68 110 / 0.15);
 	--dots: rgb(63 101 149 / 0.18);
 	--blue: #195cbd;
 	--blue-deep: #12499c;
 	--blue-tint: #e7f2ff;
 	--dot: #e8634e;
 
-	--glass: var(--card);
-	--glass-strong: var(--card);
+	/* The shared footer uses these tokens. Keep its icons flat on the page. */
+	--glass: none;
+	--glass-strong: none;
 	--glass-filter: none;
-	--glass-flat: 0 0 0 0.5px var(--line-strong);
-	--glass-lift: var(--ring-soft);
+	--glass-rim: none;
+	--glass-flat: none;
+	--glass-lift: none;
 
 	--aura: none;
 }
@@ -170,7 +171,6 @@
 	--ink-3: #8d877c;
 	--line: rgb(237 233 224 / 0.09);
 	--line-strong: rgb(237 233 224 / 0.16);
-	--ring-soft: 0 0 0 0.5px rgb(237 233 224 / 0.12), 0 14px 32px -20px rgb(0 0 0 / 0.8);
 	--dots: rgb(237 233 224 / 0.13);
 	--blue: #f0907a;
 	--blue-deep: #f7ab99;

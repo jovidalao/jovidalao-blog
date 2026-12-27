@@ -154,8 +154,8 @@ export async function HomePage({ locale }: { locale: Locale }) {
             {c.bodyAfter}
           </p>
           <div className={h.actions}>
-            <a className={`${h.btn} ${h.primary}`} href="#apps">{c.seeApps}<Arrow down /></a>
-            <a className={`${h.btn} ${h.secondary}`} href={`mailto:${PEELDAY.contactEmail}`}>
+            <a className={h.btn} href="#apps">{c.seeApps}<Arrow down /></a>
+            <a className={h.textLink} href={`mailto:${PEELDAY.contactEmail}`}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
                 <path d="m3.5 6 8.5 6.5L20.5 6" />
@@ -303,7 +303,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <h2>{c.hello.heading}</h2>
             <p>{c.hello.body}</p>
             <div className={h.actions}>
-              <a className={`${h.btn} ${h.primary}`} href={`mailto:${PEELDAY.contactEmail}`}>{c.hello.email}<Arrow /></a>
+              <a className={h.btn} href={`mailto:${PEELDAY.contactEmail}`}>{c.hello.email}<Arrow /></a>
               <a className={h.textLink} href="https://github.com/jovidalao" target="_blank" rel="noreferrer">GitHub</a>
               <a className={h.textLink} href="https://x.com/jovidalao" target="_blank" rel="noreferrer">X</a>
             </div>
