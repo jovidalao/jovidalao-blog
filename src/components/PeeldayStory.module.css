@@ -1,7 +1,7 @@
 /*
   The Peelday story: chapters scroll past one sticky iPhone. On wide screens the
   phone glides to the side the text is not on; on narrow ones it stays docked
-  under the header and the text scrolls up beneath it. Inside the phone,
+  at the top and the text scrolls up beneath it. Inside the phone,
   everything is sized in screen widths (cqw), so the app's proportions hold at
   any phone size.
 */
@@ -26,7 +26,8 @@
 }
 
 .story {
-	--head: 64px;
+	/* Nothing is pinned above the story, so only a sliver is kept at the top. */
+	--head: 8px;
 	position: relative;
 }
 
@@ -167,7 +168,8 @@
 	position: absolute;
 	left: 50%;
 	top: 50%;
-	height: min(calc(100svh - var(--head) - 88px), 720px);
+	/* Leaves room for the TopBar above it on the first screen. */
+	height: min(calc(100svh - var(--head) - 128px), 720px);
 	aspect-ratio: 1350 / 2760;
 	translate: -50% -50%;
 	transform: translateX(calc(var(--side) * var(--reach))) rotate(calc(var(--side) * var(--tilt, 1.5deg))) scale(var(--zoom, 1));
@@ -1478,7 +1480,7 @@
 	backdrop-filter: blur(8px);
 }
 
-/* ---------- narrow screens: the phone docks under the header, text scrolls beneath ---------- */
+/* ---------- narrow screens: the phone docks at the top, text scrolls beneath ---------- */
 
 @media (max-width: 960px) {
 	.chapter {
@@ -1496,7 +1498,9 @@
 		align-items: start;
 	}
 
+	/* Under the 64px TopBar, this crosses the reading line (74%, PeeldayStory.tsx), or the hero stays dim after scrolling back up. */
 	.opening {
+		min-height: calc(75lvh - 64px);
 		padding: 40px 24px 28px;
 	}
 

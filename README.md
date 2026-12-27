@@ -51,7 +51,7 @@ Use `pnpm dev` for hot-reload development; verify the exported files locally bef
 
 ## Three sites, one codebase
 
-`SITE=peelday` switches `pageExtensions` in `next.config.ts` to `peelday.tsx`/`peelday.ts`, and `SITE=converloop` switches them to `converloop.tsx`/`converloop.ts`, so each subdomain build sees only its own route files; the default build is `jovidalao.com` and never sees either subdomain's routes. All three sites share components, styles and Header/Footer, which take a `site` prop and link across sites by absolute URL.
+`SITE=peelday` switches `pageExtensions` in `next.config.ts` to `peelday.tsx`/`peelday.ts`, and `SITE=converloop` switches them to `converloop.tsx`/`converloop.ts`, so each subdomain build sees only its own route files; the default build is `jovidalao.com` and never sees either subdomain's routes. All three sites share components, styles, the top row with the theme and language switches (`TopBar`, which scrolls with the page) and the Footer; both take a `site` prop and link across sites by absolute URL. The palette comes from `data-site` on `<html>`: `globals.css` holds the personal site's paper-and-ink block and Peelday's cream-and-red block, and the Converloop subdomain keeps the plain `:root` values.
 
 jovidalao.com:
 
@@ -120,7 +120,7 @@ introduce request-time features without a separate architecture decision.
 ## Keeping the Converloop showcase in sync
 
 The blog renders the same Server Components, translated copy and product assets as the
-standalone website, with the blog Header/Footer and an explicit official-site button.
+standalone website, with the blog navigation and Footer and an explicit official-site button.
 It does not embed the live website or depend on another checkout during deployment.
 
 After editing the source in the sibling `converloopai` checkout, run:
@@ -137,9 +137,9 @@ The sync command updates only `src/components/converloop`, product assets under
 `public/converloop`, and the device-artwork attribution document. Import adaptations
 are checked explicitly; review the sync script if an upstream import changes. Do not
 edit the generated components directly. Route metadata, blog navigation, and the
-shared blog design tokens remain owned by this repository. Header and Footer use the
-canonical Converloop CSS modules directly; the home page uses its section and card
-styles. Product captures on home are static imports with content-hashed URLs.
+shared blog design tokens remain owned by this repository. The Footer uses the
+canonical Converloop CSS module directly; the navigation bar and the home page own
+their styles. Product captures on home are static imports with content-hashed URLs.
 The home page's Converloop App Store button also uses the synced product
 configuration, keeping its country-neutral download URL identical to the showcase
 and official site. Update the home page's English and Chinese availability labels

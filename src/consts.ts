@@ -40,6 +40,4 @@ export const CONVERLOOP = {
 	name: "Converloop",
 	subdomainUrl: "https://converloop.jovidalao.com",
 	url: "https://converloopai.com",
-	repoUrl: "https://github.com/jovidalao/Converloop",
-	releaseUrl: "https://github.com/jovidalao/Converloop/releases/latest",
 } as const;

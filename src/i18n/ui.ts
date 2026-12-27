@@ -2,15 +2,8 @@ export type Locale = "en" | "zh";
 
 export const ui = {
 	en: {
-		nav: {
-			home: "Home",
-			apps: "See the apps",
-			popallinone: "PopAllInOne",
-			peelday: "Peelday",
-			converloop: "Converloop",
-			menu: "Menu",
-		},
 		theme: {
+			label: "Theme",
 			light: "Light",
 			dark: "Dark",
 			system: "System",
@@ -21,14 +14,10 @@ export const ui = {
 			supportTitle: "Support",
 			moreTitle: "More",
 			legalTitle: "Legal",
-			converloopDesktop: "Converloop for Desktop",
-			converloopWebsite: "Converloop official site",
 			converloopIos: "Converloop for iPhone & iPad",
 			popallinoneWebsite: "PopAllInOne",
-			popallinoneSource: "PopAllInOne on GitHub",
 			popallinonePrivacy: "PopAllInOne Privacy",
 			writing: "Writing",
-			source: "Converloop on GitHub",
 			email: "Email",
 			peeldayPrivacy: "Peelday Privacy",
 			peeldayTerms: "Peelday Terms",
@@ -58,15 +47,8 @@ export const ui = {
 		},
 	},
 	zh: {
-		nav: {
-			home: "首页",
-			apps: "看看应用",
-			popallinone: "PopAllInOne",
-			peelday: "贴贴手帐",
-			converloop: "Converloop",
-			menu: "菜单",
-		},
 		theme: {
+			label: "主题",
 			light: "浅色",
 			dark: "深色",
 			system: "跟随系统",
@@ -77,14 +59,10 @@ export const ui = {
 			supportTitle: "支持",
 			moreTitle: "更多",
 			legalTitle: "法律",
-			converloopDesktop: "Converloop 桌面端",
-			converloopWebsite: "Converloop 官网",
 			converloopIos: "Converloop iPhone 与 iPad 版",
 			popallinoneWebsite: "PopAllInOne",
-			popallinoneSource: "PopAllInOne 源代码",
 			popallinonePrivacy: "PopAllInOne 隐私说明",
 			writing: "写作",
-			source: "Converloop 源代码",
 			email: "邮件",
 			peeldayPrivacy: "贴贴手帐隐私政策",
 			peeldayTerms: "贴贴手帐用户协议",

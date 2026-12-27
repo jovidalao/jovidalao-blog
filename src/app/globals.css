@@ -1,10 +1,8 @@
 /*
-  Shared visual foundations for jovidalao.com and converloop.jovidalao.com:
-  liquid-glass surfaces over a soft peach-and-cobalt aura, airy editorial
-  display typography, and calm light/dark themes. The glass follows
-  liquidglass.onemorethink.dev's GlassCard in CSS, like converloopai.com. The
-  Peelday build re-points these semantic tokens to its warm cream-and-postal-red
-  palette below and keeps its flat paper canvas.
+  Semantic tokens for all three sites. The plain :root values are the
+  liquid-glass look of converloop.jovidalao.com (GlassCard from
+  liquidglass.onemorethink.dev in CSS, like converloopai.com). jovidalao.com
+  and Peelday re-point the same tokens below, through data-site on <html>.
 */
 
 :root {
@@ -133,9 +131,66 @@
 }
 
 /*
-  peelday.jovidalao.com (layout sets data-site): the same tokens warmed to the app's
-  paper-and-postal-red palette, taken from its AppColor, so header, page and footer
-  match. The dark block defines every token the light one does.
+  jovidalao.com: warm paper and ink, taken from the brand mark (ivory, navy ink,
+  one persimmon dot). --blue is the shared accent token, so here it holds the
+  persimmon, darkened until it passes as text. The "glass" tokens are plain paper.
+  The dark block repeats every colour the light one sets.
+*/
+:root[data-site="home"] {
+	--wrap: 920px;
+	--font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+
+	--bg: #f4f2ed;
+	--card: #fffdf9;
+	--card-soft: #faf8f3;
+	--paper: #ebe8e0;
+	--ink: #1a1c25;
+	--ink-2: #5a564f;
+	--ink-3: #716c63;
+	--ink-surface: #1a1c25;
+	--on-ink: #f6f2ea;
+	--line: rgb(26 28 37 / 0.09);
+	--line-strong: rgb(26 28 37 / 0.16);
+	--ring-soft: 0 0 0 0.5px rgb(26 28 37 / 0.13), 0 1px 2px rgb(26 28 37 / 0.04), 0 14px 32px -20px rgb(26 28 37 / 0.2);
+	--dots: rgb(26 28 37 / 0.14);
+	--blue: #b4422c;
+	--blue-deep: #93321f;
+	--blue-tint: #f5e3dd;
+	--dot: #e8634e;
+
+	--glass: var(--card);
+	--glass-strong: var(--card);
+	--glass-filter: none;
+	--glass-flat: 0 0 0 0.5px var(--line-strong);
+	--glass-lift: var(--ring-soft);
+
+	/* Paper grain in place of the colour aura. */
+	--aura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.16'/%3E%3C/svg%3E");
+}
+
+:root[data-site="home"][data-theme="dark"] {
+	--bg: #141311;
+	--card: #1d1b18;
+	--card-soft: #191815;
+	--paper: #24221e;
+	--ink: #ede9e0;
+	--ink-2: #b1ab9f;
+	--ink-3: #8d877c;
+	--ink-surface: #25211b;
+	--line: rgb(237 233 224 / 0.09);
+	--line-strong: rgb(237 233 224 / 0.16);
+	--ring-soft: 0 0 0 0.5px rgb(237 233 224 / 0.12), 0 14px 32px -20px rgb(0 0 0 / 0.8);
+	--dots: rgb(237 233 224 / 0.13);
+	--blue: #f0907a;
+	--blue-deep: #f7ab99;
+	--blue-tint: rgb(240 144 122 / 0.16);
+	--aura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .8 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.07'/%3E%3C/svg%3E");
+}
+
+/*
+  peelday.jovidalao.com: the same tokens warmed to the app's paper-and-postal-red
+  palette, taken from its AppColor, so navigation, page and footer match. The dark
+  block defines every token the light one does.
 */
 :root[data-site="peelday"] {
 	--peel-red: #c84b45;
@@ -260,7 +315,7 @@ body {
 	overflow-wrap: break-word;
 }
 
-/* The aura stays put while the page scrolls, so every glass surface frosts a changing colour. */
+/* The aura (or paper grain) stays put while the page scrolls. */
 body::before {
 	content: "";
 	position: fixed;

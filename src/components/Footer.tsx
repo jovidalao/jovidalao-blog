@@ -38,11 +38,8 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
           <p className={styles.colTitle}>{f.appsTitle}</p>
           <ul>
             <li><a href={popallinone}>{f.popallinoneWebsite}</a></li>
-            <li><a href={POPALLINONE.repoUrl} target="_blank" rel="noreferrer">{f.popallinoneSource}</a></li>
             <li><Link href={peelday || "/"}>{t.peelday.name}</Link></li>
             <li><Link href={converloopSubdomain || "/"}>Converloop</Link></li>
-            <li><a href={converloopOfficial}>{f.converloopWebsite}</a></li>
-            <li><a href={CONVERLOOP.repoUrl} target="_blank" rel="noreferrer">{f.source}</a></li>
             {BLOG_PUBLISHED ? <li><Link href={`${home}/blog`}>{f.writing}</Link></li> : null}
           </ul>
         </div>
@@ -72,7 +69,8 @@ export function Footer({ locale, site }: { locale: Locale; site: Site }) {
           ? "Apple、Apple 标志、App Store、iPhone、iPad 和 Mac 是 Apple Inc. 在美国及其他国家和地区注册的商标。"
           : "Apple, the Apple logo, App Store, iPhone, iPad, and Mac are trademarks of Apple Inc., registered in the U.S. and other countries."}
       </p>
-      <p className={styles.wordmark} aria-hidden="true">{wordmark}</p>
+      {/* The personal site stays quiet; the product sites keep their signature. */}
+      {site === "home" ? null : <p className={styles.wordmark} aria-hidden="true">{wordmark}</p>}
     </footer>
   );
 }

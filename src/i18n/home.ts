@@ -50,15 +50,6 @@ const content = {
 				cta: "Explore Converloop",
 				store: "App Store",
 			},
-			desktop: {
-				status: "v0.1.1 · macOS open source",
-				tagline: "Converloop for Desktop",
-				heading: "The open-source learning workspace for macOS and Windows",
-				body: "Inline corrections, an editable evidence timeline, focused lessons and your own model provider stored in local SQLite. A native Mac edition is also on the way.",
-				facts: ["macOS · Windows from source", "Free · AGPL-3.0", "Records in local SQLite"],
-				cta: "Source on GitHub",
-				download: "Download",
-			},
 		},
 		about: {
 			kicker: "About",
@@ -120,12 +111,6 @@ const content = {
 					label: "Oct 2026",
 					title: "Converloop 1.0.1 on the App Store",
 					body: "Initial iPhone and iPad release with inline corrections, contextual explanations, 54 built-in scenes and a 7-day free trial.",
-				},
-				{
-					date: "2026-06-29",
-					label: "Jun 29, 2026",
-					title: "Converloop Desktop v0.1.1",
-					body: "The open-source macOS app, with inline corrections and learning records kept locally in SQLite.",
 				},
 			],
 		},
@@ -194,7 +179,8 @@ const content = {
 		},
 		apps: {
 			kicker: "已发布应用",
-			heading: "专注、本地优先的独立软件。",
+			// \u200b: zh headings break only at punctuation, so this is where a phone may wrap.
+			heading: "专注、本地优先的\u200b独立软件。",
 			body: "面向 macOS、iPhone 与 iPad，无账号门槛、无信息流、无追踪。",
 			popallinone: {
 				status: "v1.3.0 · macOS 开源",
@@ -219,15 +205,6 @@ const content = {
 				facts: ["iPhone 与 iPad · iOS 26+", "7 天免费试用", "句子本四维练习 · 离线语音"],
 				cta: "了解 Converloop",
 				store: "App Store",
-			},
-			desktop: {
-				status: "v0.1.1 · macOS 开源版",
-				tagline: "Converloop 桌面端",
-				heading: "面向 macOS 与 Windows 的开源学习工作区",
-				body: "支持行内纠错、可查阅编辑的证据时间线、专项练习与自选模型服务商，记录存于本地 SQLite。原生 Mac 版也在持续打磨中。",
-				facts: ["macOS · Windows 可从源码运行", "免费 · AGPL-3.0", "记录存在本地 SQLite"],
-				cta: "GitHub 源码",
-				download: "下载",
 			},
 		},
 		about: {
@@ -290,17 +267,11 @@ const content = {
 					title: "Converloop 1.0.1 上架 App Store",
 					body: "iPhone 与 iPad 版首发，带来行内批改、语境讲解、54 个内置场景与 7 天免费试用。",
 				},
-				{
-					date: "2026-06-29",
-					label: "2026 年 6 月 29 日",
-					title: "Converloop 桌面端 v0.1.1",
-					body: "开源的 macOS 学习工作区，带行内纠错，学习记录保存在本地 SQLite。",
-				},
 			],
 		},
 		principles: {
 			kicker: "开发原则",
-			heading: "每款应用遵循的四项约定。",
+			heading: "每款应用遵循的\u200b四项约定。",
 			body: "不设账号门槛、不接入追踪分析，明确本地与外部服务的边界。",
 			items: [
 				{

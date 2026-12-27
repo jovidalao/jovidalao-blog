@@ -1,0 +1,68 @@
+/* In the page, not pinned: it scrolls away. 64px tall, which PeeldayStory.module.css counts on. */
+.bar {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	width: 100%;
+	max-width: var(--wrap);
+	height: 64px;
+	margin-inline: auto;
+	padding-inline: 24px 16px;
+}
+
+.brand,
+.tool {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	touch-action: manipulation;
+	transition: color 0.15s var(--ease-out), background-color 0.15s var(--ease-out), transform 0.15s var(--ease-out);
+}
+
+.brand {
+	gap: 9px;
+	margin-right: auto;
+	font-size: 15px;
+	font-weight: var(--wt-strong);
+	letter-spacing: -0.015em;
+}
+
+.brand img {
+	border-radius: 23%;
+}
+
+.tool {
+	justify-content: center;
+	width: 40px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: var(--wt-strong);
+	color: var(--ink-2);
+}
+
+.tool svg {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.tool:active {
+	transform: scale(0.96);
+}
+
+@media (hover: hover) {
+	.tool:hover {
+		color: var(--ink);
+		background: color-mix(in srgb, var(--ink) 6%, transparent);
+	}
+}
+
+@media (max-width: 760px) {
+	.bar {
+		padding-inline: 20px 12px;
+	}
+}
